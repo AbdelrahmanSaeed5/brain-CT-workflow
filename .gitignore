@@ -1,0 +1,46 @@
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+# Frontend/build
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+# Research data and generated artifacts
+data/**
+!data/README.md
+artifacts/
+storage/
+datasets/
+runs/
+checkpoints/
+*.nii
+*.nii.gz
+*.dcm
+*.dicom
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.npz
+*.npy
+*.safetensors
+*.sqlite
+*.sqlite3
+# Local tools
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
