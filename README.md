@@ -17,6 +17,11 @@ services are still pending. The repository name is temporary.
 [Progress report - Word](docs/proposal/doctor-progress-2026-12-16.docx) ·
 [Progress report - PDF](docs/proposal/doctor-progress-2026-12-16.pdf)
 
+**System design:** [12-view design atlas](docs/design/README.md) ·
+[Design PDF](docs/design/System_Design_2026-12-16.pdf) ·
+[Editable layouts and workflows](docs/design/atlas.md).
+The offline HTML book includes search, navigation, zoom and the three proposed screen wireframes.
+
 ![Real MRI viewer with supplied reference annotation](docs/evidence/imaging-workspace.png)
 
 [Project proposal](docs/proposal.md) · [Architecture](docs/architecture.md) ·

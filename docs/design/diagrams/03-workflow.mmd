@@ -1,0 +1,16 @@
+flowchart LR
+    encounter["Open encounter<br/>Fictional record in demonstrations"]
+    request["Request MRI<br/>Request belongs to this encounter"]
+    import["Import study<br/>Supported sequences + source identity"]
+    analyze["Validate and analyze<br/>Reject invalid input; track AI run"]
+    review["Review exact output<br/>Inspect all planes and volumes<br/>Accept or reject this version"]
+    report["Approve report<br/>Accepted result or explicit exclusion"]
+    save["Freeze report version<br/>Preserve review, source and author"]
+    doctor_read["Read approved report<br/>Record doctor acknowledgment"]
+    encounter --> request
+    request --> import
+    import --> analyze
+    analyze -->|"completed output"| review
+    review --> report
+    report --> save
+    save --> doctor_read

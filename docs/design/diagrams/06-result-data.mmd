@@ -1,0 +1,12 @@
+flowchart LR
+    study["ImagingStudy<br/>id PK; request_id FK<br/>See clinical ownership diagram<br/>Validated input manifest<br/>Immutable imported MRI"]
+    run["AIRun<br/>id PK; study_id FK<br/>model / config / adapter hashes<br/>state + claim_token<br/>idempotency_key + attempt history"]
+    version["SegmentationVersion<br/>id PK; study_id FK<br/>run_id FK (nullable for correction)<br/>parent_version_id FK (nullable)<br/>mask_artifact_id FK + source_kind"]
+    artifact["Artifact<br/>id PK; study_id FK<br/>kind + immutable storage_key<br/>SHA-256 + bytes + format<br/>geometry + units where applicable"]
+    report["RadiologyReport<br/>id PK; study_id FK<br/>result_version_id FK (nullable)<br/>review_event_id FK (nullable)<br/>revision + approved_by + amends_id"]
+    review["ReviewEvent<br/>id PK; version_id FK<br/>reviewer_user_id FK<br/>accepted / rejected + rationale<br/>UTC time; append-only event"]
+    study -->|"1 : many"| run
+    run -->|"1 : 0..1"| version
+    version -->|"1 : many"| review
+    review -->|"1 : many"| report
+    study -->|"1 : many"| artifact

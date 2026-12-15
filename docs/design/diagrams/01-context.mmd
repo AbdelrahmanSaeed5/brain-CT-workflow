@@ -1,0 +1,10 @@
+flowchart LR
+    doctor["Referring doctor<br/>Assigned encounters<br/>MRI requests<br/>Approved report review"]
+    system["Brain MRI Workflow<br/>Encounter and study ownership<br/>Validated imaging and AI runs<br/>Exact-version review and reports"]
+    radiology["Radiology reviewer<br/>Assigned requests<br/>Study import and output review<br/>Report approval"]
+    dataset["Research imaging<br/>MSD Task01 BrainTumour<br/>De-identified MRI and masks<br/>Source case IDs retained"]
+    admin["Administrator<br/>Users and technical settings<br/>Operational audit<br/>No implicit clinical access"]
+    doctor -->|"request / approved result"| system
+    radiology -->|"import / review"| system
+    dataset -->|"authorized research import"| system
+    admin -->|"technical operations"| system

@@ -21,6 +21,9 @@ browser writes are rejected. Role labels are simulation, not authorization.
 
 ## Planned production boundaries
 
+The expanded [target API table and transaction rules](design/implementation-notes.md)
+are the proposed next implementation contract. They are separate from this demo API.
+
 The architecture's encounter/request/study/run/report endpoints remain the intended
 domain boundaries. Add authenticated role/object access, typed response schemas,
 CSRF/session controls, upload validation, idempotency and migrations before integrating

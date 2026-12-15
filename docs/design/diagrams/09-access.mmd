@@ -1,0 +1,4 @@
+flowchart LR
+    boundary["Trust boundaries<br/>Browser -&gt; session / CSRF checks<br/>API -&gt; object ownership checks<br/>Files -&gt; authorized study context"]
+    deploy["Minimal deployment<br/>Same-origin HTTPS edge<br/>API + PostgreSQL + private files<br/>Linux queue / GPU worker"]
+    recover["Failure recovery<br/>Outbox replay + idempotent claim<br/>Staged files never shown as final<br/>Consistent DB/file restore rehearsal"]

@@ -1,0 +1,16 @@
+flowchart LR
+    browser["Web application<br/>React / TypeScript / NiiVue<br/>Worklists and case workspace<br/>No direct storage credentials"]
+    api["FastAPI application<br/>Sessions + object authorization<br/>Import and workflow services<br/>Reports + audit + artifact access"]
+    db["PostgreSQL<br/>Ownership and review state<br/>Runs + transactional outbox<br/>Authoritative records"]
+    dispatch["Outbox dispatcher<br/>Reads committed work<br/>Enqueues run IDs; delivery may repeat"]
+    redis["Redis / Celery<br/>Task delivery, not the record<br/>No MRI bytes or patient history"]
+    worker["MONAI worker<br/>Claim run + read MRI<br/>Infer, measure, publish"]
+    storage["Private artifact storage<br/>Validated MRI and outputs<br/>Immutable keys + SHA-256<br/>Temporary outputs isolated"]
+    browser -->|"same-origin HTTPS"| api
+    api -->|"SQL transaction"| db
+    api -->|"authorize before file delivery"| storage
+    dispatch -->|"claim committed outbox"| db
+    dispatch -->|"enqueue run ID"| redis
+    redis -->|"consume"| worker
+    worker -->|"MRI read / result publication"| storage
+    worker --> db

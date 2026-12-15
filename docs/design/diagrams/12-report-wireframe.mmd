@@ -1,0 +1,5 @@
+flowchart LR
+    association["Case and provenance<br/>Patient -&gt; encounter -&gt; request -&gt; study | exact result version and review event IDs"]
+    draft["Reviewer-authored report<br/>Findings and limitations entered by reviewer<br/>AI used: yes / no<br/>Include only a specifically accepted result<br/>Approved report becomes immutable<br/>[Save draft] [Approve report]"]
+    policy["Pre-approval checks<br/>Same study / authorized reviewer<br/>Accepted exact version if used<br/>Expected report revision matches"]
+    manual["Rejected result path<br/>Exclude segmentation and volumes<br/>Approve a manual report<br/>Preserve rejection in the audit trail"]

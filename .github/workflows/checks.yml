@@ -11,5 +11,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r demo/requirements-lock.txt
+      - run: pip install -r docs/design/requirements.txt
       - run: python scripts/check_docs.py
+      - run: python scripts/build_designs.py --check
       - run: python -m unittest discover -s tests -v

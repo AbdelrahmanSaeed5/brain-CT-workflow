@@ -1,0 +1,20 @@
+flowchart LR
+    pending["Dispatch pending<br/>Committed run + outbox"]
+    queued["Queued<br/>Await worker claim"]
+    running["Running<br/>Attempt + claim token"]
+    completed["Completed<br/>Artifacts safely published"]
+    failed["Failed<br/>Reason + retry policy"]
+    reviewpending["Review pending<br/>Exact version + checksum"]
+    decision["Accept or reject<br/>Append a review event"]
+    draft["Draft report<br/>Use accepted exact result<br/>or exclude it explicitly"]
+    approved["Approved report<br/>Freeze text, author, source<br/>and cited review event"]
+    ack["Doctor acknowledgment<br/>Separate read/review record"]
+    pending --> queued
+    queued --> running
+    running -->|"success"| completed
+    running --> failed
+    failed -->|"new attempt"| pending
+    reviewpending --> decision
+    decision --> draft
+    draft --> approved
+    approved --> ack

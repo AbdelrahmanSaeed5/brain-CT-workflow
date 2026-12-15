@@ -1,0 +1,2756 @@
+{
+  "version": "0.1",
+  "date": "2026-12-16",
+  "status": "Proposed implementation design",
+  "boards": [
+    {
+      "id": "01-context",
+      "title": "System context",
+      "subtitle": "One clinic-to-radiology case, supported by a defined research imaging task.",
+      "notes": "Core: doctor + radiology. Research MRI and fictional patient context have separate origins. Patient accounts, pharmacy and DICOM archives remain deferred.",
+      "kind": "PROPOSED SYSTEM",
+      "nodes": [
+        {
+          "id": "doctor",
+          "x": 64,
+          "y": 260,
+          "w": 340,
+          "h": 180,
+          "title": "Referring doctor",
+          "body": "Assigned encounters\nMRI requests\nApproved report review",
+          "tone": "person"
+        },
+        {
+          "id": "system",
+          "x": 560,
+          "y": 320,
+          "w": 480,
+          "h": 250,
+          "title": "Brain MRI Workflow",
+          "body": "Encounter and study ownership\nValidated imaging and AI runs\nExact-version review and reports",
+          "tone": "process"
+        },
+        {
+          "id": "radiology",
+          "x": 1196,
+          "y": 260,
+          "w": 340,
+          "h": 180,
+          "title": "Radiology reviewer",
+          "body": "Assigned requests\nStudy import and output review\nReport approval",
+          "tone": "person"
+        },
+        {
+          "id": "dataset",
+          "x": 64,
+          "y": 660,
+          "w": 340,
+          "h": 180,
+          "title": "Research imaging",
+          "body": "MSD Task01 BrainTumour\nDe-identified MRI and masks\nSource case IDs retained",
+          "tone": "data"
+        },
+        {
+          "id": "admin",
+          "x": 1196,
+          "y": 660,
+          "w": 340,
+          "h": 180,
+          "title": "Administrator",
+          "body": "Users and technical settings\nOperational audit\nNo implicit clinical access",
+          "tone": "person"
+        }
+      ],
+      "edges": [
+        {
+          "source": "doctor",
+          "target": "system",
+          "points": [
+            [
+              404,
+              350
+            ],
+            [
+              480,
+              350
+            ],
+            [
+              480,
+              390
+            ],
+            [
+              560,
+              390
+            ]
+          ],
+          "label": "request / approved result",
+          "at": [
+            410,
+            300
+          ],
+          "dashed": false
+        },
+        {
+          "source": "radiology",
+          "target": "system",
+          "points": [
+            [
+              1196,
+              350
+            ],
+            [
+              1120,
+              350
+            ],
+            [
+              1120,
+              390
+            ],
+            [
+              1040,
+              390
+            ]
+          ],
+          "label": "import / review",
+          "at": [
+            1050,
+            270
+          ],
+          "dashed": false
+        },
+        {
+          "source": "dataset",
+          "target": "system",
+          "points": [
+            [
+              404,
+              750
+            ],
+            [
+              480,
+              750
+            ],
+            [
+              480,
+              520
+            ],
+            [
+              560,
+              520
+            ]
+          ],
+          "label": "authorized research import",
+          "at": [
+            490,
+            590
+          ],
+          "dashed": false
+        },
+        {
+          "source": "admin",
+          "target": "system",
+          "points": [
+            [
+              1196,
+              750
+            ],
+            [
+              1120,
+              750
+            ],
+            [
+              1120,
+              520
+            ],
+            [
+              1040,
+              520
+            ]
+          ],
+          "label": "technical operations",
+          "at": [
+            1150,
+            580
+          ],
+          "dashed": false
+        }
+      ],
+      "texts": [
+        {
+          "x": 560,
+          "y": 650,
+          "text": "No authentic patient EHR is inferred from a research case.",
+          "size": 22,
+          "width": 480,
+          "bold": true,
+          "color": "#435c5c"
+        },
+        {
+          "x": 560,
+          "y": 735,
+          "text": "The segmentation model consumes MRI sequences, not the fictional clinical narrative.",
+          "size": 22,
+          "width": 480,
+          "bold": false,
+          "color": "#435c5c"
+        }
+      ],
+      "panels": []
+    },
+    {
+      "id": "02-containers",
+      "title": "Container architecture",
+      "subtitle": "A modular backend and separate worker; no unnecessary microservices.",
+      "notes": "Planned Linux/WSL2 or Linux-container worker, subject to GPU compatibility tests. Database, queue and storage are private. The current demo is localhost-only.",
+      "kind": "PROPOSED SYSTEM",
+      "nodes": [
+        {
+          "id": "browser",
+          "x": 64,
+          "y": 230,
+          "w": 340,
+          "h": 160,
+          "title": "Web application",
+          "body": "React / TypeScript / NiiVue\nWorklists and case workspace\nNo direct storage credentials",
+          "tone": "person"
+        },
+        {
+          "id": "api",
+          "x": 555,
+          "y": 230,
+          "w": 475,
+          "h": 190,
+          "title": "FastAPI application",
+          "body": "Sessions + object authorization\nImport and workflow services\nReports + audit + artifact access",
+          "tone": "process"
+        },
+        {
+          "id": "db",
+          "x": 1196,
+          "y": 230,
+          "w": 340,
+          "h": 180,
+          "title": "PostgreSQL",
+          "body": "Ownership and review state\nRuns + transactional outbox\nAuthoritative records",
+          "tone": "data"
+        },
+        {
+          "id": "dispatch",
+          "x": 555,
+          "y": 510,
+          "w": 475,
+          "h": 140,
+          "title": "Outbox dispatcher",
+          "body": "Reads committed work\nEnqueues run IDs; delivery may repeat",
+          "tone": "process"
+        },
+        {
+          "id": "redis",
+          "x": 1196,
+          "y": 510,
+          "w": 340,
+          "h": 140,
+          "title": "Redis / Celery",
+          "body": "Task delivery, not the record\nNo MRI bytes or patient history",
+          "tone": "data"
+        },
+        {
+          "id": "worker",
+          "x": 1196,
+          "y": 755,
+          "w": 340,
+          "h": 140,
+          "title": "MONAI worker",
+          "body": "Claim run + read MRI\nInfer, measure, publish",
+          "tone": "process"
+        },
+        {
+          "id": "storage",
+          "x": 64,
+          "y": 700,
+          "w": 340,
+          "h": 190,
+          "title": "Private artifact storage",
+          "body": "Validated MRI and outputs\nImmutable keys + SHA-256\nTemporary outputs isolated",
+          "tone": "data"
+        }
+      ],
+      "edges": [
+        {
+          "source": "browser",
+          "target": "api",
+          "points": [
+            [
+              404,
+              310
+            ],
+            [
+              555,
+              310
+            ]
+          ],
+          "label": "same-origin HTTPS",
+          "at": [
+            410,
+            260
+          ],
+          "dashed": false
+        },
+        {
+          "source": "api",
+          "target": "db",
+          "points": [
+            [
+              1030,
+              310
+            ],
+            [
+              1196,
+              310
+            ]
+          ],
+          "label": "SQL transaction",
+          "at": [
+            1044,
+            260
+          ],
+          "dashed": false
+        },
+        {
+          "source": "api",
+          "target": "storage",
+          "points": [
+            [
+              555,
+              380
+            ],
+            [
+              480,
+              380
+            ],
+            [
+              480,
+              780
+            ],
+            [
+              404,
+              780
+            ]
+          ],
+          "label": "authorize before file delivery",
+          "at": [
+            485,
+            430
+          ],
+          "dashed": false
+        },
+        {
+          "source": "dispatch",
+          "target": "db",
+          "points": [
+            [
+              800,
+              510
+            ],
+            [
+              800,
+              470
+            ],
+            [
+              1135,
+              470
+            ],
+            [
+              1135,
+              390
+            ],
+            [
+              1196,
+              390
+            ]
+          ],
+          "label": "claim committed outbox",
+          "at": [
+            820,
+            430
+          ],
+          "dashed": false
+        },
+        {
+          "source": "dispatch",
+          "target": "redis",
+          "points": [
+            [
+              1030,
+              580
+            ],
+            [
+              1196,
+              580
+            ]
+          ],
+          "label": "enqueue run ID",
+          "at": [
+            1040,
+            535
+          ],
+          "dashed": false
+        },
+        {
+          "source": "redis",
+          "target": "worker",
+          "points": [
+            [
+              1366,
+              650
+            ],
+            [
+              1366,
+              755
+            ]
+          ],
+          "label": "consume",
+          "at": [
+            1390,
+            680
+          ],
+          "dashed": false
+        },
+        {
+          "source": "worker",
+          "target": "storage",
+          "points": [
+            [
+              1196,
+              825
+            ],
+            [
+              404,
+              825
+            ]
+          ],
+          "label": "MRI read / result publication",
+          "at": [
+            720,
+            780
+          ],
+          "dashed": false
+        },
+        {
+          "source": "worker",
+          "target": "db",
+          "points": [
+            [
+              1536,
+              805
+            ],
+            [
+              1565,
+              805
+            ],
+            [
+              1565,
+              350
+            ],
+            [
+              1536,
+              350
+            ]
+          ],
+          "label": "",
+          "at": [
+            0,
+            0
+          ],
+          "dashed": false
+        }
+      ],
+      "texts": [
+        {
+          "x": 555,
+          "y": 690,
+          "text": "Worker updates the same run record using a claim token. API requests do not wait for inference.",
+          "size": 22,
+          "width": 470,
+          "bold": false,
+          "color": "#435c5c"
+        }
+      ],
+      "panels": []
+    },
+    {
+      "id": "03-workflow",
+      "title": "Clinical workflow swimlane",
+      "subtitle": "Separate the clinical handoff from the technical job status.",
+      "notes": "A reviewer can reject a segmentation and approve a manual report that explicitly excludes it. An approved report stays linked to the original encounter.",
+      "kind": "PROPOSED SYSTEM",
+      "nodes": [
+        {
+          "id": "encounter",
+          "x": 92,
+          "y": 270,
+          "w": 410,
+          "h": 105,
+          "title": "Open encounter",
+          "body": "Fictional record in demonstrations",
+          "tone": "person"
+        },
+        {
+          "id": "request",
+          "x": 92,
+          "y": 440,
+          "w": 410,
+          "h": 105,
+          "title": "Request MRI",
+          "body": "Request belongs to this encounter",
+          "tone": "person"
+        },
+        {
+          "id": "import",
+          "x": 582,
+          "y": 440,
+          "w": 410,
+          "h": 105,
+          "title": "Import study",
+          "body": "Supported sequences + source identity",
+          "tone": "process"
+        },
+        {
+          "id": "analyze",
+          "x": 1072,
+          "y": 440,
+          "w": 410,
+          "h": 105,
+          "title": "Validate and analyze",
+          "body": "Reject invalid input; track AI run",
+          "tone": "process"
+        },
+        {
+          "id": "review",
+          "x": 582,
+          "y": 625,
+          "w": 410,
+          "h": 120,
+          "title": "Review exact output",
+          "body": "Inspect all planes and volumes\nAccept or reject this version",
+          "tone": "review"
+        },
+        {
+          "id": "report",
+          "x": 582,
+          "y": 805,
+          "w": 410,
+          "h": 105,
+          "title": "Approve report",
+          "body": "Accepted result or explicit exclusion",
+          "tone": "review"
+        },
+        {
+          "id": "save",
+          "x": 1072,
+          "y": 805,
+          "w": 410,
+          "h": 105,
+          "title": "Freeze report version",
+          "body": "Preserve review, source and author",
+          "tone": "process"
+        },
+        {
+          "id": "doctor_read",
+          "x": 92,
+          "y": 805,
+          "w": 410,
+          "h": 105,
+          "title": "Read approved report",
+          "body": "Record doctor acknowledgment",
+          "tone": "person"
+        }
+      ],
+      "edges": [
+        {
+          "source": "encounter",
+          "target": "request",
+          "points": [
+            [
+              297,
+              375
+            ],
+            [
+              297,
+              440
+            ]
+          ],
+          "label": "",
+          "at": null,
+          "dashed": false
+        },
+        {
+          "source": "request",
+          "target": "import",
+          "points": [
+            [
+              502,
+              492
+            ],
+            [
+              582,
+              492
+            ]
+          ],
+          "label": "",
+          "at": null,
+          "dashed": false
+        },
+        {
+          "source": "import",
+          "target": "analyze",
+          "points": [
+            [
+              992,
+              492
+            ],
+            [
+              1072,
+              492
+            ]
+          ],
+          "label": "",
+          "at": null,
+          "dashed": false
+        },
+        {
+          "source": "analyze",
+          "target": "review",
+          "points": [
+            [
+              1277,
+              545
+            ],
+            [
+              1277,
+              585
+            ],
+            [
+              787,
+              585
+            ],
+            [
+              787,
+              625
+            ]
+          ],
+          "label": "completed output",
+          "at": [
+            1065,
+            550
+          ],
+          "dashed": false
+        },
+        {
+          "source": "review",
+          "target": "report",
+          "points": [
+            [
+              787,
+              745
+            ],
+            [
+              787,
+              805
+            ]
+          ],
+          "label": "",
+          "at": null,
+          "dashed": false
+        },
+        {
+          "source": "report",
+          "target": "save",
+          "points": [
+            [
+              992,
+              857
+            ],
+            [
+              1072,
+              857
+            ]
+          ],
+          "label": "",
+          "at": null,
+          "dashed": false
+        },
+        {
+          "source": "save",
+          "target": "doctor_read",
+          "points": [
+            [
+              1277,
+              910
+            ],
+            [
+              1277,
+              925
+            ],
+            [
+              535,
+              925
+            ],
+            [
+              535,
+              857
+            ],
+            [
+              502,
+              857
+            ]
+          ],
+          "label": "",
+          "at": null,
+          "dashed": false
+        }
+      ],
+      "texts": [],
+      "panels": [
+        {
+          "x": 64,
+          "y": 205,
+          "w": 475,
+          "h": 710,
+          "title": "DOCTOR",
+          "tone": "panel"
+        },
+        {
+          "x": 550,
+          "y": 205,
+          "w": 475,
+          "h": 710,
+          "title": "RADIOLOGY",
+          "tone": "panel"
+        },
+        {
+          "x": 1040,
+          "y": 205,
+          "w": 475,
+          "h": 710,
+          "title": "PLATFORM / AI",
+          "tone": "panel"
+        }
+      ]
+    },
+    {
+      "id": "04-imaging",
+      "title": "Imaging and inference pipeline",
+      "subtitle": "The MSD data contract is explicit at every boundary.",
+      "notes": "Current demo: reference mask -> measurements / viewer. Planned inference: MRI only. Never pass reference masks to the model or confuse their encoding with predictions.",
+      "kind": "PROPOSED SYSTEM",
+      "nodes": [
+        {
+          "id": "input",
+          "x": 64,
+          "y": 245,
+          "w": 310,
+          "h": 175,
+          "title": "Original MSD MRI",
+          "body": "4D channel order:\nFLAIR, T1w, T1ce, T2w",
+          "tone": "process"
+        },
+        {
+          "id": "validate",
+          "x": 450,
+          "y": 245,
+          "w": 310,
+          "h": 175,
+          "title": "Validate inputs",
+          "body": "4 sequences; 3D geometry\nAffine, units and finite values",
+          "tone": "process"
+        },
+        {
+          "id": "adapter",
+          "x": 836,
+          "y": 245,
+          "w": 310,
+          "h": 175,
+          "title": "Model input adapter",
+          "body": "Bundle role order:\nT1ce, T1w, T2w, FLAIR\nMSD channel indices [2,1,3,0]",
+          "tone": "process"
+        },
+        {
+          "id": "infer",
+          "x": 1222,
+          "y": 245,
+          "w": 310,
+          "h": 175,
+          "title": "Pinned inference",
+          "body": "Model + config + adapter IDs\nMeasured sliding-window setup",
+          "tone": "process"
+        },
+        {
+          "id": "output",
+          "x": 1222,
+          "y": 535,
+          "w": 310,
+          "h": 190,
+          "title": "Output adapter",
+          "body": "Map regions by meaning\nRestore reference geometry\nCheck nested-region policy",
+          "tone": "process"
+        },
+        {
+          "id": "measure",
+          "x": 836,
+          "y": 535,
+          "w": 310,
+          "h": 190,
+          "title": "Physical measurements",
+          "body": "WT={1,2,3}; TC={2,3}\nET={3}; units verified\nVoxel count x affine determinant",
+          "tone": "process"
+        },
+        {
+          "id": "publish",
+          "x": 450,
+          "y": 535,
+          "w": 310,
+          "h": 190,
+          "title": "Publish artifacts",
+          "body": "Immutable mask + measurements\nStudy ID, run ID and hashes\nOnly then mark completed",
+          "tone": "data"
+        },
+        {
+          "id": "viewer",
+          "x": 64,
+          "y": 535,
+          "w": 310,
+          "h": 190,
+          "title": "Human review",
+          "body": "NiiVue: 3 planes and overlays\nPrediction / reference labels\nNo automatic diagnosis",
+          "tone": "review"
+        },
+        {
+          "id": "reference",
+          "x": 64,
+          "y": 790,
+          "w": 570,
+          "h": 110,
+          "title": "Reference annotations: separate path",
+          "body": "Training / evaluation / explicitly labeled reference viewing",
+          "tone": "data"
+        },
+        {
+          "id": "evaluate",
+          "x": 836,
+          "y": 790,
+          "w": 696,
+          "h": 110,
+          "title": "Controlled evaluation (planned)",
+          "body": "Frozen subject splits; Dice, HD95 and volume error; record checkpoint overlap",
+          "tone": "review"
+        }
+      ],
+      "edges": [
+        {
+          "source": "input",
+          "target": "validate",
+          "points": [
+            [
+              374,
+              332
+            ],
+            [
+              450,
+              332
+            ]
+          ],
+          "label": "",
+          "at": null,
+          "dashed": false
+        },
+        {
+          "source": "validate",
+          "target": "adapter",
+          "points": [
+            [
+              760,
+              332
+            ],
+            [
+              836,
+              332
+            ]
+          ],
+          "label": "",
+          "at": null,
+          "dashed": false
+        },
+        {
+          "source": "adapter",
+          "target": "infer",
+          "points": [
+            [
+              1146,
+              332
+            ],
+            [
+              1222,
+              332
+            ]
+          ],
+          "label": "",
+          "at": null,
+          "dashed": false
+        },
+        {
+          "source": "infer",
+          "target": "output",
+          "points": [
+            [
+              1377,
+              420
+            ],
+            [
+              1377,
+              535
+            ]
+          ],
+          "label": "",
+          "at": null,
+          "dashed": false
+        },
+        {
+          "source": "output",
+          "target": "measure",
+          "points": [
+            [
+              1222,
+              630
+            ],
+            [
+              1146,
+              630
+            ]
+          ],
+          "label": "",
+          "at": null,
+          "dashed": false
+        },
+        {
+          "source": "measure",
+          "target": "publish",
+          "points": [
+            [
+              836,
+              630
+            ],
+            [
+              760,
+              630
+            ]
+          ],
+          "label": "",
+          "at": null,
+          "dashed": false
+        },
+        {
+          "source": "publish",
+          "target": "viewer",
+          "points": [
+            [
+              450,
+              630
+            ],
+            [
+              374,
+              630
+            ]
+          ],
+          "label": "",
+          "at": null,
+          "dashed": false
+        },
+        {
+          "source": "reference",
+          "target": "evaluate",
+          "points": [
+            [
+              634,
+              845
+            ],
+            [
+              836,
+              845
+            ]
+          ],
+          "label": "never a model input",
+          "at": [
+            641,
+            795
+          ],
+          "dashed": true
+        }
+      ],
+      "texts": [],
+      "panels": []
+    },
+    {
+      "id": "05-clinical-data",
+      "title": "Entity model: clinical ownership",
+      "subtitle": "Core relationships. IDs are UUIDs; arrows label parent-to-child cardinality.",
+      "notes": "Derive patient identity through request -> encounter -> patient. Never accept independent patient IDs on an analysis/report write. A study has at most one simulated source association.",
+      "kind": "PROPOSED SYSTEM",
+      "nodes": [
+        {
+          "id": "patient",
+          "x": 64,
+          "y": 255,
+          "w": 400,
+          "h": 215,
+          "title": "Patient",
+          "body": "id PK\nis_synthetic\ndisplay_id\ncreated_at",
+          "tone": "data"
+        },
+        {
+          "id": "encounter",
+          "x": 600,
+          "y": 255,
+          "w": 400,
+          "h": 215,
+          "title": "Encounter",
+          "body": "id PK; patient_id FK\nassigned_doctor_id FK\nopened_at\nclinical_context (synthetic in demo)",
+          "tone": "data"
+        },
+        {
+          "id": "request",
+          "x": 1136,
+          "y": 255,
+          "w": 400,
+          "h": 215,
+          "title": "ImagingRequest",
+          "body": "id PK; encounter_id FK\nrequesting_user_id FK\nassigned_radiology_scope\nstatus + requested_at",
+          "tone": "data"
+        },
+        {
+          "id": "research",
+          "x": 64,
+          "y": 625,
+          "w": 400,
+          "h": 230,
+          "title": "ResearchAsset",
+          "body": "id PK\ndataset + release + subject_id\noriginal manifest + hashes\nterms + citation",
+          "tone": "data"
+        },
+        {
+          "id": "association",
+          "x": 600,
+          "y": 625,
+          "w": 400,
+          "h": 230,
+          "title": "DemoAssociation",
+          "body": "id PK; study_id FK UNIQUE\nresearch_asset_id FK\nassociation_kind=simulated\nno authentic EHR match implied",
+          "tone": "review"
+        },
+        {
+          "id": "study",
+          "x": 1136,
+          "y": 625,
+          "w": 400,
+          "h": 230,
+          "title": "ImagingStudy",
+          "body": "id PK; request_id FK\nmanifest + geometry + units\nvalidation_status\nimmutable imported artifacts",
+          "tone": "data"
+        }
+      ],
+      "edges": [
+        {
+          "source": "patient",
+          "target": "encounter",
+          "points": [
+            [
+              464,
+              360
+            ],
+            [
+              600,
+              360
+            ]
+          ],
+          "label": "1 : many",
+          "at": [
+            468,
+            310
+          ],
+          "dashed": false
+        },
+        {
+          "source": "encounter",
+          "target": "request",
+          "points": [
+            [
+              1000,
+              360
+            ],
+            [
+              1136,
+              360
+            ]
+          ],
+          "label": "1 : many",
+          "at": [
+            1007,
+            310
+          ],
+          "dashed": false
+        },
+        {
+          "source": "request",
+          "target": "study",
+          "points": [
+            [
+              1336,
+              470
+            ],
+            [
+              1336,
+              625
+            ]
+          ],
+          "label": "1 : many",
+          "at": [
+            1360,
+            525
+          ],
+          "dashed": false
+        },
+        {
+          "source": "research",
+          "target": "association",
+          "points": [
+            [
+              464,
+              740
+            ],
+            [
+              600,
+              740
+            ]
+          ],
+          "label": "1 : many",
+          "at": [
+            468,
+            690
+          ],
+          "dashed": false
+        },
+        {
+          "source": "study",
+          "target": "association",
+          "points": [
+            [
+              1136,
+              740
+            ],
+            [
+              1000,
+              740
+            ]
+          ],
+          "label": "1 : 0..1",
+          "at": [
+            1007,
+            690
+          ],
+          "dashed": false
+        }
+      ],
+      "texts": [],
+      "panels": []
+    },
+    {
+      "id": "06-result-data",
+      "title": "Entity model: analysis and review",
+      "subtitle": "Store output provenance and the exact review decision used by a report.",
+      "notes": "Report approval checks study equality, accepted exact version and cited review event in one transaction. Rejection can produce a manual report with result_version_id=NULL.",
+      "kind": "PROPOSED SYSTEM",
+      "nodes": [
+        {
+          "id": "study",
+          "x": 64,
+          "y": 240,
+          "w": 400,
+          "h": 220,
+          "title": "ImagingStudy",
+          "body": "id PK; request_id FK\nSee clinical ownership diagram\nValidated input manifest\nImmutable imported MRI",
+          "tone": "data"
+        },
+        {
+          "id": "run",
+          "x": 600,
+          "y": 240,
+          "w": 400,
+          "h": 220,
+          "title": "AIRun",
+          "body": "id PK; study_id FK\nmodel / config / adapter hashes\nstate + claim_token\nidempotency_key + attempt history",
+          "tone": "data"
+        },
+        {
+          "id": "version",
+          "x": 1136,
+          "y": 240,
+          "w": 400,
+          "h": 220,
+          "title": "SegmentationVersion",
+          "body": "id PK; study_id FK\nrun_id FK (nullable for correction)\nparent_version_id FK (nullable)\nmask_artifact_id FK + source_kind",
+          "tone": "data"
+        },
+        {
+          "id": "artifact",
+          "x": 64,
+          "y": 615,
+          "w": 400,
+          "h": 230,
+          "title": "Artifact",
+          "body": "id PK; study_id FK\nkind + immutable storage_key\nSHA-256 + bytes + format\ngeometry + units where applicable",
+          "tone": "data"
+        },
+        {
+          "id": "report",
+          "x": 600,
+          "y": 615,
+          "w": 400,
+          "h": 230,
+          "title": "RadiologyReport",
+          "body": "id PK; study_id FK\nresult_version_id FK (nullable)\nreview_event_id FK (nullable)\nrevision + approved_by + amends_id",
+          "tone": "review"
+        },
+        {
+          "id": "review",
+          "x": 1136,
+          "y": 615,
+          "w": 400,
+          "h": 230,
+          "title": "ReviewEvent",
+          "body": "id PK; version_id FK\nreviewer_user_id FK\naccepted / rejected + rationale\nUTC time; append-only event",
+          "tone": "review"
+        }
+      ],
+      "edges": [
+        {
+          "source": "study",
+          "target": "run",
+          "points": [
+            [
+              464,
+              345
+            ],
+            [
+              600,
+              345
+            ]
+          ],
+          "label": "1 : many",
+          "at": [
+            468,
+            295
+          ],
+          "dashed": false
+        },
+        {
+          "source": "run",
+          "target": "version",
+          "points": [
+            [
+              1000,
+              345
+            ],
+            [
+              1136,
+              345
+            ]
+          ],
+          "label": "1 : 0..1",
+          "at": [
+            1004,
+            285
+          ],
+          "dashed": false
+        },
+        {
+          "source": "version",
+          "target": "review",
+          "points": [
+            [
+              1336,
+              460
+            ],
+            [
+              1336,
+              615
+            ]
+          ],
+          "label": "1 : many",
+          "at": [
+            1360,
+            515
+          ],
+          "dashed": false
+        },
+        {
+          "source": "review",
+          "target": "report",
+          "points": [
+            [
+              1136,
+              730
+            ],
+            [
+              1000,
+              730
+            ]
+          ],
+          "label": "1 : many",
+          "at": [
+            1007,
+            675
+          ],
+          "dashed": false
+        },
+        {
+          "source": "study",
+          "target": "artifact",
+          "points": [
+            [
+              264,
+              460
+            ],
+            [
+              264,
+              615
+            ]
+          ],
+          "label": "1 : many",
+          "at": [
+            285,
+            515
+          ],
+          "dashed": false
+        }
+      ],
+      "texts": [
+        {
+          "x": 590,
+          "y": 490,
+          "text": "A correction is a new version, not an edit of an approved artifact.",
+          "size": 21,
+          "width": 440,
+          "bold": true,
+          "color": "#435c5c"
+        }
+      ],
+      "panels": []
+    },
+    {
+      "id": "07-sequence",
+      "title": "Asynchronous analysis sequence",
+      "subtitle": "Proposed transaction + outbox design. Repeated delivery must be safe.",
+      "notes": "A publisher crash must not lose a committed job. Duplicate delivery is handled by atomic run claims; a stale worker cannot publish using an expired claim token.",
+      "kind": "PROPOSED SYSTEM",
+      "nodes": [
+        {
+          "id": "a0",
+          "x": 54,
+          "y": 225,
+          "w": 198,
+          "h": 75,
+          "title": "Browser",
+          "body": "",
+          "tone": "person"
+        },
+        {
+          "id": "a1",
+          "x": 269,
+          "y": 225,
+          "w": 198,
+          "h": 75,
+          "title": "FastAPI",
+          "body": "",
+          "tone": "process"
+        },
+        {
+          "id": "a2",
+          "x": 484,
+          "y": 225,
+          "w": 198,
+          "h": 75,
+          "title": "PostgreSQL",
+          "body": "",
+          "tone": "data"
+        },
+        {
+          "id": "a3",
+          "x": 699,
+          "y": 225,
+          "w": 198,
+          "h": 75,
+          "title": "Dispatcher",
+          "body": "",
+          "tone": "process"
+        },
+        {
+          "id": "a4",
+          "x": 914,
+          "y": 225,
+          "w": 198,
+          "h": 75,
+          "title": "Redis",
+          "body": "",
+          "tone": "data"
+        },
+        {
+          "id": "a5",
+          "x": 1129,
+          "y": 225,
+          "w": 198,
+          "h": 75,
+          "title": "Worker",
+          "body": "",
+          "tone": "process"
+        },
+        {
+          "id": "a6",
+          "x": 1344,
+          "y": 225,
+          "w": 198,
+          "h": 75,
+          "title": "Artifact store",
+          "body": "",
+          "tone": "data"
+        }
+      ],
+      "edges": [
+        {
+          "source": "a0",
+          "target": "a1",
+          "points": [
+            [
+              153,
+              332
+            ],
+            [
+              368,
+              332
+            ]
+          ],
+          "label": "POST study AI run + idempotency key",
+          "at": [
+            165,
+            307
+          ],
+          "dashed": false
+        },
+        {
+          "source": "a1",
+          "target": "a2",
+          "points": [
+            [
+              368,
+              372
+            ],
+            [
+              583,
+              372
+            ]
+          ],
+          "label": "Transaction: run + pending outbox",
+          "at": [
+            380,
+            347
+          ],
+          "dashed": false
+        },
+        {
+          "source": "a2",
+          "target": "a1",
+          "points": [
+            [
+              583,
+              412
+            ],
+            [
+              368,
+              412
+            ]
+          ],
+          "label": "Commit before dispatch",
+          "at": [
+            380,
+            387
+          ],
+          "dashed": false
+        },
+        {
+          "source": "a1",
+          "target": "a0",
+          "points": [
+            [
+              368,
+              452
+            ],
+            [
+              153,
+              452
+            ]
+          ],
+          "label": "202 Accepted + run ID",
+          "at": [
+            165,
+            427
+          ],
+          "dashed": false
+        },
+        {
+          "source": "a3",
+          "target": "a2",
+          "points": [
+            [
+              798,
+              492
+            ],
+            [
+              583,
+              492
+            ]
+          ],
+          "label": "Claim pending outbox",
+          "at": [
+            595,
+            467
+          ],
+          "dashed": false
+        },
+        {
+          "source": "a3",
+          "target": "a4",
+          "points": [
+            [
+              798,
+              532
+            ],
+            [
+              1013,
+              532
+            ]
+          ],
+          "label": "Publish run ID; record delivery",
+          "at": [
+            810,
+            507
+          ],
+          "dashed": false
+        },
+        {
+          "source": "a4",
+          "target": "a5",
+          "points": [
+            [
+              1013,
+              572
+            ],
+            [
+              1228,
+              572
+            ]
+          ],
+          "label": "Task delivery may repeat",
+          "at": [
+            1025,
+            547
+          ],
+          "dashed": false
+        },
+        {
+          "source": "a5",
+          "target": "a2",
+          "points": [
+            [
+              1228,
+              612
+            ],
+            [
+              583,
+              612
+            ]
+          ],
+          "label": "Atomic claim + attempt / lease",
+          "at": [
+            595,
+            587
+          ],
+          "dashed": false
+        },
+        {
+          "source": "a5",
+          "target": "a6",
+          "points": [
+            [
+              1228,
+              652
+            ],
+            [
+              1443,
+              652
+            ]
+          ],
+          "label": "Read validated MRI; write staged outputs",
+          "at": [
+            1240,
+            627
+          ],
+          "dashed": false
+        },
+        {
+          "source": "a5",
+          "target": "a6",
+          "points": [
+            [
+              1228,
+              692
+            ],
+            [
+              1443,
+              692
+            ]
+          ],
+          "label": "Publish immutable files after validation",
+          "at": [
+            1240,
+            667
+          ],
+          "dashed": false
+        },
+        {
+          "source": "a5",
+          "target": "a2",
+          "points": [
+            [
+              1228,
+              732
+            ],
+            [
+              583,
+              732
+            ]
+          ],
+          "label": "Commit completed state + artifact rows",
+          "at": [
+            595,
+            707
+          ],
+          "dashed": false
+        },
+        {
+          "source": "a0",
+          "target": "a1",
+          "points": [
+            [
+              153,
+              772
+            ],
+            [
+              368,
+              772
+            ]
+          ],
+          "label": "GET run status",
+          "at": [
+            165,
+            747
+          ],
+          "dashed": false
+        },
+        {
+          "source": "a1",
+          "target": "a2",
+          "points": [
+            [
+              368,
+              812
+            ],
+            [
+              583,
+              812
+            ]
+          ],
+          "label": "Read authoritative state",
+          "at": [
+            380,
+            787
+          ],
+          "dashed": false
+        },
+        {
+          "source": "a1",
+          "target": "a0",
+          "points": [
+            [
+              368,
+              852
+            ],
+            [
+              153,
+              852
+            ]
+          ],
+          "label": "State + authorized artifact references",
+          "at": [
+            165,
+            827
+          ],
+          "dashed": false
+        }
+      ],
+      "texts": [],
+      "panels": [],
+      "lines": [
+        {
+          "points": [
+            [
+              153,
+              300
+            ],
+            [
+              153,
+              905
+            ]
+          ],
+          "dashed": true
+        },
+        {
+          "points": [
+            [
+              368,
+              300
+            ],
+            [
+              368,
+              905
+            ]
+          ],
+          "dashed": true
+        },
+        {
+          "points": [
+            [
+              583,
+              300
+            ],
+            [
+              583,
+              905
+            ]
+          ],
+          "dashed": true
+        },
+        {
+          "points": [
+            [
+              798,
+              300
+            ],
+            [
+              798,
+              905
+            ]
+          ],
+          "dashed": true
+        },
+        {
+          "points": [
+            [
+              1013,
+              300
+            ],
+            [
+              1013,
+              905
+            ]
+          ],
+          "dashed": true
+        },
+        {
+          "points": [
+            [
+              1228,
+              300
+            ],
+            [
+              1228,
+              905
+            ]
+          ],
+          "dashed": true
+        },
+        {
+          "points": [
+            [
+              1443,
+              300
+            ],
+            [
+              1443,
+              905
+            ]
+          ],
+          "dashed": true
+        }
+      ]
+    },
+    {
+      "id": "08-states",
+      "title": "State transitions and review invariants",
+      "subtitle": "Analysis, segmentation review and reporting have separate lifecycles.",
+      "notes": "A rerun creates a new AIRun and output version. Previous approvals remain attached to the older artifact/report; they never migrate to a new result automatically.",
+      "kind": "PROPOSED SYSTEM",
+      "nodes": [
+        {
+          "id": "pending",
+          "x": 100,
+          "y": 300,
+          "w": 280,
+          "h": 100,
+          "title": "Dispatch pending",
+          "body": "Committed run + outbox",
+          "tone": "process"
+        },
+        {
+          "id": "queued",
+          "x": 450,
+          "y": 300,
+          "w": 280,
+          "h": 100,
+          "title": "Queued",
+          "body": "Await worker claim",
+          "tone": "process"
+        },
+        {
+          "id": "running",
+          "x": 450,
+          "y": 495,
+          "w": 280,
+          "h": 100,
+          "title": "Running",
+          "body": "Attempt + claim token",
+          "tone": "process"
+        },
+        {
+          "id": "completed",
+          "x": 450,
+          "y": 735,
+          "w": 280,
+          "h": 110,
+          "title": "Completed",
+          "body": "Artifacts safely published",
+          "tone": "process"
+        },
+        {
+          "id": "failed",
+          "x": 100,
+          "y": 495,
+          "w": 280,
+          "h": 110,
+          "title": "Failed",
+          "body": "Reason + retry policy",
+          "tone": "failure"
+        },
+        {
+          "id": "reviewpending",
+          "x": 855,
+          "y": 300,
+          "w": 285,
+          "h": 100,
+          "title": "Review pending",
+          "body": "Exact version + checksum",
+          "tone": "review"
+        },
+        {
+          "id": "decision",
+          "x": 1205,
+          "y": 300,
+          "w": 285,
+          "h": 100,
+          "title": "Accept or reject",
+          "body": "Append a review event",
+          "tone": "review"
+        },
+        {
+          "id": "draft",
+          "x": 855,
+          "y": 510,
+          "w": 285,
+          "h": 130,
+          "title": "Draft report",
+          "body": "Use accepted exact result\nor exclude it explicitly",
+          "tone": "process"
+        },
+        {
+          "id": "approved",
+          "x": 1205,
+          "y": 510,
+          "w": 285,
+          "h": 130,
+          "title": "Approved report",
+          "body": "Freeze text, author, source\nand cited review event",
+          "tone": "review"
+        },
+        {
+          "id": "ack",
+          "x": 1205,
+          "y": 765,
+          "w": 285,
+          "h": 125,
+          "title": "Doctor acknowledgment",
+          "body": "Separate read/review record",
+          "tone": "person"
+        }
+      ],
+      "edges": [
+        {
+          "source": "pending",
+          "target": "queued",
+          "points": [
+            [
+              380,
+              350
+            ],
+            [
+              450,
+              350
+            ]
+          ],
+          "label": "",
+          "at": null,
+          "dashed": false
+        },
+        {
+          "source": "queued",
+          "target": "running",
+          "points": [
+            [
+              590,
+              400
+            ],
+            [
+              590,
+              495
+            ]
+          ],
+          "label": "",
+          "at": null,
+          "dashed": false
+        },
+        {
+          "source": "running",
+          "target": "completed",
+          "points": [
+            [
+              590,
+              595
+            ],
+            [
+              590,
+              735
+            ]
+          ],
+          "label": "success",
+          "at": [
+            610,
+            640
+          ],
+          "dashed": false
+        },
+        {
+          "source": "running",
+          "target": "failed",
+          "points": [
+            [
+              450,
+              545
+            ],
+            [
+              380,
+              545
+            ]
+          ],
+          "label": "",
+          "at": null,
+          "dashed": false
+        },
+        {
+          "source": "failed",
+          "target": "pending",
+          "points": [
+            [
+              240,
+              495
+            ],
+            [
+              240,
+              400
+            ]
+          ],
+          "label": "new attempt",
+          "at": [
+            100,
+            430
+          ],
+          "dashed": false
+        },
+        {
+          "source": "reviewpending",
+          "target": "decision",
+          "points": [
+            [
+              1140,
+              350
+            ],
+            [
+              1205,
+              350
+            ]
+          ],
+          "label": "",
+          "at": null,
+          "dashed": false
+        },
+        {
+          "source": "decision",
+          "target": "draft",
+          "points": [
+            [
+              1347,
+              400
+            ],
+            [
+              1347,
+              455
+            ],
+            [
+              998,
+              455
+            ],
+            [
+              998,
+              510
+            ]
+          ],
+          "label": "",
+          "at": null,
+          "dashed": false
+        },
+        {
+          "source": "draft",
+          "target": "approved",
+          "points": [
+            [
+              1140,
+              575
+            ],
+            [
+              1205,
+              575
+            ]
+          ],
+          "label": "",
+          "at": null,
+          "dashed": false
+        },
+        {
+          "source": "approved",
+          "target": "ack",
+          "points": [
+            [
+              1347,
+              640
+            ],
+            [
+              1347,
+              765
+            ]
+          ],
+          "label": "",
+          "at": null,
+          "dashed": false
+        }
+      ],
+      "texts": [
+        {
+          "x": 100,
+          "y": 655,
+          "text": "Invalid input is rejected before a run is created. OOM/corrupt output cannot produce a completed result.",
+          "size": 21,
+          "width": 280,
+          "bold": false,
+          "color": "#435c5c"
+        },
+        {
+          "x": 855,
+          "y": 720,
+          "text": "Amendments create a new report. Approved text is not edited in place.",
+          "size": 21,
+          "width": 290,
+          "bold": true,
+          "color": "#435c5c"
+        }
+      ],
+      "panels": [
+        {
+          "x": 64,
+          "y": 225,
+          "w": 710,
+          "h": 680,
+          "title": "ANALYSIS RUN",
+          "tone": "panel"
+        },
+        {
+          "x": 810,
+          "y": 225,
+          "w": 726,
+          "h": 680,
+          "title": "REVIEW AND REPORT",
+          "tone": "panel"
+        }
+      ]
+    },
+    {
+      "id": "09-access",
+      "title": "Access, deployment and recovery",
+      "subtitle": "Proposed controls to implement and verify, not claims about the current demo.",
+      "notes": "Current demo role labels are not security. The target API must authorize every record and file access, including guessed URLs. No clinical certification is claimed.",
+      "kind": "PROPOSED SYSTEM",
+      "nodes": [
+        {
+          "id": "boundary",
+          "x": 64,
+          "y": 700,
+          "w": 455,
+          "h": 185,
+          "title": "Trust boundaries",
+          "body": "Browser -> session / CSRF checks\nAPI -> object ownership checks\nFiles -> authorized study context",
+          "tone": "process"
+        },
+        {
+          "id": "deploy",
+          "x": 570,
+          "y": 700,
+          "w": 455,
+          "h": 185,
+          "title": "Minimal deployment",
+          "body": "Same-origin HTTPS edge\nAPI + PostgreSQL + private files\nLinux queue / GPU worker",
+          "tone": "data"
+        },
+        {
+          "id": "recover",
+          "x": 1080,
+          "y": 700,
+          "w": 455,
+          "h": 185,
+          "title": "Failure recovery",
+          "body": "Outbox replay + idempotent claim\nStaged files never shown as final\nConsistent DB/file restore rehearsal",
+          "tone": "review"
+        }
+      ],
+      "edges": [],
+      "texts": [],
+      "panels": [],
+      "table": {
+        "x": 64,
+        "y": 235,
+        "widths": [
+          350,
+          280,
+          280,
+          280,
+          280
+        ],
+        "rows": [
+          [
+            "Action / scope",
+            "Doctor",
+            "Radiology",
+            "Administrator",
+            "Worker"
+          ],
+          [
+            "Create encounter / request",
+            "Assigned cases",
+            "Only if doctor role",
+            "No implicit grant",
+            "No"
+          ],
+          [
+            "Import MRI / start analysis",
+            "Not by default",
+            "Assigned requests",
+            "No implicit grant",
+            "No browser action"
+          ],
+          [
+            "Review result / approve report",
+            "Only if reviewer role",
+            "Assigned studies",
+            "No implicit grant",
+            "No"
+          ],
+          [
+            "Read report / image artifact",
+            "Assigned cases",
+            "Assigned studies",
+            "Explicit clinical grant",
+            "Run inputs / outputs"
+          ],
+          [
+            "Manage users / settings",
+            "No",
+            "No",
+            "Technical scope",
+            "No"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "10-doctor-wireframe",
+      "title": "Doctor workspace wireframe",
+      "subtitle": "Lead with the encounter and professional handoff, not an isolated prediction.",
+      "notes": "Proposed screen. Fictional patient identity and research source remain visibly distinct. No patient portal, prescription engine or pharmacy workflow is included in the assessed core.",
+      "kind": "CONCEPT WIREFRAME",
+      "nodes": [
+        {
+          "id": "context",
+          "x": 325,
+          "y": 360,
+          "w": 700,
+          "h": 180,
+          "title": "Encounter context",
+          "body": "Fictional narrative and reason for request\nAssigned referring doctor\nOne patient / encounter ownership chain",
+          "tone": "person"
+        },
+        {
+          "id": "requestaction",
+          "x": 1070,
+          "y": 360,
+          "w": 420,
+          "h": 180,
+          "title": "Request brain MRI",
+          "body": "Supported protocol explanation\nCreate request under this encounter",
+          "tone": "review"
+        },
+        {
+          "id": "requests",
+          "x": 325,
+          "y": 585,
+          "w": 700,
+          "h": 255,
+          "title": "Imaging requests",
+          "body": "REQ-001 | Requested -> Imported -> Analysis -> Report\nStudy source: MSD / BRATS_087\nAnalysis state and review state shown separately\nOpen assigned study or approved report",
+          "tone": "data"
+        },
+        {
+          "id": "report",
+          "x": 1070,
+          "y": 585,
+          "w": 420,
+          "h": 255,
+          "title": "Latest approved report",
+          "body": "Report revision and reviewer\nAI result used: yes / no\nExact source version and time\n[Open report] [Mark reviewed]",
+          "tone": "review"
+        }
+      ],
+      "edges": [],
+      "texts": [
+        {
+          "x": 90,
+          "y": 250,
+          "text": "WORKSPACE",
+          "size": 18,
+          "width": 170,
+          "bold": true,
+          "color": "#435c5c"
+        },
+        {
+          "x": 90,
+          "y": 320,
+          "text": "My worklist",
+          "size": 21,
+          "width": 170,
+          "bold": false,
+          "color": "#435c5c"
+        },
+        {
+          "x": 90,
+          "y": 380,
+          "text": "Encounters",
+          "size": 21,
+          "width": 170,
+          "bold": false,
+          "color": "#435c5c"
+        },
+        {
+          "x": 90,
+          "y": 440,
+          "text": "Imaging studies",
+          "size": 21,
+          "width": 170,
+          "bold": false,
+          "color": "#435c5c"
+        },
+        {
+          "x": 90,
+          "y": 500,
+          "text": "Reports",
+          "size": 21,
+          "width": 170,
+          "bold": false,
+          "color": "#435c5c"
+        },
+        {
+          "x": 90,
+          "y": 830,
+          "text": "Role shown here is illustrative.",
+          "size": 17,
+          "width": 165,
+          "bold": false,
+          "color": "#435c5c"
+        },
+        {
+          "x": 325,
+          "y": 255,
+          "text": "Demo patient 001 / Encounter ENC-001",
+          "size": 27,
+          "width": 1140,
+          "bold": true,
+          "color": "#435c5c"
+        },
+        {
+          "x": 325,
+          "y": 302,
+          "text": "FICTIONAL CLINICAL RECORD - source MRI association is simulated",
+          "size": 18,
+          "width": 1100,
+          "bold": false,
+          "color": "#9a6b29"
+        }
+      ],
+      "panels": [
+        {
+          "x": 64,
+          "y": 220,
+          "w": 1472,
+          "h": 690,
+          "title": "",
+          "tone": "panel"
+        },
+        {
+          "x": 64,
+          "y": 220,
+          "w": 225,
+          "h": 690,
+          "title": "",
+          "tone": "panel"
+        }
+      ]
+    },
+    {
+      "id": "11-radiology-wireframe",
+      "title": "Radiology review wireframe",
+      "subtitle": "Make image context, output provenance and review decisions visible together.",
+      "notes": "Concept only: the existing demo already renders real images, but this authenticated multi-user screen and genuine AI prediction mode remain planned.",
+      "kind": "CONCEPT WIREFRAME",
+      "nodes": [
+        {
+          "id": "summary",
+          "x": 1150,
+          "y": 355,
+          "w": 340,
+          "h": 200,
+          "title": "Run provenance",
+          "body": "Run ID / model / adapter\nOutput version + checksum\nInference runtime and status\nPrediction != reference",
+          "tone": "data"
+        },
+        {
+          "id": "review",
+          "x": 1150,
+          "y": 590,
+          "w": 340,
+          "h": 260,
+          "title": "Review exact version",
+          "body": "WT / TC / ET volume in mL\nInspect all planes\n[Accept] [Reject] + rationale\nDraft report separately",
+          "tone": "review"
+        },
+        {
+          "id": "viewercontrols",
+          "x": 325,
+          "y": 755,
+          "w": 785,
+          "h": 95,
+          "title": "Viewer controls",
+          "body": "T1ce | T1 | T2 | FLAIR     Overlay opacity     Planes / 3D",
+          "tone": "process"
+        }
+      ],
+      "edges": [],
+      "texts": [
+        {
+          "x": 90,
+          "y": 250,
+          "text": "WORKSPACE",
+          "size": 18,
+          "width": 170,
+          "bold": true,
+          "color": "#435c5c"
+        },
+        {
+          "x": 90,
+          "y": 320,
+          "text": "My worklist",
+          "size": 21,
+          "width": 170,
+          "bold": false,
+          "color": "#435c5c"
+        },
+        {
+          "x": 90,
+          "y": 380,
+          "text": "Encounters",
+          "size": 21,
+          "width": 170,
+          "bold": false,
+          "color": "#435c5c"
+        },
+        {
+          "x": 90,
+          "y": 440,
+          "text": "Imaging studies",
+          "size": 21,
+          "width": 170,
+          "bold": false,
+          "color": "#435c5c"
+        },
+        {
+          "x": 90,
+          "y": 500,
+          "text": "Reports",
+          "size": 21,
+          "width": 170,
+          "bold": false,
+          "color": "#435c5c"
+        },
+        {
+          "x": 90,
+          "y": 830,
+          "text": "Role shown here is illustrative.",
+          "size": 17,
+          "width": 165,
+          "bold": false,
+          "color": "#435c5c"
+        },
+        {
+          "x": 325,
+          "y": 255,
+          "text": "Study / Encounter / Source case",
+          "size": 27,
+          "width": 1140,
+          "bold": true,
+          "color": "#435c5c"
+        },
+        {
+          "x": 325,
+          "y": 302,
+          "text": "MODE: AI prediction [planned]  |  Dataset reference [demo]",
+          "size": 19,
+          "width": 1100,
+          "bold": false,
+          "color": "#9a6b29"
+        },
+        {
+          "x": 345,
+          "y": 675,
+          "text": "Actual NIfTI images render here; this is a structural wireframe.",
+          "size": 17,
+          "width": 735,
+          "bold": false,
+          "color": "#435c5c"
+        }
+      ],
+      "panels": [
+        {
+          "x": 64,
+          "y": 220,
+          "w": 1472,
+          "h": 690,
+          "title": "",
+          "tone": "panel"
+        },
+        {
+          "x": 64,
+          "y": 220,
+          "w": 225,
+          "h": 690,
+          "title": "",
+          "tone": "panel"
+        },
+        {
+          "x": 325,
+          "y": 355,
+          "w": 785,
+          "h": 365,
+          "title": "NiiVue multiplanar canvas",
+          "tone": "panel"
+        },
+        {
+          "x": 345,
+          "y": 420,
+          "w": 230,
+          "h": 245,
+          "title": "AXIAL",
+          "tone": "panel"
+        },
+        {
+          "x": 595,
+          "y": 420,
+          "w": 230,
+          "h": 245,
+          "title": "CORONAL",
+          "tone": "panel"
+        },
+        {
+          "x": 845,
+          "y": 420,
+          "w": 230,
+          "h": 245,
+          "title": "SAGITTAL",
+          "tone": "panel"
+        }
+      ],
+      "lines": [
+        {
+          "points": [
+            [
+              360,
+              550
+            ],
+            [
+              560,
+              550
+            ]
+          ],
+          "dashed": false
+        },
+        {
+          "points": [
+            [
+              460,
+              465
+            ],
+            [
+              460,
+              645
+            ]
+          ],
+          "dashed": false
+        },
+        {
+          "points": [
+            [
+              610,
+              550
+            ],
+            [
+              810,
+              550
+            ]
+          ],
+          "dashed": false
+        },
+        {
+          "points": [
+            [
+              710,
+              465
+            ],
+            [
+              710,
+              645
+            ]
+          ],
+          "dashed": false
+        },
+        {
+          "points": [
+            [
+              860,
+              550
+            ],
+            [
+              1060,
+              550
+            ]
+          ],
+          "dashed": false
+        },
+        {
+          "points": [
+            [
+              960,
+              465
+            ],
+            [
+              960,
+              645
+            ]
+          ],
+          "dashed": false
+        }
+      ]
+    },
+    {
+      "id": "12-report-wireframe",
+      "title": "Report approval wireframe",
+      "subtitle": "A reviewed image result and an approved report are two different decisions.",
+      "notes": "Approval is a server transaction. A rejected/unreviewed result cannot be included as accepted AI evidence. Manual reporting remains available when AI output is excluded.",
+      "kind": "CONCEPT WIREFRAME",
+      "nodes": [
+        {
+          "id": "association",
+          "x": 325,
+          "y": 325,
+          "w": 1145,
+          "h": 110,
+          "title": "Case and provenance",
+          "body": "Patient -> encounter -> request -> study | exact result version and review event IDs",
+          "tone": "data"
+        },
+        {
+          "id": "draft",
+          "x": 325,
+          "y": 480,
+          "w": 710,
+          "h": 290,
+          "title": "Reviewer-authored report",
+          "body": "Findings and limitations entered by reviewer\nAI used: yes / no\nInclude only a specifically accepted result\nApproved report becomes immutable\n[Save draft] [Approve report]",
+          "tone": "person"
+        },
+        {
+          "id": "policy",
+          "x": 1080,
+          "y": 480,
+          "w": 390,
+          "h": 180,
+          "title": "Pre-approval checks",
+          "body": "Same study / authorized reviewer\nAccepted exact version if used\nExpected report revision matches",
+          "tone": "review"
+        },
+        {
+          "id": "manual",
+          "x": 1080,
+          "y": 700,
+          "w": 390,
+          "h": 160,
+          "title": "Rejected result path",
+          "body": "Exclude segmentation and volumes\nApprove a manual report\nPreserve rejection in the audit trail",
+          "tone": "failure"
+        }
+      ],
+      "edges": [],
+      "texts": [
+        {
+          "x": 90,
+          "y": 250,
+          "text": "WORKSPACE",
+          "size": 18,
+          "width": 170,
+          "bold": true,
+          "color": "#435c5c"
+        },
+        {
+          "x": 90,
+          "y": 320,
+          "text": "My worklist",
+          "size": 21,
+          "width": 170,
+          "bold": false,
+          "color": "#435c5c"
+        },
+        {
+          "x": 90,
+          "y": 380,
+          "text": "Encounters",
+          "size": 21,
+          "width": 170,
+          "bold": false,
+          "color": "#435c5c"
+        },
+        {
+          "x": 90,
+          "y": 440,
+          "text": "Imaging studies",
+          "size": 21,
+          "width": 170,
+          "bold": false,
+          "color": "#435c5c"
+        },
+        {
+          "x": 90,
+          "y": 500,
+          "text": "Reports",
+          "size": 21,
+          "width": 170,
+          "bold": false,
+          "color": "#435c5c"
+        },
+        {
+          "x": 90,
+          "y": 830,
+          "text": "Role shown here is illustrative.",
+          "size": 17,
+          "width": 165,
+          "bold": false,
+          "color": "#435c5c"
+        },
+        {
+          "x": 325,
+          "y": 255,
+          "text": "Study report / Draft revision",
+          "size": 27,
+          "width": 1140,
+          "bold": true,
+          "color": "#435c5c"
+        },
+        {
+          "x": 325,
+          "y": 820,
+          "text": "Doctor view: approved report is read-only; amendments create a new report revision.",
+          "size": 21,
+          "width": 710,
+          "bold": true,
+          "color": "#435c5c"
+        }
+      ],
+      "panels": [
+        {
+          "x": 64,
+          "y": 220,
+          "w": 1472,
+          "h": 690,
+          "title": "",
+          "tone": "panel"
+        },
+        {
+          "x": 64,
+          "y": 220,
+          "w": 225,
+          "h": 690,
+          "title": "",
+          "tone": "panel"
+        }
+      ]
+    }
+  ]
+}

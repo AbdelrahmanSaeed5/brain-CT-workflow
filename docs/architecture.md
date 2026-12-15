@@ -1,5 +1,11 @@
 # Architecture and object ownership
 
+The expanded [system design book](design/README.md) contains the context/container
+views, clinical and inference workflows, entity models, asynchronous sequence,
+state rules, access matrix and proposed screens. The
+[implementation notes](design/implementation-notes.md) define target contracts and
+transaction invariants. These are proposed designs; the runnable demo is a smaller slice.
+
 ```mermaid
 flowchart TD
   UI[React application and NiiVue] --> API[FastAPI and authorization]
@@ -28,10 +34,12 @@ versions stay immutable. Corrections and reruns create new versions.
 ## Initial API boundaries
 
 - POST /encounters
-- POST /imaging-requests
+- POST /encounters/{id}/imaging-requests
 - POST /imaging-requests/{id}/studies
 - POST /studies/{id}/ai-runs
 - GET /ai-runs/{id}
+- GET /studies/{id}/artifacts/{artifact_id}
+- POST /segmentation-versions/{id}/reviews
 - POST /reports/{id}/approve
 
 Schemas and state transitions must be agreed before frontend/backend implementation.

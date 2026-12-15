@@ -258,7 +258,7 @@ FHIR concepts will inform future mappings: Patient, Encounter, ServiceRequest, I
 | API operation | Intended behavior |
 |---|---|
 | POST /encounters | Create an encounter under an authorized patient. |
-| POST /imaging-requests | Create an encounter-linked MRI request. |
+| POST /encounters/{id}/imaging-requests | Create an encounter-linked MRI request. |
 | POST /imaging-requests/{id}/studies | Import a study into the selected request and initiate validation. |
 | POST /studies/{id}/ai-runs | Create an idempotent analysis operation and return its run identifier. |
 | GET /ai-runs/{id} | Return safe status, provenance and permitted result references. |
@@ -379,3 +379,7 @@ The bibliography identifies the primary sources supporting the proposed design a
 13. Frontend maintainers. [React](https://react.dev/learn), [TypeScript](https://www.typescriptlang.org/docs/), [Vite](https://vite.dev/guide/), [Tailwind CSS](https://tailwindcss.com/docs/installation/using-vite), [React Router](https://reactrouter.com/start/declarative/installation) and [TanStack Query](https://tanstack.com/query/latest/docs/framework/react/overview).
 14. Baid, Ujjwal, et al. 2021. “The RSNA-ASNR-MICCAI BraTS 2021 Benchmark on Brain Tumor Segmentation and Radiogenomic Classification.” arXiv:2107.02314. [Primary benchmark paper](https://arxiv.org/abs/2107.02314).
 15. Myronenko, Andriy. 2018. “3D MRI Brain Tumor Segmentation Using Autoencoder Regularization.” arXiv:1810.11654. [Primary architecture paper](https://arxiv.org/abs/1810.11654).
+
+## Expanded implementation design
+
+The [12-view system design book](design/README.md) specifies context, containers, workflows, entity models, analysis sequence, state rules, permissions and wireframes. The [implementation notes](design/implementation-notes.md) define target API and publication/review invariants; these remain proposed capabilities.

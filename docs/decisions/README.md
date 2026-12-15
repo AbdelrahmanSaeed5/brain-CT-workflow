@@ -10,3 +10,4 @@ provenance; patient/pharmacy/DICOM extensions deferred.
 Still open: actual team assignments, exact deadline, GPU compatibility, dependency versions, source-code license and final product name.
 
 - [ADR 0002: MSD cohort and local demo](0002-msd-and-local-demo.md)
+- [ADR 0003: Target design baseline and durable analysis dispatch](0003-design-baseline.md)

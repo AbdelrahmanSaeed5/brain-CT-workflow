@@ -1,0 +1,5 @@
+flowchart LR
+    context["Encounter context<br/>Fictional narrative and reason for request<br/>Assigned referring doctor<br/>One patient / encounter ownership chain"]
+    requestaction["Request brain MRI<br/>Supported protocol explanation<br/>Create request under this encounter"]
+    requests["Imaging requests<br/>REQ-001 | Requested -&gt; Imported -&gt; Analysis -&gt; Report<br/>Study source: MSD / BRATS_087<br/>Analysis state and review state shown separately<br/>Open assigned study or approved report"]
+    report["Latest approved report<br/>Report revision and reviewer<br/>AI result used: yes / no<br/>Exact source version and time<br/>[Open report] [Mark reviewed]"]

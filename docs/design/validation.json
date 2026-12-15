@@ -1,0 +1,69 @@
+{
+  "status": "passed",
+  "boards": 12,
+  "external_network": "blocked",
+  "checks": [
+    "all 12 navigation entries",
+    "next button",
+    "keyboard arrows",
+    "zoom and fit",
+    "search filter",
+    "tablet selector"
+  ],
+  "browser_errors": [],
+  "pdf_pages": 12,
+  "visually_reviewed_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "corrected_pages": [
+    1,
+    6
+  ],
+  "unchanged_final_render_pages": [
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "mermaid_parser": {
+    "version": "11.12.0",
+    "sources": 13,
+    "status": "passed"
+  },
+  "verified_at_utc": "2026-12-15T23:59:10.229309+00:00",
+  "sha256": {
+    "database-erd.md": "be8ecf747203f8e14c0bced66e07e3ffec0079586d01fb26445804ec4cc9ce9f",
+    "design-spec.json": "53b826f98cbab175515496a0217dc1d0becea4b58808d132b018a2a0f90c6d38",
+    "diagrams/01-context.mmd": "3fc1abc6a3d2e9f8b123739a17e8c039230e992aea3690fc05655cf824861b66",
+    "diagrams/02-containers.mmd": "1ea25167f2059e4469d04bfe146da1512c60cddddb50c92da82cfa36731feb7e",
+    "diagrams/03-workflow.mmd": "518580497c3c7032989a2c4b8a898848aea64bb0daa6de1cb00c26b43b2414e1",
+    "diagrams/04-imaging.mmd": "0c87cd7d55b6bacd50f53f4833cc5887a7ef23b08d33c3a387da9d5f15751231",
+    "diagrams/05-clinical-data.mmd": "f54c612ecc6a99187fef71a444667f6bb1c398c3a342ebbdd963b15dab0bbe55",
+    "diagrams/06-result-data.mmd": "610ffb8c04627e72425d1a710dbc35f82e80a732cf53c80549b612daf792a716",
+    "diagrams/07-sequence.mmd": "73892598676b92eb7b21a86e2764c73bdf34d60cb51efe96bf42c0e5f6107889",
+    "diagrams/08-states.mmd": "4a11925a555f12742415f873cdf6651a68b23e9ca5cadf6443680e76637a0caa",
+    "diagrams/09-access.mmd": "d3a666abf522a38476732a1e3f3094d8b67c5994a87eee04ba01255bf797a829",
+    "diagrams/10-doctor-wireframe.mmd": "e796c86304305fc5a6584fffd0ca09a6ff5b44ae9e8ec8ade23a2b84c057a032",
+    "diagrams/11-radiology-wireframe.mmd": "90a6a2f618bc5b6b3257983b4db0194a5e188277cac1b430a3f205da607ba3f1",
+    "diagrams/12-report-wireframe.mmd": "1e4f606e58028210eb8c787e7908179c97240f129b9d5594b4accf5e17c0bc3d",
+    "index.html": "f989db8c1f3ae418e1ebac605101b6caf867185d0db63bd273f0f8872188f5fb",
+    "System_Design_2026-12-16.pdf": "9f963fa1c6dad9c6f2e6cfe488eaaf7fbab9323b2537c17a687fb8f218ba891f"
+  }
+}

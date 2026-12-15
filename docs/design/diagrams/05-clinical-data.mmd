@@ -1,0 +1,12 @@
+flowchart LR
+    patient["Patient<br/>id PK<br/>is_synthetic<br/>display_id<br/>created_at"]
+    encounter["Encounter<br/>id PK; patient_id FK<br/>assigned_doctor_id FK<br/>opened_at<br/>clinical_context (synthetic in demo)"]
+    request["ImagingRequest<br/>id PK; encounter_id FK<br/>requesting_user_id FK<br/>assigned_radiology_scope<br/>status + requested_at"]
+    research["ResearchAsset<br/>id PK<br/>dataset + release + subject_id<br/>original manifest + hashes<br/>terms + citation"]
+    association["DemoAssociation<br/>id PK; study_id FK UNIQUE<br/>research_asset_id FK<br/>association_kind=simulated<br/>no authentic EHR match implied"]
+    study["ImagingStudy<br/>id PK; request_id FK<br/>manifest + geometry + units<br/>validation_status<br/>immutable imported artifacts"]
+    patient -->|"1 : many"| encounter
+    encounter -->|"1 : many"| request
+    request -->|"1 : many"| study
+    research -->|"1 : many"| association
+    study -->|"1 : 0..1"| association

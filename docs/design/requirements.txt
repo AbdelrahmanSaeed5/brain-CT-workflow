@@ -1,0 +1,2 @@
+# Optional design-generation tool, separate from the application runtime.
+reportlab==4.4.9

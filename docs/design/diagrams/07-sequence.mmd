@@ -1,0 +1,23 @@
+sequenceDiagram
+    autonumber
+    participant a0 as Browser
+    participant a1 as FastAPI
+    participant a2 as PostgreSQL
+    participant a3 as Dispatcher
+    participant a4 as Redis
+    participant a5 as Worker
+    participant a6 as Artifact store
+    a0->>a1: POST study AI run + idempotency key
+    a1->>a2: Transaction: run + pending outbox
+    a2->>a1: Commit before dispatch
+    a1->>a0: 202 Accepted + run ID
+    a3->>a2: Claim pending outbox
+    a3->>a4: Publish run ID, record delivery
+    a4->>a5: Task delivery may repeat
+    a5->>a2: Atomic claim + attempt / lease
+    a5->>a6: Read validated MRI, write staged outputs
+    a5->>a6: Publish immutable files after validation
+    a5->>a2: Commit completed state + artifact rows
+    a0->>a1: GET run status
+    a1->>a2: Read authoritative state
+    a1->>a0: State + authorized artifact references

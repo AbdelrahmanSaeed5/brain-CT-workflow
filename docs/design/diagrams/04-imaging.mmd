@@ -1,0 +1,19 @@
+flowchart LR
+    input["Original MSD MRI<br/>4D channel order:<br/>FLAIR, T1w, T1ce, T2w"]
+    validate["Validate inputs<br/>4 sequences; 3D geometry<br/>Affine, units and finite values"]
+    adapter["Model input adapter<br/>Bundle role order:<br/>T1ce, T1w, T2w, FLAIR<br/>MSD channel indices [2,1,3,0]"]
+    infer["Pinned inference<br/>Model + config + adapter IDs<br/>Measured sliding-window setup"]
+    output["Output adapter<br/>Map regions by meaning<br/>Restore reference geometry<br/>Check nested-region policy"]
+    measure["Physical measurements<br/>WT={1,2,3}; TC={2,3}<br/>ET={3}; units verified<br/>Voxel count x affine determinant"]
+    publish["Publish artifacts<br/>Immutable mask + measurements<br/>Study ID, run ID and hashes<br/>Only then mark completed"]
+    viewer["Human review<br/>NiiVue: 3 planes and overlays<br/>Prediction / reference labels<br/>No automatic diagnosis"]
+    reference["Reference annotations: separate path<br/>Training / evaluation / explicitly labeled reference viewing"]
+    evaluate["Controlled evaluation (planned)<br/>Frozen subject splits; Dice, HD95 and volume error; record checkpoint overlap"]
+    input --> validate
+    validate --> adapter
+    adapter --> infer
+    infer --> output
+    output --> measure
+    measure --> publish
+    publish --> viewer
+    reference -.->|"never a model input"| evaluate
