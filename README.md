@@ -1,71 +1,196 @@
 # Brain MRI Workflow
 
-Enawy graduation project. Repository owner: [AbdelrahmanSaeed5](https://github.com/AbdelrahmanSaeed5).
+**AI-assisted glioma segmentation and a connected doctor–radiologist review workflow.**
 
-Working repository name. The final product name is deliberately undecided.
+An Enawy graduation project bringing patient context, brain MRI analysis, regional
+measurements and reviewed reports into one traceable case. The platform is designed
+for a specialist clinic working with a radiology service.
 
-A graduation research prototype for adult glioma MRI segmentation and a connected
-doctor–radiologist review workflow.
+**Stage:** documentation and technical planning. The application and inference pipeline
+are not implemented yet. The repository name is temporary; final branding remains open.
 
-**Current status: documentation and repository foundation. No application, inference
-service, trained model, authentication or clinical validation is implemented yet.**
+[Project proposal](docs/proposal.md) · [Architecture](docs/architecture.md) ·
+[First-month plan](docs/first-month-plan.md) · [Task backlog](docs/backlog.md) ·
+[Contributing](CONTRIBUTING.md)
 
-## First-month goal
+## What we are building
 
-Demonstrate one explicitly fictional clinical case linked to an authorized research
-MRI: request → study validation → genuine inference → aligned overlay and regional
-volumes → reviewer decision → approved report → doctor review.
+The doctor opens a patient encounter and requests an MRI. Radiology imports a supported
+study, runs AI segmentation and reviews the resulting overlays and measurements.
+The approved report returns to the doctor within the same encounter.
 
-The first demonstration may use a documented pretrained model. That is an integration
-proof, not an independent model evaluation. Reference masks must never be presented
-as predictions. See [demo acceptance](docs/demo-acceptance.md).
+The AI component focuses on **adult glioma segmentation**: identifying dataset-defined
+regions within a supported MRI study. Human review, patient association and result
+provenance are part of the core workflow.
 
-## Start here
+This is an educational research prototype. Autonomous diagnosis, treatment selection
+and clinical deployment are outside its current scope.
 
-1. Read the [scope](docs/scope.md) and [formal proposal](docs/proposal.md).
-2. Agree the [requirements](docs/requirements.md) and [data plan](docs/data-plan.md).
-3. Assign the first [backlog items](docs/backlog.md).
-4. Follow the [four-week plan](docs/first-month-plan.md).
-5. Record architecture changes in [decisions](docs/decisions/README.md).
+## The patient journey
 
-## Proposed stack
-
-| Area | Selected direction |
-|---|---|
-| Frontend | React, TypeScript, Vite, Tailwind; NiiVue viewer |
-| Backend | FastAPI, Pydantic, SQLAlchemy, Alembic, PostgreSQL |
-| Background jobs | Celery and Redis on a supported Linux runtime |
-| AI | PyTorch, MONAI, SegResNet baseline |
-| Imaging | Prepared NIfTI, NiBabel, NumPy; SimpleITK where required |
-| Deployment | Local development first; Docker Compose after the feasibility spike |
-
-Package versions will be pinned after the first compatibility test. These are planned
-components, not installed services. A second web backend is unnecessary.
-
-## Repository layout
-
-```text
-frontend/        frontend implementation boundary
-backend/         API and persistence boundary
-ai/              inference and later training/evaluation boundary
-docs/            requirements, architecture, data, evaluation and milestones
-docs/proposal/   supervisor-facing Word proposal
-data/            policy only; research scans stay outside Git
-scripts/         documentation validation
-.github/         contribution and issue/PR templates
+```mermaid
+flowchart TD
+    A[Doctor opens a patient encounter] --> B[Doctor requests brain MRI]
+    B --> C[Radiology imports a supported study]
+    C --> D{Input validation}
+    D -->|Pass| E[AI segmentation and regional measurements]
+    D -->|Fail| F[Explain the issue and correct the import]
+    F --> C
+    E --> G[Radiology reviews the exact result version]
+    G --> H[Approved report with AI use recorded explicitly]
+    H --> I[Doctor reviews the report and records the plan]
 ```
 
-There are no application startup commands yet. Each implementation boundary contains
-its first milestone. When code is added, its pull request must provide working setup
-commands and verification evidence.
+Segmentation acceptance and report approval are separate decisions. A reviewer may
+reject an AI mask and issue a manually authored report that explicitly excludes it.
+A revised mask or new analysis run requires a fresh review.
 
-## Team agreement
+## Core capabilities planned
 
-Use one monorepo, small reviewed changes and weekly integrated demonstrations.
-Keep documentation beside the code it describes. Start with the doctor and radiology
-roles. Patient accounts, pharmacy, advanced editing and DICOM archive integration are
-extensions. See [CONTRIBUTING](CONTRIBUTING.md).
+- **Encounter management:** keep patient context, imaging requests and reports linked.
+- **Validated MRI import:** require supported T1, post-contrast T1, T2 and FLAIR volumes.
+- **Background analysis:** track queued, running, completed and failed inference jobs.
+- **Imaging review:** display aligned overlays in axial, coronal and sagittal views.
+- **Regional measurements:** estimate WT, TC and ET volumes using physical image geometry.
+- **Versioned reporting:** preserve the exact output, reviewer decision and approved report.
+- **Controlled access:** enforce role and object permissions on APIs and image downloads.
 
-Do not commit scans, patient records, credentials, model weights or dataset downloads.
-See [data policy](data/README.md) and [research sources](docs/research-sources.md).
-The team has not selected a source-code license yet.
+The assessed core serves doctors and radiology users. Patient accounts, pharmacy
+dispensing, thyroid analysis, advanced mask editing and DICOM archive integration
+are deferred extensions. See the [scope](docs/scope.md) and
+[requirements](docs/requirements.md).
+
+## How the data fits together
+
+| Data | Source | Purpose |
+|---|---|---|
+| MRI volumes and reference masks | Authorized, de-identified research dataset | Imaging research, evaluation and permitted demonstrations |
+| Patient identity and clinical narrative | Clearly fictional seed records | Demonstrate encounters and professional handoffs |
+| Predictions and measurements | A documented model execution | Display, evaluation and human review |
+
+The proposed imaging source is **BraTS Adult Glioma**, subject to access terms and
+verification of the selected release. Dataset acquisition has not been completed.
+
+Research imaging and fictional clinical history remain separately identified. Their
+association creates a simulated demonstration case, not an authentic matched medical
+record. The segmentation model consumes MRI sequences, not invented patient histories.
+
+The application will preserve this ownership chain:
+
+```text
+Patient → Encounter → ImagingRequest → ImagingStudy → AIRun → SegmentationVersion
+```
+
+The report references the study and the exact segmentation version used, if any.
+The [data plan](docs/data-plan.md) defines source identifiers, manifests, hashes and
+patient-level splits. Research images, credentials and model weights stay outside Git;
+see the [data policy](data/README.md).
+
+## Planned technology stack
+
+| Layer | Technologies | Responsibility |
+|---|---|---|
+| Web application | React, TypeScript, Vite, Tailwind CSS | Worklists, encounter pages, import forms and reporting |
+| MRI viewer | NiiVue | Multiplanar images and segmentation overlays |
+| API | Python, FastAPI, Pydantic | Validated contracts, authorization and workflow rules |
+| Persistence | PostgreSQL, SQLAlchemy, Alembic | Linked records, transactions and schema migrations |
+| Background processing | Celery, Redis | Dispatch inference tasks on a supported Linux runtime |
+| Segmentation | PyTorch, MONAI, SegResNet baseline | Initial inference proof and later controlled experiments |
+| Image processing | NiBabel, NumPy, SimpleITK where required | Volume loading, geometry checks and measurements |
+| Deployment | Docker Compose after the feasibility spike | Reproducible application, database and worker services |
+
+These are selected implementation directions. Dependencies will be tested and pinned
+during the first feasibility milestone. The [architecture document](docs/architecture.md)
+describes service boundaries, API operations and result ownership.
+
+## First-month demonstration
+
+**Target:** one fictional clinical case linked to an authorized research MRI, from
+request to reviewed report and doctor review.
+
+| Week | Focus | Target evidence |
+|---|---|---|
+| 1 | Data access and imaging feasibility | One genuine model output, verified alignment and GPU benchmark |
+| 2 | Encounter, request and study integration | Correct patient/source associations and an initial viewer |
+| 3 | Analysis and reporting | Connected job status, overlays, measurements and persisted review |
+| 4 | Verification and presentation | Repeatable demonstration, failure scenarios and documentation |
+
+The initial proof may use a documented pretrained checkpoint. Later model research
+will use a controlled experiment and a reserved patient-level test subset. Pretrained
+results on potentially overlapping public cases will not be claimed as independent
+evaluation. Reference masks and model predictions will always be distinguished.
+
+Track delivery through the [four-week plan](docs/first-month-plan.md),
+[initial backlog](docs/backlog.md) and [demo acceptance checklist](docs/demo-acceptance.md).
+The [evaluation plan](docs/evaluation-plan.md) covers regional Dice, HD95, volume error,
+runtime and software verification; no performance results are claimed yet.
+
+## Repository structure
+
+```text
+brain-mri-workflow/
+├── frontend/             Web interface and viewer implementation boundary
+├── backend/              API, persistence and workflow implementation boundary
+├── ai/                   Inference and later training/evaluation boundary
+├── docs/
+│   ├── proposal/         Supervisor-facing Word proposal
+│   ├── decisions/        Architecture decision records
+│   └── ...               Scope, requirements, data, evaluation and delivery plans
+├── data/                 Data policy only; scans remain external
+├── scripts/              Documentation validation
+└── .github/              Issue and pull-request templates
+```
+
+## Get started
+
+With repository access and Git installed, clone the project:
+
+```sh
+git clone https://github.com/AbdelrahmanSaeed5/brain-mri-workflow.git
+cd brain-mri-workflow
+```
+
+Read the [proposal](docs/proposal.md), agree the [requirements](docs/requirements.md)
+and assign the first [backlog items](docs/backlog.md). Each implementation directory
+describes its first milestone: [frontend](frontend/README.md),
+[backend](backend/README.md) and [AI](ai/README.md).
+
+To check local documentation links with Python 3.9 or newer:
+
+```sh
+python scripts/check_docs.py
+```
+
+There are no application startup commands yet. Installation, dependency lockfiles and
+runtime checks will accompany the first executable implementation.
+
+## Documentation
+
+| Document | What it covers |
+|---|---|
+| [Formal proposal](docs/proposal.md) | Objectives, methodology, design and academic contribution |
+| [Supervisor proposal — Word](docs/proposal/supervisor-proposal-2026-12-13.docx) | Submission document using the earlier working title NeuroCare AI |
+| [Scope](docs/scope.md) | Intended users, core deliverable and deferred extensions |
+| [Requirements](docs/requirements.md) | Functional requirements and verification evidence |
+| [Architecture](docs/architecture.md) | Services, ownership chain and API boundaries |
+| [Data plan](docs/data-plan.md) | Imaging inputs, source provenance and research partitions |
+| [Evaluation plan](docs/evaluation-plan.md) | Model and software assessment |
+| [Research sources](docs/research-sources.md) | Dataset and implementation references |
+| [Decision records](docs/decisions/README.md) | Design choices and unresolved questions |
+
+## Working as a team
+
+| Responsibility | Main focus |
+|---|---|
+| AI and evaluation | Data access, inference, experiments and metric interpretation |
+| Imaging and visualization | Input validation, geometry, overlays and physical measurements |
+| Backend and data | Database, permissions, jobs, provenance and report versions |
+| Frontend and workflow | Worklists, encounter context, UI states and integrated demonstration |
+
+Actual member assignments are still to be recorded. All four members contribute to
+integration, review and documentation. Use small reviewed changes and demonstrate
+the connected workflow each week. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+Repository owner: [AbdelrahmanSaeed5](https://github.com/AbdelrahmanSaeed5).
+The team has not selected a source-code license; third-party components, datasets and
+checkpoints retain their own terms and attribution requirements.
