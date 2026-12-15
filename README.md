@@ -1,5 +1,7 @@
 # Brain MRI Workflow
 
+Enawy graduation project. Repository owner: [AbdelrahmanSaeed5](https://github.com/AbdelrahmanSaeed5).
+
 Working repository name. The final product name is deliberately undecided.
 
 A graduation research prototype for adult glioma MRI segmentation and a connected
