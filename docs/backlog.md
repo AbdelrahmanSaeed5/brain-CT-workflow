@@ -3,6 +3,10 @@
 Convert these into issues after repository ownership and team assignments are agreed.
 No remote issues or invitations have been created by this document.
 
+Status on 16 December: A02 is complete for MSD. A04/A06/A10/A11 have a tested
+local reference-demo slice; their full model, schema, authorization and independent
+inspection gates remain open. A03 (real inference and GPU benchmark) is next.
+
 | ID | Item | Owner role | Done when |
 |---|---|---|---|
 | A01 | Confirm scope and university milestone | All | Supervisor comments and actual date are recorded. |

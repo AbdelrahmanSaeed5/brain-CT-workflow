@@ -6,8 +6,18 @@ An Enawy graduation project bringing patient context, brain MRI analysis, region
 measurements and reviewed reports into one traceable case. The platform is designed
 for a specialist clinic working with a radiology service.
 
-**Stage:** documentation and technical planning. The application and inference pipeline
-are not implemented yet. The repository name is temporary; final branding remains open.
+**Stage: documentation plus an executable local imaging/workflow feasibility demo.**
+The verified MSD cohort, NiiVue reference-overlay viewer, physical measurements and
+SQLite encounter/report handoff are ready. AI inference and authenticated production
+services are still pending. The repository name is temporary.
+
+**For the doctor:** [current milestone](docs/milestone-2026-12-16.md),
+[presentation guide](docs/demo-guide.md), [defense notes](docs/supervisor-questions.md).
+
+[Progress report - Word](docs/proposal/doctor-progress-2026-12-16.docx) ·
+[Progress report - PDF](docs/proposal/doctor-progress-2026-12-16.pdf)
+
+![Real MRI viewer with supplied reference annotation](docs/evidence/imaging-workspace.png)
 
 [Project proposal](docs/proposal.md) · [Architecture](docs/architecture.md) ·
 [First-month plan](docs/first-month-plan.md) · [Task backlog](docs/backlog.md) ·
@@ -68,8 +78,9 @@ are deferred extensions. See the [scope](docs/scope.md) and
 | Patient identity and clinical narrative | Clearly fictional seed records | Demonstrate encounters and professional handoffs |
 | Predictions and measurements | A documented model execution | Display, evaluation and human review |
 
-The proposed imaging source is **BraTS Adult Glioma**, subject to access terms and
-verification of the selected release. Dataset acquisition has not been completed.
+The selected cohort is **MSD Task01 BrainTumour**: 484 labeled MRI cases and 266
+unlabeled test scans, acquired and checksum-verified. Raw research files remain outside
+Git. The exact modality order, region mapping and limitations are in the [data plan](docs/data-plan.md).
 
 Research imaging and fictional clinical history remain separately identified. Their
 association creates a simulated demonstration case, not an authentic matched medical
@@ -129,6 +140,8 @@ runtime and software verification; no performance results are claimed yet.
 
 ```text
 brain-mri-workflow/
+├── demo/                 Executable local reference-imaging feasibility demo
+├── tests/                Measurement and workflow checks
 ├── frontend/             Web interface and viewer implementation boundary
 ├── backend/              API, persistence and workflow implementation boundary
 ├── ai/                   Inference and later training/evaluation boundary
@@ -161,8 +174,19 @@ To check local documentation links with Python 3.9 or newer:
 python scripts/check_docs.py
 ```
 
-There are no application startup commands yet. Installation, dependency lockfiles and
-runtime checks will accompany the first executable implementation.
+Run the local demonstrator after preparing the case:
+
+```sh
+python -m pip install -r demo/requirements.txt
+python scripts/start_demo.py --data /path/to/BRATS_087
+```
+
+Open http://127.0.0.1:8765. See the [complete setup and walkthrough](docs/demo-guide.md).
+The demo uses a supplied reference mask, plain JavaScript and SQLite; the target
+React/PostgreSQL/MONAI system remains the next implementation phase.
+
+Run software checks with `python -m unittest discover -s tests -v` after installing
+the demo dependencies and `httpx==0.29.0`.
 
 ## Documentation
 

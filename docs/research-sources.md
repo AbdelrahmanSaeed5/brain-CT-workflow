@@ -14,5 +14,9 @@ licenses grant redistribution of linked images, datasets or model weights.
 - [Vite](https://vite.dev/guide/)
 - [Celery platform guidance](https://docs.celeryq.dev/en/stable/faq.html)
 
-No third-party model or application code is bundled in this foundation. Acquisition and
-execution remain explicit upcoming tasks.
+The executable local demo now bundles NiiVue 0.69.0 with its upstream license and
+an integrity-checked restoration script. No pretrained model is bundled or executed.
+The selected MSD cohort is downloaded outside Git. Raw research data are not committed.
+
+- [Verified MSD source and license](https://registry.opendata.aws/msd/)
+- [Medical Segmentation Decathlon paper](https://doi.org/10.1038/s41467-022-30695-9)

@@ -1,0 +1,40 @@
+{
+  "source": "https://msd-for-monai.s3-us-west-2.amazonaws.com/Task01_BrainTumour.tar",
+  "license": "CC-BY-SA 4.0",
+  "archive_bytes": 7608266240,
+  "expected_archive_md5": "240a19d752f0d9e9101544901065d872",
+  "status": "verified",
+  "archive_md5": "240a19d752f0d9e9101544901065d872",
+  "downloaded_bytes": 7608266240,
+  "counts": {
+    "imagesTr": 484,
+    "labelsTr": 484,
+    "imagesTs": 266
+  },
+  "metadata": {
+    "name": "BRATS",
+    "licence": "CC-BY-SA 4.0",
+    "modality": {
+      "0": "FLAIR",
+      "1": "T1w",
+      "2": "t1gd",
+      "3": "T2w"
+    },
+    "labels": {
+      "0": "background",
+      "1": "edema",
+      "2": "non-enhancing tumor",
+      "3": "enhancing tumour"
+    },
+    "numTraining": 484,
+    "numTest": 266
+  },
+  "geometry_validation": {
+    "archive_md5": "240a19d752f0d9e9101544901065d872",
+    "training_pairs_checked": 484,
+    "test_images_checked": 266,
+    "status": "passed",
+    "errors": [],
+    "scope": "NIfTI readability, modality count, and paired spatial geometry; no clinical quality assessment"
+  }
+}

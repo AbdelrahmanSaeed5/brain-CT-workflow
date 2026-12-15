@@ -1,5 +1,10 @@
 # First-month delivery plan
 
+Status update, 16 December: acquisition and a reference-imaging/workflow demo are
+complete; genuine model inference and GPU measurement remain the next gate.
+Use the [current milestone](milestone-2026-12-16.md) for evidence. The remaining
+week-one work is not satisfied by showing the supplied reference mask.
+
 Planning window: four working weeks, starting 15 December 2026. The exact university
 presentation date is still to be confirmed. A working slice is a target, not an achieved
 milestone. Preserve the one-month documentation/presentation commitment if a data or

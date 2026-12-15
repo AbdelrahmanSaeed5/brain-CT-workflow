@@ -7,5 +7,6 @@ The starting decisions are: one monorepo; doctor/radiologist core; prepared NIfT
 one FastAPI backend and separate worker; synthetic clinical records with preserved MRI
 provenance; patient/pharmacy/DICOM extensions deferred.
 
-Still open: actual team assignments, exact deadline, selected dataset release/terms,
-GPU compatibility, dependency versions, source-code license and final product name.
+Still open: actual team assignments, exact deadline, GPU compatibility, dependency versions, source-code license and final product name.
+
+- [ADR 0002: MSD cohort and local demo](0002-msd-and-local-demo.md)

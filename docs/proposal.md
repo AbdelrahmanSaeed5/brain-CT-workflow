@@ -1,3 +1,5 @@
+> Current revision: 16 December 2026. See the [milestone report](milestone-2026-12-16.md) for implemented evidence and remaining work. The earlier Word proposal is retained as a historical submission.
+
 # Brain MRI Workflow
 
 Working project name; final branding is undecided.
@@ -8,7 +10,7 @@ Graduation Project Proposal
 
 Proposed by a four-member software engineering and artificial intelligence team
 
-13 December 2026
+16 December 2026
 
 ## Abstract
 
@@ -117,11 +119,11 @@ Failed jobs will retain their study association and safe error details. A contro
 
 ## 5. Dataset and patient-record strategy
 
-### 5.1 Proposed imaging source
+### 5.1 Selected and verified imaging source
 
-The proposed primary dataset is BraTS 2023 Adult Glioma post-challenge GLI data, subject to current access terms and verification of the downloaded release. Official organizer guidance directs registered Synapse users through the post-challenge agreement and the 2023/GLI data folders. Public instructions have been checked; authenticated access and dataset acquisition are preliminary project tasks. ([source](https://www.synapse.org/Synapse:syn25829067/discussion/threadId=12691))
+The selected primary cohort is Medical Segmentation Decathlon Task01 BrainTumour, downloaded from the MONAI-managed public AWS source under CC BY-SA 4.0. The 7,608,266,240-byte archive matched the official MD5. It contains 484 training MRI files with matching reference masks and 266 additional MRI files without supplied test masks. All training pairs passed header/geometry checks. The exact contract and local evidence are recorded in the [data plan](data-plan.md). ([source](https://registry.opendata.aws/msd/))
 
-The team will record release identifiers, permitted uses, required citations, file manifests and checksums. Available labeled data will be partitioned for the project; access to hidden official challenge test labels will not be assumed. A verified alternative research dataset will be selected with the supervisor if the proposed source is unavailable or unsuitable.
+The original MRI channel order is FLAIR, T1w, T1gd and T2w. This adult glioma segmentation cohort provides no healthy-control screening benchmark or authentic linked patient EHR. BRATS_087 is reserved for the demo/pilot. A patient-level research split remains to be frozen; unlabeled test scans cannot produce supervised segmentation metrics.
 
 ### 5.2 Clinical demonstration records
 
@@ -156,19 +158,19 @@ Preprocessing will follow the selected model and dataset contract, including cha
 
 SegResNet implemented with PyTorch/MONAI is the proposed primary baseline. The official pretrained brain-tumor bundle will support the first integration proof. Its documented inputs are four aligned 1 mm volumes ordered T1c, T1, T2 and FLAIR, and its output channels represent TC, WT and ET. Its training provenance and prepared-input assumptions will be retained. ([source](https://github.com/Project-MONAI/model-zoo/blob/dev/models/brats_mri_segmentation/docs/README.md))
 
-The published bundle saves an exclusive mask using older 0/1/2/4 labels. The proposed 2023 route uses enhancing-tumor label 3 according to organizer guidance. An explicit, tested adapter will normalize output representation, filenames and channel ordering rather than treating these conventions as interchangeable. ([source](https://raw.githubusercontent.com/Project-MONAI/model-zoo/dev/models/brats_mri_segmentation/configs/inference.json))
+The published bundle saves an exclusive mask using older 0/1/2/4 labels. MSD uses edema=1, non-enhancing tumor=2 and enhancing tumor=3. Its channel order also differs from the bundle. Semantic label and modality adapters are required before inference integration. An explicit, tested adapter will normalize output representation, filenames and channel ordering rather than treating these conventions as interchangeable. ([source](https://raw.githubusercontent.com/Project-MONAI/model-zoo/dev/models/brats_mri_segmentation/configs/inference.json))
 
 The controlled experiment will use random initialization under a frozen patient-level split, configuration and compute budget. Both comparison arms will use the same architecture, spatial augmentations, optimization procedure and number of training updates; the added intensity perturbation will be the planned difference. Paired initialization seeds will be used where repeat runs are feasible. A small configuration, initially targeting batch size one and a 96 × 96 × 96 voxel patch, will be benchmarked and adjusted during the pilot if required. Candidate settings include sigmoid regional outputs, Dice-based loss, AdamW optimization and mixed precision. Final settings and seeds will be recorded before the comparison. Sliding-window inference will be used for complete volumes.
 
 ### 6.3 Regions and physical measurements
 
-| Evaluation region | Proposed 2023 GLI label union |
+| Evaluation region | Selected MSD label union |
 |---|---|
 | Whole tumor, WT | Labels 1, 2 and 3. |
-| Tumor core, TC | Labels 1 and 3. |
+| Tumor core, TC | Labels 2 and 3. |
 | Enhancing tumor, ET | Label 3; older supported representations use label 4. |
 
-The downloaded release will govern the final label definitions. WT, TC and ET are nested regions and their volumes will not be added together. The WT definition includes surrounding imaging abnormality and does not imply that every included voxel is histologically proven tumor tissue.
+The verified MSD metadata governs these label definitions. WT, TC and ET are nested regions and their volumes will not be added together. The WT definition includes surrounding imaging abnormality and does not imply that every included voxel is histologically proven tumor tissue.
 
 For an orthogonal grid with spacing in millimetres, regional volume in mL equals the region voxel count multiplied by the three voxel spacings and divided by 1,000. A general affine-based calculation will use the absolute spatial determinant after unit verification. For example, 10,000 region voxels at 1 mm isotropic represent 10 mL; this is an analytical verification case, not a patient finding.
 
@@ -322,7 +324,7 @@ All members will contribute to code review, integration, testing and documentati
 
 ### 11.3 Proposal milestone and technical schedule
 
-The immediate documentation and idea-presentation milestone is approximately one month. During that period the team will finalize the scope and prepare the workflow, architecture and evaluation design. Authorized data acquisition and one aligned inference result are targeted as preliminary feasibility evidence. The final test subset will be reserved after acquisition; cases used for environment testing or pilot tuning will be excluded from it.
+The immediate documentation and idea-presentation milestone is approximately one month. During that period the team will finalize the scope and prepare the workflow, architecture and evaluation design. Authorized MSD data acquisition and a reference-mask imaging/workflow demonstrator are complete. A genuine aligned inference result and GPU benchmark remain the next feasibility targets. The final test subset will be reserved after acquisition; cases used for environment testing or pilot tuning will be excluded from it.
 
 The following 16-week effort model may overlap that initial month and will be rebased to the university's actual technical deadline. It is a planning estimate rather than a confirmed delivery date.
 

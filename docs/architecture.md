@@ -38,3 +38,11 @@ Schemas and state transitions must be agreed before frontend/backend implementat
 Use a same-origin browser/API arrangement where practical. Proposed authentication is
 opaque server-side sessions, cookie controls and CSRF protection; it is not implemented.
 Do not accept protected records until access controls have been verified.
+
+## Implemented feasibility slice
+
+The local `demo/` is FastAPI + SQLite + static JavaScript/NiiVue. It serves one
+allowlisted prepared case, persists fictional encounters and checks report transitions.
+It does not implement authentication, PostgreSQL, a queue or model inference.
+See [ADR 0002](decisions/0002-msd-and-local-demo.md), the
+[API contract](api-contract.md) and [proposed schema](design-schema.md).

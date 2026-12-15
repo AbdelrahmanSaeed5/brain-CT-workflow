@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "browser": "Microsoft Edge, headless WebGL software renderer",
+  "checks": [
+    "external network requests blocked",
+    "real MRI and label overlay loaded",
+    "accept reference and approve report",
+    "doctor review persists across refresh",
+    "four MRI modalities",
+    "3D rendering control",
+    "overlay toggle",
+    "tablet layout"
+  ],
+  "errors": []
+}
