@@ -167,11 +167,11 @@ def main():
     svgs=[];markdown=['# Design atlas\n','Proposed design, not a claim of implemented production features.\n']
     for i,b in enumerate(boards,1):
         svg=render_board(b,i,len(boards),pdf);svgs.append(svg)
-        (diagram_dir/(b['id']+'.svg')).write_text(svg,encoding='utf-8')
-        source=mermaid(b);(diagram_dir/(b['id']+'.mmd')).write_text(source,encoding='utf-8')
+        (diagram_dir/(b['id']+'.svg')).write_text(svg,encoding='utf-8',newline='\n')
+        source=mermaid(b);(diagram_dir/(b['id']+'.mmd')).write_text(source,encoding='utf-8',newline='\n')
         markdown += [f'## {i}. {b["title"]}\n',b['subtitle']+'\n',f'![{b["title"]}](diagrams/{b["id"]}.svg)\n',b['notes']+'\n',f'<details><summary>Editable Mermaid source</summary>\n\n```mermaid\n{source}```\n\n</details>\n']
-    pdf.save();(DEST/'index.html').write_text(gallery(boards,svgs),encoding='utf-8')
-    (DEST/'atlas.md').write_text('\n'.join(markdown),encoding='utf-8')
+    pdf.save();(DEST/'index.html').write_text(gallery(boards,svgs),encoding='utf-8',newline='\n')
+    (DEST/'atlas.md').write_text('\n'.join(markdown),encoding='utf-8',newline='\n')
     print(f'Rendered {len(boards)} SVG + Mermaid sources, offline HTML atlas and {len(boards)}-page vector PDF')
 
 if __name__=='__main__':main()

@@ -5,3 +5,8 @@
 *.yaml text eol=lf
 *.json text eol=lf
 *.docx binary
+*.pdf binary
+*.png binary
+*.svg text eol=lf
+*.mmd text eol=lf
+*.html text eol=lf
