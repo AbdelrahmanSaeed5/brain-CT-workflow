@@ -1,11 +1,9 @@
-# AI and imaging boundary
+# Brain CT tumor segmentation
 
-There is no downloaded dataset, model weight or executable inference implementation yet.
+Start with one verified CT–tumor mask pair. Agree on the cohort and exact annotation
+definition, then build the first single-channel 3D baseline and run it reproducibly.
+Pin model and preprocessing, preserve the geometry, and record the checkpoint and
+output manifest. Reference masks are evaluation and training inputs only.
 
-First proof: one authorized prepared four-sequence study, one pinned MONAI checkpoint,
-explicit channel/label adapter, output manifest, and independent geometry inspection.
-Record source terms, input hashes, checkpoint identity, preprocessing, geometry, regional
-measurements, runtime and failures. Keep reference masks outside inference inputs.
-
-Later training/evaluation must use a reserved patient split and documented initialization.
-See the [data plan](../docs/data-plan.md) and [evaluation plan](../docs/evaluation-plan.md).
+Read the [CT data plan](../docs/data-plan.md) and [evaluation plan](../docs/evaluation-plan.md).
+The existing prototype provides no CT model weights or CT performance results.

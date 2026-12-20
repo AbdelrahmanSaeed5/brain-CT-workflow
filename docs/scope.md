@@ -1,31 +1,18 @@
-# Agreed starting scope
+# Project scope
 
-## Product and users
+The primary task is **brain tumor segmentation on CT**. The referring doctor and
+radiology reviewer work through a simulated clinic-to-radiology encounter. Start with
+one supported planning head CT acquisition and one versioned tumor foreground derived
+from a verified reference. Confirm whether the initial GTV definition includes a
+postoperative cavity before the first experiment.
 
-The primary users are a referring doctor and a radiology reviewer in a simulated
-specialist-clinic/radiology-service setting. Authorized staff maintain patient records.
-A patient-facing account is not needed for the first demonstration.
+- Doctor encounter, brain CT request, validated study import and selected series.
+- CT-only inference, aligned overlays, source-grid geometry and physical volume.
+- Assigned reviewer, immutable result version, explicit acceptance or rejection,
+  approved report and doctor acknowledgment.
+- Role and encounter authorization for record and file access.
+- Optional consultation note prototype using consented fictional dialogue.
 
-The AI task is adult glioma MRI segmentation under one explicit four-sequence input
-contract. It is not general brain-disease screening or autonomous treatment selection.
-
-## Core
-
-- Synthetic patient record and encounter.
-- Encounter-linked MRI request and research-study import.
-- Validated T1, T1c, T2 and FLAIR volumes in the supported prepared space.
-- Genuine inference, aligned mask display and WT/TC/ET measurements.
-- Review decisions linked to immutable result versions.
-- Approved report, doctor view and case timeline.
-- Server-side role/object permissions before accepting protected user records.
-
-## Extensions
-
-Patient portal, pharmacy dispensing, thyroid analysis, full browser mask editing,
-automatic progression interpretation, raw clinical DICOM ingestion and multi-hospital
-deployment are outside the first-month commitment.
-
-## Research status
-
-No dataset access, inference execution or GPU benchmark has been completed in this
-repository yet. The first proof must resolve these before broader feature development.
+Patient-facing services, platform integrations, diagnostic screening, generalized
+tumor classification and radiotherapy hardware, dose or treatment delivery are outside
+this graduation prototype. See the [proposal](proposal.md) and [CT intake design](architecture.md).

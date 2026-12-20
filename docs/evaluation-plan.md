@@ -1,24 +1,21 @@
-# Evaluation plan
+# CT tumor segmentation evaluation
 
-The first-month pretrained inference proof and the later controlled research experiment
-are separate deliverables. A pretrained checkpoint may already have seen public cases.
-Do not describe an overlapping demonstration cohort as an independent held-out test.
+Confirm the target definition and freeze patient-level training, validation and test
+partitions after CT–mask eligibility checks. Keep repeated scans, follow-ups and derived
+versions of the same patient in the same partition. Keep demo and tuning cases outside
+the final test set. Record cohort size after exclusions and investigate checkpoint overlap.
 
-For the later experiment, freeze patient-level splits, label adapters, preprocessing,
-initialization, seeds, training budget, augmentation and model selection protocol.
-The proposal compares a SegResNet baseline with added intensity perturbation. Confirm
-the intervention with the supervisor before experiments; record changes as decisions.
+Establish one reproducible CT-only 3D baseline using a compatible model configuration.
+Record input scale, spacing, patches, sampling, seeds, thresholds, checkpoint hashes and
+GPU runtime/memory. Make the preprocessing contract consistent across splits. Select the
+checkpoint and thresholds on validation only.
 
-Report WT/TC/ET Dice, HD95 in mm, absolute volume error in mL, relative error for nonzero
-references, missed/empty-region counts and measured runtime on named hardware.
+On eligible reserved patients, report Dice, HD95 in mm, absolute volume difference in
+mL, case counts, missing/empty-target handling, and examples of failure. Report
+false-positive findings separately when suitable negative cases exist. Keep glioblastoma
+and brain metastasis results distinct. Review alignment in independent software.
 
-For the planned Dice summary, a nonempty reference and empty prediction score zero.
-Report empty-reference counts and false-positive volume separately. Document undefined
-HD95 cases explicitly. Preserve representative failures as well as successes.
-
-Geometry verification includes three-plane inspection and an analytical check:
-10,000 region voxels at 1 mm isotropic = 10 mL. Use verified physical units/geometry.
-
-Software evidence covers patient links, report/mask versions, access checks, failed
-jobs, retries and fresh installation. Student reviewer actions demonstrate software
-workflow; clinical correctness assessment needs an appropriately qualified collaborator.
+The evaluation estimates agreement with the selected CT-aligned reference in the chosen
+cohort. Document acquisition, postoperative and annotation limitations. Review of an
+approved report, wrong-encounter access, duplicate dispatch and broken input are separate
+software verification scenarios. See the [archived MRI experiment plan](evaluation-plan-mri-archive.md).

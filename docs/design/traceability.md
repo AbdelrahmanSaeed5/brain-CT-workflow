@@ -1,3 +1,5 @@
+> Historical MRI requirements. Use the [current CT requirements](../requirements.md).
+
 # Requirement-to-design traceability
 
 This table maps proposed design views to verification gates. It does not mark planned

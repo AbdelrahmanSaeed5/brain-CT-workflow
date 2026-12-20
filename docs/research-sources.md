@@ -1,5 +1,9 @@
 # Research and implementation sources
 
+For the current project, begin with the [brain CT dataset shortlist](ct-datasets.md)
+and [CT proposal](proposal.md). The MRI-specific sources below document the historical
+prototype and its research context.
+
 Review dataset, checkpoint and code terms separately. Record the exact version/commit
 and required attribution when a component is adopted. Do not assume repository code
 licenses grant redistribution of linked images, datasets or model weights.

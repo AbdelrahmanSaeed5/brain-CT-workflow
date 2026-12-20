@@ -1,3 +1,5 @@
+> This guide runs the historical MRI reference demo. For the current CT design, see the [CT architecture](architecture.md).
+
 # Doctor presentation and local demo guide
 
 ## Start

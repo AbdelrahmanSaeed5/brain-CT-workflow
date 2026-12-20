@@ -1,3 +1,5 @@
+> Historical design before the CT pivot. See the [CT entity model](../architecture.md).
+
 # Proposed database ERD
 
 Conceptual design, not a deployed schema or migration. The two curated entity views

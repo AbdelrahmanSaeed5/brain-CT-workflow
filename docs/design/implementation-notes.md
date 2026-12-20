@@ -1,3 +1,5 @@
+> Historical MRI implementation details. See the [current CT architecture](../architecture.md) for CT-specific rules.
+
 # Design implementation notes
 
 Status: proposed. The current demo's fixed-case SQLite aggregate is not this target schema.

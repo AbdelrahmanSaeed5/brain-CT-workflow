@@ -1,3 +1,5 @@
+> Historical MRI architecture atlas. See the [current CT draw.io design](Enawy-CT-System-Architecture.drawio).
+
 # Design atlas
 
 Proposed design, not a claim of implemented production features.

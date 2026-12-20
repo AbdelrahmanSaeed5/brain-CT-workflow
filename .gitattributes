@@ -10,3 +10,4 @@
 *.svg text eol=lf
 *.mmd text eol=lf
 *.html text eol=lf
+*.drawio text eol=lf

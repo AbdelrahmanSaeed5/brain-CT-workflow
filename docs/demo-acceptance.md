@@ -1,11 +1,11 @@
 # Month-one demonstration acceptance
 
-- [ ] A clearly synthetic patient has an encounter and MRI request.
+- [ ] A clearly synthetic patient has an encounter and brain CT request.
 - [ ] An authorized research study is linked to that exact request.
-- [ ] The supported four-sequence contract is validated; a missing sequence is rejected.
+- [ ] The selected CT series passes the geometry and intensity contract, and an invalid input is rejected.
 - [ ] A genuine pinned model produces a saved result, with provenance and runtime.
 - [ ] The overlay aligns in axial, coronal and sagittal views.
-- [ ] WT/TC/ET volumes use physical geometry and separate region definitions.
+- [ ] The selected tumor region's volume matches an independent measurement, with physical units documented.
 - [ ] A reviewer accepts/rejects an exact result and completes a report.
 - [ ] A report can explicitly exclude rejected AI output.
 - [ ] The doctor sees the approved report in the same encounter.

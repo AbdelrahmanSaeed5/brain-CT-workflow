@@ -1,18 +1,18 @@
-# Initial backlog
+# CT implementation backlog
 
 Convert these into issues after repository ownership and team assignments are agreed.
 No remote issues or invitations have been created by this document.
 
-Status on 16 December: A02 is complete for MSD. A04/A06/A10/A11 have a tested
-local reference-demo slice; their full model, schema, authorization and independent
-inspection gates remain open. A03 (real inference and GPU benchmark) is next.
+Current priority is A02 for the [CT dataset](ct-datasets.md), then A04 and A03.
+The historical MRI reference demo supplies workflow evidence. CT acquisition, verified
+pairing and genuine CT inference remain open.
 
 | ID | Item | Owner role | Done when |
 |---|---|---|---|
 | A01 | Confirm scope and university milestone | All | Supervisor comments and actual date are recorded. |
-| A02 | Obtain authorized sample and terms | AI | Exact release, source, hashes and terms recorded. |
+| A02 | Obtain an eligible planning CT and tumor annotation | AI | Release, source, target definition and CT–mask hashes recorded. |
 | A03 | Benchmark environment and one inference | AI | Actual run, peak memory, latency and provenance saved. |
-| A04 | Verify geometry and labels | Imaging | Three-plane overlays and label adapter checks pass. |
+| A04 | Verify CT geometry, intensity units and reference alignment | Imaging | Selected source series documented and overlays checked in three planes. |
 | A05 | Agree ERD and API schemas | Backend + frontend | Ownership chain and sample contracts reviewed. |
 | A06 | Implement patient/encounter/request | Backend | Persistence and cross-reference checks work. |
 | A07 | Build worklist and encounter UI | Frontend | Real API state and visible encounter context. |

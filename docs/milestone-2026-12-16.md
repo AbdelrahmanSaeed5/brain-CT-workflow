@@ -1,3 +1,5 @@
+> Historical December 16 evidence for the MRI demo. The [current proposal](proposal.md) defines the CT scope.
+
 # Brain MRI Workflow
 ## Documentation and feasibility milestone
 16 December 2026. Enawy graduation project. Working title; final branding remains open.

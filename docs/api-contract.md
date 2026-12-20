@@ -1,6 +1,6 @@
 # API contract and implementation boundary
 
-## Executable demo API
+## Historical MRI demo API
 
 Open http://127.0.0.1:8765/docs after starting the demo for its generated schema.
 
@@ -21,8 +21,11 @@ browser writes are rejected. Role labels are simulation, not authorization.
 
 ## Planned production boundaries
 
-The expanded [target API table and transaction rules](design/implementation-notes.md)
-are the proposed next implementation contract. They are separate from this demo API.
+The [CT architecture](architecture.md) carries the current proposed endpoint table
+and workflow. An analysis request names the selected CT series and pinned model contract
+within the authorized study. Persist its verified input hash and provisional label schema.
+The earlier [implementation notes](design/implementation-notes.md) describe shared
+transaction patterns from the historical MRI design.
 
 The architecture's encounter/request/study/run/report endpoints remain the intended
 domain boundaries. Add authenticated role/object access, typed response schemas,
