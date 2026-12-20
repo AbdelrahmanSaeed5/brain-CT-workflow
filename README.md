@@ -20,6 +20,8 @@ for review. A verified CT case, CT inference and authenticated application are p
 | [CT dataset shortlist](docs/ct-datasets.md) | Open candidates, annotation provenance and pairing checks |
 | [Requirements](docs/requirements.md) | Features and acceptance evidence |
 | [Work plan](docs/first-month-plan.md) | Ownership, implementation order and integration gates |
+| [Defense Q&A (EN)](docs/supervisor-questions.md) | Supervisor presentation talking points and CT Q&A |
+| [Defense Q&A (AR)](docs/supervisor-questions-ar.md) | Arabic presentation summary and supervisor decisions |
 | [Historical demo guide](docs/demo-guide.md) | Existing MRI reference-overlay software and commands |
 
 The proposed stack uses React, TypeScript and NiiVue for the viewer, FastAPI and PostgreSQL

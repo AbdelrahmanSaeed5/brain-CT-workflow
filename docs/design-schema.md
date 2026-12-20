@@ -1,3 +1,5 @@
+> Historical MRI prototype schema. For the current CT and consultation entity model, see the [CT system architecture](architecture.md).
+
 # Proposed persistent model and workflow states
 
 This is the target application design. The small executable demonstrator stores
