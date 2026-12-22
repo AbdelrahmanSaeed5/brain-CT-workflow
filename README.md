@@ -2,7 +2,7 @@
 
 **AI-assisted 3D brain tumor segmentation across CT and MRI, integrated into a traceable doctor–radiologist clinical workflow.**
 
-[![Documentation and demo checks](https://github.com/AbdelrahmanSaeed5/brain-mri-workflow/actions/workflows/checks.yml/badge.svg)](https://github.com/AbdelrahmanSaeed5/brain-mri-workflow/actions/workflows/checks.yml)
+[![Documentation and demo checks](https://github.com/AbdelrahmanSaeed5/brain-CT-workflow/actions/workflows/checks.yml/badge.svg)](https://github.com/AbdelrahmanSaeed5/brain-CT-workflow/actions/workflows/checks.yml)
 
 A four-member software engineering and artificial intelligence graduation project uniting patient encounters, brain **CT & MRI** study validation, asynchronous 3D tumor segmentation, physical volume measurements (mL), and versioned radiology reporting in one auditable case record.
 
@@ -127,8 +127,8 @@ Patient → Encounter → ImagingRequest → ImagingStudy → AIRun → Segmenta
 With Python 3.12+:
 
 ```sh
-git clone https://github.com/AbdelrahmanSaeed5/brain-mri-workflow.git
-cd brain-mri-workflow
+git clone https://github.com/AbdelrahmanSaeed5/brain-CT-workflow.git
+cd brain-CT-workflow
 
 # Validate all relative Markdown documentation links
 python scripts/check_docs.py
@@ -158,7 +158,7 @@ python scripts/start_demo.py --data /path/to/BRATS_087 --open-browser
 ## Repository Structure
 
 ```text
-brain-mri-workflow/
+brain-CT-workflow/
 ├── ai/                   Model adapters, inference and evaluation boundary
 ├── backend/              FastAPI, PostgreSQL, authorization and workflow boundary
 ├── frontend/             React, TypeScript and NiiVue workspace boundary
