@@ -1,6 +1,6 @@
 # Supervisor documents
 
-Use the [CT proposal](../proposal.md), [current architecture PDF](../design/Enawy-CT-System-Architecture.pdf)
+Use the [CT proposal](../proposal.md), [current architecture PDF](../design/CT-System-Architecture.pdf)
 and [CT dataset shortlist](../ct-datasets.md) for the revised project.
 
 The [earlier progress report](doctor-progress-2026-12-16.pdf), [editable copy](doctor-progress-2026-12-16.docx),

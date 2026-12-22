@@ -14,3 +14,4 @@ Still open: actual team assignments, exact deadline, GPU compatibility, dependen
 - [ADR 0002: MSD cohort and local demo](0002-msd-and-local-demo.md)
 - [ADR 0003: Target design baseline and durable analysis dispatch](0003-design-baseline.md)
 - [ADR 0004: Brain tumor segmentation on CT](0004-brain-ct-tumor-segmentation.md)
+- [ADR 0005: Dual-modality brain CT and MRI workflow](0005-dual-modality-ct-and-mri.md)

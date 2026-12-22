@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mxfile host="app.diagrams.net" type="device">
-  <diagram id="enawy-0" name="System overview">
+  <diagram id="arch-0" name="System overview">
     <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" page="1" pageScale="1" pageWidth="1600" pageHeight="880">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="banner" value="ENAWY  /  BRAIN TUMOR SEGMENTATION ON CT                                              PROPOSED DESIGN  •  1 / 13" style="rounded=1;fillColor=#153833;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;fontSize=17;align=left;spacingLeft=20;" vertex="1" parent="1">
+        <mxCell id="banner" value="BRAIN TUMOR IMAGING WORKFLOW  /  BRAIN TUMOR SEGMENTATION ON CT                                              PROPOSED DESIGN  •  1 / 13" style="rounded=1;fillColor=#153833;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;fontSize=17;align=left;spacingLeft=20;" vertex="1" parent="1">
           <mxGeometry x="40" y="28" width="1500" height="48" as="geometry" />
         </mxCell>
         <mxCell id="title" value="System overview" style="text;strokeColor=none;fillColor=none;fontColor=#153833;fontSize=34;fontStyle=1;align=left;" vertex="1" parent="1">
@@ -85,12 +85,12 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram id="enawy-1" name="Doctor–radiology workflow">
+  <diagram id="arch-1" name="Doctor–radiology workflow">
     <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" page="1" pageScale="1" pageWidth="1600" pageHeight="880">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="banner" value="ENAWY  /  BRAIN TUMOR SEGMENTATION ON CT                                              PROPOSED DESIGN  •  2 / 13" style="rounded=1;fillColor=#153833;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;fontSize=17;align=left;spacingLeft=20;" vertex="1" parent="1">
+        <mxCell id="banner" value="BRAIN TUMOR IMAGING WORKFLOW  /  BRAIN TUMOR SEGMENTATION ON CT                                              PROPOSED DESIGN  •  2 / 13" style="rounded=1;fillColor=#153833;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;fontSize=17;align=left;spacingLeft=20;" vertex="1" parent="1">
           <mxGeometry x="40" y="28" width="1500" height="48" as="geometry" />
         </mxCell>
         <mxCell id="title" value="Doctor–radiology workflow" style="text;strokeColor=none;fillColor=none;fontColor=#153833;fontSize=34;fontStyle=1;align=left;" vertex="1" parent="1">
@@ -186,7 +186,7 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="banner" value="ENAWY  /  BRAIN TUMOR SEGMENTATION ON CT                                              PROPOSED DESIGN  •  3 / 13" style="rounded=1;fillColor=#153833;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;fontSize=17;align=left;spacingLeft=20;" vertex="1" parent="1">
+        <mxCell id="banner" value="BRAIN TUMOR IMAGING WORKFLOW  /  BRAIN TUMOR SEGMENTATION ON CT                                              PROPOSED DESIGN  •  3 / 13" style="rounded=1;fillColor=#153833;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;fontSize=17;align=left;spacingLeft=20;" vertex="1" parent="1">
           <mxGeometry x="40" y="28" width="1500" height="48" as="geometry" />
         </mxCell>
         <mxCell id="title" value="CT intake and preprocessing" style="text;strokeColor=none;fillColor=none;fontColor=#153833;fontSize=34;fontStyle=1;align=left;" vertex="1" parent="1">
@@ -271,7 +271,7 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="banner" value="ENAWY  /  BRAIN TUMOR SEGMENTATION ON CT  •  4 / 13" style="rounded=1;fillColor=#153833;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;fontSize=17;align=left;spacingLeft=20;" vertex="1" parent="1">
+        <mxCell id="banner" value="BRAIN TUMOR IMAGING WORKFLOW  /  BRAIN TUMOR SEGMENTATION ON CT  •  4 / 13" style="rounded=1;fillColor=#153833;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;fontSize=17;align=left;spacingLeft=20;" vertex="1" parent="1">
           <mxGeometry x="40" y="28" width="1500" height="48" as="geometry" />
         </mxCell>
         <mxCell id="title" value="CT tumor masks and model validation" style="text;strokeColor=none;fillColor=none;fontColor=#153833;fontSize=34;fontStyle=1;align=left;" vertex="1" parent="1">
@@ -328,12 +328,12 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram id="enawy-2" name="CT inference and recovery">
+  <diagram id="arch-2" name="CT inference and recovery">
     <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" page="1" pageScale="1" pageWidth="1600" pageHeight="880">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="banner" value="ENAWY  /  BRAIN TUMOR SEGMENTATION ON CT                                              PROPOSED DESIGN  •  5 / 13" style="rounded=1;fillColor=#153833;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;fontSize=17;align=left;spacingLeft=20;" vertex="1" parent="1">
+        <mxCell id="banner" value="BRAIN TUMOR IMAGING WORKFLOW  /  BRAIN TUMOR SEGMENTATION ON CT                                              PROPOSED DESIGN  •  5 / 13" style="rounded=1;fillColor=#153833;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;fontSize=17;align=left;spacingLeft=20;" vertex="1" parent="1">
           <mxGeometry x="40" y="28" width="1500" height="48" as="geometry" />
         </mxCell>
         <mxCell id="title" value="CT inference and recovery" style="text;strokeColor=none;fillColor=none;fontColor=#153833;fontSize=34;fontStyle=1;align=left;" vertex="1" parent="1">
@@ -412,12 +412,12 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram id="enawy-3" name="Live consultation">
+  <diagram id="arch-3" name="Live consultation">
     <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" page="1" pageScale="1" pageWidth="1600" pageHeight="880">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="banner" value="ENAWY  /  BRAIN TUMOR SEGMENTATION ON CT                                              PROPOSED DESIGN  •  6 / 13" style="rounded=1;fillColor=#153833;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;fontSize=17;align=left;spacingLeft=20;" vertex="1" parent="1">
+        <mxCell id="banner" value="BRAIN TUMOR IMAGING WORKFLOW  /  BRAIN TUMOR SEGMENTATION ON CT                                              PROPOSED DESIGN  •  6 / 13" style="rounded=1;fillColor=#153833;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;fontSize=17;align=left;spacingLeft=20;" vertex="1" parent="1">
           <mxGeometry x="40" y="28" width="1500" height="48" as="geometry" />
         </mxCell>
         <mxCell id="title" value="Live consultation" style="text;strokeColor=none;fillColor=none;fontColor=#153833;fontSize=34;fontStyle=1;align=left;" vertex="1" parent="1">
@@ -483,12 +483,12 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram id="enawy-4" name="Data ownership">
+  <diagram id="arch-4" name="Data ownership">
     <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" page="1" pageScale="1" pageWidth="1600" pageHeight="880">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="banner" value="ENAWY  /  BRAIN TUMOR SEGMENTATION ON CT                                              PROPOSED DESIGN  •  7 / 13" style="rounded=1;fillColor=#153833;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;fontSize=17;align=left;spacingLeft=20;" vertex="1" parent="1">
+        <mxCell id="banner" value="BRAIN TUMOR IMAGING WORKFLOW  /  BRAIN TUMOR SEGMENTATION ON CT                                              PROPOSED DESIGN  •  7 / 13" style="rounded=1;fillColor=#153833;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;fontSize=17;align=left;spacingLeft=20;" vertex="1" parent="1">
           <mxGeometry x="40" y="28" width="1500" height="48" as="geometry" />
         </mxCell>
         <mxCell id="title" value="Data ownership" style="text;strokeColor=none;fillColor=none;fontColor=#153833;fontSize=34;fontStyle=1;align=left;" vertex="1" parent="1">
@@ -597,12 +597,12 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram id="enawy-5" name="Deployment and trust boundaries">
+  <diagram id="arch-5" name="Deployment and trust boundaries">
     <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" page="1" pageScale="1" pageWidth="1600" pageHeight="880">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="banner" value="ENAWY  /  BRAIN TUMOR SEGMENTATION ON CT                                              PROPOSED DESIGN  •  8 / 13" style="rounded=1;fillColor=#153833;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;fontSize=17;align=left;spacingLeft=20;" vertex="1" parent="1">
+        <mxCell id="banner" value="BRAIN TUMOR IMAGING WORKFLOW  /  BRAIN TUMOR SEGMENTATION ON CT                                              PROPOSED DESIGN  •  8 / 13" style="rounded=1;fillColor=#153833;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;fontSize=17;align=left;spacingLeft=20;" vertex="1" parent="1">
           <mxGeometry x="40" y="28" width="1500" height="48" as="geometry" />
         </mxCell>
         <mxCell id="title" value="Deployment and trust boundaries" style="text;strokeColor=none;fillColor=none;fontColor=#153833;fontSize=34;fontStyle=1;align=left;" vertex="1" parent="1">
@@ -679,7 +679,7 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="bar" value="ENAWY  /  BRAIN TUMOR SEGMENTATION ON CT                                         9 / 13" style="rounded=1;fillColor=#153833;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;fontSize=17;" vertex="1" parent="1">
+        <mxCell id="bar" value="BRAIN TUMOR IMAGING WORKFLOW  /  BRAIN TUMOR SEGMENTATION ON CT                                         9 / 13" style="rounded=1;fillColor=#153833;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;fontSize=17;" vertex="1" parent="1">
           <mxGeometry x="45" y="30" width="1510" height="46" as="geometry" />
         </mxCell>
         <mxCell id="title" value="CT job publication" style="text;strokeColor=none;fillColor=none;fontColor=#153833;fontStyle=1;fontSize=35;align=left;" vertex="1" parent="1">
@@ -813,7 +813,7 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="bar" value="ENAWY  /  BRAIN TUMOR SEGMENTATION ON CT                                         10 / 13" style="rounded=1;fillColor=#153833;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;fontSize=17;" vertex="1" parent="1">
+        <mxCell id="bar" value="BRAIN TUMOR IMAGING WORKFLOW  /  BRAIN TUMOR SEGMENTATION ON CT                                         10 / 13" style="rounded=1;fillColor=#153833;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;fontSize=17;" vertex="1" parent="1">
           <mxGeometry x="45" y="30" width="1510" height="46" as="geometry" />
         </mxCell>
         <mxCell id="title" value="Consultation event sequence" style="text;strokeColor=none;fillColor=none;fontColor=#153833;fontStyle=1;fontSize=35;align=left;" vertex="1" parent="1">
@@ -950,7 +950,7 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="bar" value="ENAWY  /  BRAIN TUMOR SEGMENTATION ON CT                                         11 / 13" style="rounded=1;fillColor=#153833;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;fontSize=17;" vertex="1" parent="1">
+        <mxCell id="bar" value="BRAIN TUMOR IMAGING WORKFLOW  /  BRAIN TUMOR SEGMENTATION ON CT                                         11 / 13" style="rounded=1;fillColor=#153833;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;fontSize=17;" vertex="1" parent="1">
           <mxGeometry x="45" y="30" width="1510" height="46" as="geometry" />
         </mxCell>
         <mxCell id="title" value="Authorization decisions" style="text;strokeColor=none;fillColor=none;fontColor=#153833;fontStyle=1;fontSize=35;align=left;" vertex="1" parent="1">
@@ -1075,7 +1075,7 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="bar" value="ENAWY  /  BRAIN TUMOR SEGMENTATION ON CT                                         12 / 13" style="rounded=1;fillColor=#153833;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;fontSize=17;" vertex="1" parent="1">
+        <mxCell id="bar" value="BRAIN TUMOR IMAGING WORKFLOW  /  BRAIN TUMOR SEGMENTATION ON CT                                         12 / 13" style="rounded=1;fillColor=#153833;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;fontSize=17;" vertex="1" parent="1">
           <mxGeometry x="45" y="30" width="1510" height="46" as="geometry" />
         </mxCell>
         <mxCell id="title" value="Recovery scenarios" style="text;strokeColor=none;fillColor=none;fontColor=#153833;fontStyle=1;fontSize=35;align=left;" vertex="1" parent="1">
@@ -1200,7 +1200,7 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="bar" value="ENAWY  /  BRAIN TUMOR SEGMENTATION ON CT                                         13 / 13" style="rounded=1;fillColor=#153833;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;fontSize=17;" vertex="1" parent="1">
+        <mxCell id="bar" value="BRAIN TUMOR IMAGING WORKFLOW  /  BRAIN TUMOR SEGMENTATION ON CT                                         13 / 13" style="rounded=1;fillColor=#153833;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;fontSize=17;" vertex="1" parent="1">
           <mxGeometry x="45" y="30" width="1510" height="46" as="geometry" />
         </mxCell>
         <mxCell id="title" value="Report approval sequence" style="text;strokeColor=none;fillColor=none;fontColor=#153833;fontStyle=1;fontSize=35;align=left;" vertex="1" parent="1">

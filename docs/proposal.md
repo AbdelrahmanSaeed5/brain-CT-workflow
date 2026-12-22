@@ -1,6 +1,6 @@
 # AI-Assisted Brain Tumor Segmentation on CT
 
-The Enawy graduation project will build a research prototype that segments a defined
+This graduation project will build a research prototype that segments a defined
 intracranial tumor target in a supported 3D head CT series. The proposed initial setting
 is radiotherapy planning CT, with a reviewer inspecting the contour and a referring
 doctor receiving the approved report in the original encounter.

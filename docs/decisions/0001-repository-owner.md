@@ -4,7 +4,7 @@ Date: 15 December 2026
 
 ## Context
 
-The project is the Enawy graduation project. The connected app account is not the
+This is a four-member software engineering and AI graduation project. The connected app account is not the
 intended repository owner. The user explicitly identified AbdelrahmanSaeed5 as owner.
 
 ## Decision

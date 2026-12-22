@@ -2,7 +2,7 @@
 
 # Brain MRI Workflow
 ## Documentation and feasibility milestone
-16 December 2026. Enawy graduation project. Working title; final branding remains open.
+16 December 2026. Graduation project. Working title; final branding remains open.
 
 We propose a doctor-radiology platform that keeps patient encounters, MRI requests, imaging studies, segmentation outputs and reviewed reports connected. The AI task is adult glioma segmentation on supported prepared MRI. The project combines image processing, a controlled AI experiment and traceable software workflow.
 

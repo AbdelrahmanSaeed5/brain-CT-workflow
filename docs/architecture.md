@@ -1,7 +1,7 @@
-# Enawy Brain CT Workflow — System Architecture
+# Brain Tumor Imaging Workflow — System Architecture
 
-**Diagram files.** [Editable draw.io](design/Enawy-CT-System-Architecture.drawio) ·
-[Presentation PDF](design/Enawy-CT-System-Architecture.pdf) ·
+**Diagram files.** [Editable draw.io](design/CT-System-Architecture.drawio) ·
+[Presentation PDF](design/CT-System-Architecture.pdf) ·
 [CT dataset and annotation shortlist](ct-datasets.md).
 
 **Graduation project architecture for supervisor review**

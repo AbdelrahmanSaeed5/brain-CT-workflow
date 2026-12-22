@@ -1,4 +1,4 @@
-> Historical MRI architecture atlas. See the [current CT draw.io design](Enawy-CT-System-Architecture.drawio).
+> Historical MRI architecture atlas. See the [current CT draw.io design](CT-System-Architecture.drawio).
 
 # Design atlas
 

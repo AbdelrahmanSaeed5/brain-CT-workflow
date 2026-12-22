@@ -1,7 +1,7 @@
 # System design
 
-Use the **[editable CT draw.io architecture](Enawy-CT-System-Architecture.drawio)**
-and its **[13-page PDF](Enawy-CT-System-Architecture.pdf)** for the current design.
+Use the **[editable CT draw.io architecture](CT-System-Architecture.drawio)**
+and its **[13-page PDF](CT-System-Architecture.pdf)** for the current design.
 The [technical narrative](../architecture.md) explains CT intake, tumor-reference
 pairing, inference, review, reporting, and the optional consultation module.
 
