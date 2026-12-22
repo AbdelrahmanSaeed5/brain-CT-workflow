@@ -15,7 +15,7 @@ A four-member software engineering and artificial intelligence graduation projec
 ## Quick Navigation
 
 - **Proposals & Scope:** [CT Proposal](docs/proposal.md) · [MRI Archive Proposal](docs/proposal-mri-archive.md) · [Scope](docs/scope.md) · [Requirements](docs/requirements.md)
-- **System Design:** [System Architecture](docs/architecture.md) · [13-Page Architecture PDF](docs/design/CT-System-Architecture.pdf) · [Editable draw.io](docs/design/CT-System-Architecture.drawio) · [Interactive Design Atlas](docs/design/README.md)
+- **System Design:** [System Architecture](docs/architecture.md) · [Editorial Diagram Suite](docs/design/README.md) · [13-Page Technical PDF](docs/design/CT-System-Architecture.pdf) · [Editable draw.io](docs/design/CT-System-Architecture.drawio)
 - **Data & Evaluation:** [CT Datasets](docs/ct-datasets.md) · [CT Data Plan](docs/data-plan.md) · [MRI Data Record](docs/data-plan-mri-archive.md) · [Evaluation Plan](docs/evaluation-plan.md)
 - **Delivery & Defense:** [First-Month Plan](docs/first-month-plan.md) · [Backlog](docs/backlog.md) · [Local Demo Guide](docs/demo-guide.md) · [Defense Q&A (EN)](docs/supervisor-questions.md) · [Defense Q&A (AR)](docs/supervisor-questions-ar.md) · [ADRs](docs/decisions/README.md)
 

@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brain Tumor Imaging Workflow · Encounter &amp; Provenance Data Model</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --color-paper:       #f5f5f5;
+      --color-paper-2:     #ececec;
+      --color-ink:         #2d3142;
+      --color-muted:       #4f5d75;
+      --color-soft:        #5a6580;
+      --color-rule:        rgba(45,49,66,0.12);
+      --color-rule-solid:  #bfc0c0;
+      --color-accent:      #bf4520;
+      --color-accent-tint: rgba(191,69,32,0.08);
+      --color-link:        #2e5aa8;
+      --font-sans:   'Geist', system-ui, sans-serif;
+      --font-serif:  'Instrument Serif', 'Noto Serif', 'Noto Serif KR', 'Times New Roman', serif;
+      --font-mono:   'Geist Mono', ui-monospace, Menlo, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      min-height: 100vh;
+      padding: 3rem 2rem;
+      color: var(--color-ink);
+    }
+
+    .container { max-width: 1280px; margin: 0 auto; }
+
+    .header { margin-bottom: 2rem; }
+
+    .header-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3vw + 1rem, 2.5rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--color-ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.55;
+      color: var(--color-muted);
+      max-width: 68ch;
+    }
+
+    .diagram-container {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 0;
+      overflow-x: auto;
+    }
+
+    svg { width: 100%; min-width: 1280px; display: block; }
+    @page { size: 15in 11.5in; margin: 0.35in; }
+    @media print {
+      body { padding: 0.75rem; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: 1.1fr 0.95fr 0.95fr;
+      gap: 1rem;
+      margin-top: 1.75rem;
+    }
+    @media (max-width: 900px) {
+      .cards { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 6px;
+      border: 1px solid var(--color-rule);
+      padding: 1.25rem;
+    }
+
+    .card .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--color-soft);
+      margin-bottom: 0.5rem;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.875rem;
+      padding-bottom: 0.875rem;
+      border-bottom: 1px solid rgba(45,49,66,0.08);
+    }
+
+    .card-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .card-dot.ink   { background: var(--color-ink); }
+    .card-dot.muted { background: var(--color-muted); }
+    .card-dot.coral { background: var(--color-accent); }
+
+    .card h3 {
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--color-ink);
+      letter-spacing: -0.005em;
+    }
+
+    .card ul {
+      list-style: none;
+      color: var(--color-muted);
+      font-size: 0.8125rem;
+      line-height: 1.55;
+    }
+
+    .card li {
+      margin-bottom: 0.35rem;
+      padding-left: 0.875rem;
+      position: relative;
+    }
+
+    .card li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: rgba(45,49,66,0.25);
+      font-size: 0.75rem;
+    }
+
+    .footer {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(45,49,66,0.10);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      color: var(--color-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="header">
+      <p class="header-eyebrow">03 · Entity-Relationship Model · Ownership &amp; Version Provenance</p>
+      <h1>Clinical encounter &amp; immutable segmentation lineage</h1>
+      <p class="subtitle">PostgreSQL enforces one unbroken ownership chain from patient encounter to CT or MRI study, binding approved radiology reports to exact, hash-verified segmentation versions.</p>
+    </div>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="er-mod-title er-mod-desc">
+        <title id="er-mod-title">Encounter and versioned segmentation ER data model</title>
+        <desc id="er-mod-desc">Entity-relationship diagram connecting Patient, Encounter, ConsultationNote, ImagingRequest, ImagingStudy, AIRun, immutable SegmentationVersion, and RadiologyReport.</desc>
+        <defs>
+          <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/>
+          </pattern>
+        </defs>
+
+        <!-- Background -->
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+        <rect width="100%" height="100%" fill="url(#dots)" opacity="0.55"/>
+
+        <!-- Relationship Lines (drawn before entity boxes) -->
+        <!-- 1. Patient — Encounter (1 : N) -->
+        <line x1="268" y1="140" x2="360" y2="140" stroke="#4f5d75" stroke-width="1"/>
+        <!-- 2. Encounter — ImagingRequest (1 : N) -->
+        <line x1="600" y1="140" x2="692" y2="140" stroke="#4f5d75" stroke-width="1"/>
+        <!-- 3. ImagingRequest — ImagingStudy (1 : 0..1) -->
+        <line x1="932" y1="140" x2="1012" y2="140" stroke="#4f5d75" stroke-width="1"/>
+        <!-- 4. Encounter — ConsultationNote (1 : 0..N, optional) -->
+        <path d="M 440,224 V 272 Q 440,280 432,280 H 176 Q 168,280 168,288 V 352" fill="none" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3"/>
+        <!-- 5. ImagingStudy — RadiologyReport (1 : N) -->
+        <path d="M 1056,224 V 292 Q 1056,300 1048,300 H 488 Q 480,300 480,308 V 352" fill="none" stroke="#4f5d75" stroke-width="1"/>
+        <!-- 6. ImagingStudy — AIRun (1 : N) -->
+        <line x1="1124" y1="224" x2="1124" y2="352" stroke="#4f5d75" stroke-width="1"/>
+        <!-- 7. AIRun — SegmentationVersion (1 : 0..1) -->
+        <line x1="1012" y1="432" x2="932" y2="432" stroke="#bf4520" stroke-width="1.2"/>
+        <!-- 8. SegmentationVersion — RadiologyReport (0..1 : N) -->
+        <line x1="692" y1="432" x2="600" y2="432" stroke="#bf4520" stroke-width="1.2"/>
+
+        <!-- Relationship Labels (opaque mask + >=8px gap) -->
+        <rect x="296" y="120" width="36" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="314" y="129" fill="#5a6580" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">HAS</text>
+
+        <rect x="622" y="120" width="48" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="646" y="129" fill="#5a6580" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">ORDERS</text>
+
+        <rect x="944" y="120" width="56" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="972" y="129" fill="#5a6580" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">IMPORTS</text>
+
+        <rect x="276" y="260" width="52" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="302" y="269" fill="#5a6580" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">DRAFTS</text>
+
+        <rect x="724" y="280" width="76" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="762" y="289" fill="#5a6580" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">REPORTS ON</text>
+
+        <rect x="1136" y="280" width="64" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="1168" y="289" fill="#5a6580" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">EXECUTES</text>
+
+        <rect x="940" y="412" width="64" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="972" y="421" fill="#bf4520" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">PRODUCES</text>
+
+        <rect x="616" y="412" width="60" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="646" y="421" fill="#bf4520" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CITED BY</text>
+
+        <!-- Cardinality Markers (8px Geist Mono, >=8px below/beside lines and >=10px from entity boxes) -->
+        <text x="280" y="154" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">1</text>
+        <text x="348" y="154" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">N</text>
+
+        <text x="612" y="154" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">1</text>
+        <text x="680" y="154" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">N</text>
+
+        <text x="944" y="154" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">1</text>
+        <text x="996" y="154" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">0..1</text>
+
+        <text x="426" y="242" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">1</text>
+        <text x="182" y="338" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace">0..N</text>
+
+        <text x="1044" y="242" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">1</text>
+        <text x="492" y="338" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace">N</text>
+
+        <text x="1136" y="242" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace">1</text>
+        <text x="1136" y="338" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace">N</text>
+
+        <text x="1000" y="446" fill="#bf4520" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">1</text>
+        <text x="948" y="446" fill="#bf4520" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">0..1</text>
+
+        <text x="676" y="446" fill="#bf4520" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">0..1</text>
+        <text x="612" y="446" fill="#bf4520" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">N</text>
+
+        <!-- Entity 1: Patient -->
+        <rect x="48" y="64" width="220" height="144" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="48" y="64" width="220" height="40" rx="6" fill="rgba(45,49,66,0.04)"/>
+        <line x1="48" y1="104" x2="268" y2="104" stroke="rgba(45,49,66,0.20)" stroke-width="1"/>
+        <text x="64" y="80" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em">ENTITY</text>
+        <text x="64" y="96" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', sans-serif">Patient</text>
+        <text x="64" y="124" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace"># id</text>
+        <text x="252" y="124" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">uuid</text>
+        <text x="64" y="144" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">display_code</text>
+        <text x="252" y="144" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">text</text>
+        <text x="64" y="164" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">is_synthetic</text>
+        <text x="252" y="164" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">bool</text>
+        <text x="64" y="184" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">created_at</text>
+        <text x="252" y="184" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">utc</text>
+
+        <!-- Entity 2: Encounter (FOCAL 1 — Aggregate Root) -->
+        <rect x="360" y="64" width="240" height="160" rx="6" fill="#f5f5f5"/>
+        <rect x="360" y="64" width="240" height="160" rx="6" fill="rgba(191,69,32,0.06)" stroke="#bf4520" stroke-width="1"/>
+        <rect x="360" y="64" width="240" height="40" rx="6" fill="rgba(191,69,32,0.10)"/>
+        <line x1="360" y1="104" x2="600" y2="104" stroke="rgba(191,69,32,0.40)" stroke-width="1"/>
+        <text x="376" y="80" fill="#bf4520" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em">AGGREGATE ROOT</text>
+        <text x="376" y="96" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', sans-serif">Encounter</text>
+        <text x="376" y="124" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace"># id</text>
+        <text x="584" y="124" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">uuid</text>
+        <text x="376" y="144" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">→ patient_id</text>
+        <text x="584" y="144" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">uuid</text>
+        <text x="376" y="164" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">→ doctor_id</text>
+        <text x="584" y="164" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">uuid</text>
+        <text x="376" y="184" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">clinical_context</text>
+        <text x="584" y="184" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">text</text>
+        <text x="376" y="204" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">status</text>
+        <text x="584" y="204" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">enum</text>
+
+        <!-- Entity 3: ImagingRequest -->
+        <rect x="692" y="64" width="240" height="160" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="692" y="64" width="240" height="40" rx="6" fill="rgba(45,49,66,0.04)"/>
+        <line x1="692" y1="104" x2="932" y2="104" stroke="rgba(45,49,66,0.20)" stroke-width="1"/>
+        <text x="708" y="80" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em">ENTITY</text>
+        <text x="708" y="96" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', sans-serif">ImagingRequest</text>
+        <text x="708" y="124" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace"># id</text>
+        <text x="916" y="124" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">uuid</text>
+        <text x="708" y="144" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">→ encounter_id</text>
+        <text x="916" y="144" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">uuid</text>
+        <text x="708" y="164" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">modality</text>
+        <text x="916" y="164" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">CT | MRI</text>
+        <text x="708" y="184" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">priority</text>
+        <text x="916" y="184" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">enum</text>
+        <text x="708" y="204" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">requested_at</text>
+        <text x="916" y="204" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">utc</text>
+
+        <!-- Entity 4: ImagingStudy -->
+        <rect x="1012" y="64" width="220" height="160" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="1012" y="64" width="220" height="40" rx="6" fill="rgba(45,49,66,0.04)"/>
+        <line x1="1012" y1="104" x2="1232" y2="104" stroke="rgba(45,49,66,0.20)" stroke-width="1"/>
+        <text x="1028" y="80" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em">ENTITY</text>
+        <text x="1028" y="96" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', sans-serif">ImagingStudy</text>
+        <text x="1028" y="124" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace"># id</text>
+        <text x="1216" y="124" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">uuid</text>
+        <text x="1028" y="144" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">→ request_id</text>
+        <text x="1216" y="144" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">uuid</text>
+        <text x="1028" y="164" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">cohort_source</text>
+        <text x="1216" y="164" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">text</text>
+        <text x="1028" y="184" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">geometry_json</text>
+        <text x="1216" y="184" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">jsonb</text>
+        <text x="1028" y="204" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">input_sha256</text>
+        <text x="1216" y="204" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">hex</text>
+
+        <!-- Entity 5: ConsultationNote (Optional) -->
+        <rect x="48" y="352" width="240" height="160" rx="6" fill="#f5f5f5"/>
+        <rect x="48" y="352" width="240" height="160" rx="6" fill="rgba(45,49,66,0.02)" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3"/>
+        <rect x="48" y="352" width="240" height="40" rx="6" fill="rgba(45,49,66,0.05)"/>
+        <line x1="48" y1="392" x2="288" y2="392" stroke="rgba(45,49,66,0.20)" stroke-width="1"/>
+        <text x="64" y="368" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em">OPTIONAL EXTENSION</text>
+        <text x="64" y="384" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', sans-serif">ConsultationNote</text>
+        <text x="64" y="412" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace"># id</text>
+        <text x="272" y="412" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">uuid</text>
+        <text x="64" y="432" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">→ encounter_id</text>
+        <text x="272" y="432" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">uuid</text>
+        <text x="64" y="452" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">speech_locale</text>
+        <text x="272" y="452" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">ar-EG</text>
+        <text x="64" y="472" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">draft_note_en</text>
+        <text x="272" y="472" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">text</text>
+        <text x="64" y="492" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">approved_by</text>
+        <text x="272" y="492" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">uuid?</text>
+
+        <!-- Entity 6: RadiologyReport -->
+        <rect x="360" y="352" width="240" height="180" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="360" y="352" width="240" height="40" rx="6" fill="rgba(45,49,66,0.04)"/>
+        <line x1="360" y1="392" x2="600" y2="392" stroke="rgba(45,49,66,0.20)" stroke-width="1"/>
+        <text x="376" y="368" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em">FROZEN REVISION</text>
+        <text x="376" y="384" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', sans-serif">RadiologyReport</text>
+        <text x="376" y="412" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace"># id</text>
+        <text x="584" y="412" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">uuid</text>
+        <text x="376" y="432" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">→ study_id</text>
+        <text x="584" y="432" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">uuid</text>
+        <text x="376" y="452" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">→ version_id</text>
+        <text x="584" y="452" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">uuid?</text>
+        <text x="376" y="472" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">review_decision</text>
+        <text x="584" y="472" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">enum</text>
+        <text x="376" y="492" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">ai_included</text>
+        <text x="584" y="492" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">bool</text>
+        <text x="376" y="512" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">approved_at</text>
+        <text x="584" y="512" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">utc</text>
+
+        <!-- Entity 7: SegmentationVersion (FOCAL 2 — Immutable Artifact) -->
+        <rect x="692" y="352" width="240" height="180" rx="6" fill="#f5f5f5"/>
+        <rect x="692" y="352" width="240" height="180" rx="6" fill="rgba(191,69,32,0.06)" stroke="#bf4520" stroke-width="1"/>
+        <rect x="692" y="352" width="240" height="40" rx="6" fill="rgba(191,69,32,0.10)"/>
+        <line x1="692" y1="392" x2="932" y2="392" stroke="rgba(191,69,32,0.40)" stroke-width="1"/>
+        <text x="708" y="368" fill="#bf4520" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em">IMMUTABLE VERSION</text>
+        <text x="708" y="384" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', sans-serif">SegmentationVersion</text>
+        <text x="708" y="412" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace"># id</text>
+        <text x="916" y="412" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">uuid</text>
+        <text x="708" y="432" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">→ run_id</text>
+        <text x="916" y="432" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">uuid</text>
+        <text x="708" y="452" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">label_schema</text>
+        <text x="916" y="452" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">GTV|WT</text>
+        <text x="708" y="472" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">volumes_ml</text>
+        <text x="916" y="472" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">jsonb</text>
+        <text x="708" y="492" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">voxel_mm3</text>
+        <text x="916" y="492" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">float</text>
+        <text x="708" y="512" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">mask_sha256</text>
+        <text x="916" y="512" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">hex</text>
+
+        <!-- Entity 8: AIRun -->
+        <rect x="1012" y="352" width="220" height="160" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="1012" y="352" width="220" height="40" rx="6" fill="rgba(45,49,66,0.04)"/>
+        <line x1="1012" y1="392" x2="1232" y2="392" stroke="rgba(45,49,66,0.20)" stroke-width="1"/>
+        <text x="1028" y="368" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em">WORKER JOB</text>
+        <text x="1028" y="384" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', sans-serif">AIRun</text>
+        <text x="1028" y="412" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace"># id</text>
+        <text x="1216" y="412" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">uuid</text>
+        <text x="1028" y="432" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">→ study_id</text>
+        <text x="1216" y="432" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">uuid</text>
+        <text x="1028" y="452" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">checkpoint_id</text>
+        <text x="1216" y="452" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">text</text>
+        <text x="1028" y="472" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">claim_token</text>
+        <text x="1216" y="472" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">uuid</text>
+        <text x="1028" y="492" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">state</text>
+        <text x="1216" y="492" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">enum</text>
+
+        <!-- Legend Strip -->
+        <line x1="48" y1="616" x2="1232" y2="616" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text x="48" y="632" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND</text>
+
+        <rect x="48" y="648" width="14" height="10" rx="2" fill="rgba(191,69,32,0.06)" stroke="#bf4520" stroke-width="1"/>
+        <text x="68" y="656" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Focal root / immutable version</text>
+
+        <rect x="260" y="648" width="14" height="10" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="280" y="656" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Core clinical entity</text>
+
+        <rect x="420" y="648" width="14" height="10" rx="2" fill="rgba(45,49,66,0.02)" stroke="#4f5d75" stroke-width="1" stroke-dasharray="3,2"/>
+        <text x="440" y="656" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Optional scribe module</text>
+
+        <text x="600" y="656" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" font-weight="600">#</text>
+        <text x="616" y="656" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Primary key</text>
+
+        <text x="712" y="656" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" font-weight="600">→</text>
+        <text x="728" y="656" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Foreign key</text>
+
+        <text x="824" y="656" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" font-weight="600">1 / N / 0..1</text>
+        <text x="904" y="656" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Cardinality</text>
+      </svg>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <p class="eyebrow">PROVENANCE INVARIANT</p>
+        <div class="card-header">
+          <span class="card-dot coral"></span>
+          <h3>No Silent Approval Inheritance</h3>
+        </div>
+        <ul>
+          <li><code>RadiologyReport.version_id</code> points to one immutable <code>SegmentationVersion</code> (nullable when AI is rejected).</li>
+          <li>A rerun creates a new <code>AIRun</code> and a new <code>SegmentationVersion</code> requiring a fresh review decision.</li>
+          <li><code>Patient.is_synthetic = true</code> separates demo identities from public research cohorts.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <p class="eyebrow">MODALITY POLYMORPHISM</p>
+        <div class="card-header">
+          <span class="card-dot ink"></span>
+          <h3>Shared Schema for CT &amp; MRI</h3>
+        </div>
+        <ul>
+          <li><code>ImagingRequest.modality</code> (<code>CT | MRI</code>) enforces matching intake validation on <code>ImagingStudy</code>.</li>
+          <li><code>SegmentationVersion.label_schema</code> distinguishes single-target CT (<code>GTV</code>) from nested MRI (<code>WT/TC/ET</code>).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <p class="eyebrow">AUTHORIZATION CHAIN</p>
+        <div class="card-header">
+          <span class="card-dot muted"></span>
+          <h3>Derived Encounter Scope</h3>
+        </div>
+        <ul>
+          <li>Every API and NIfTI file check traverses <code>Study → Request → Encounter</code> ownership server-side.</li>
+          <li>Clients never pass raw filesystem paths or arbitrary cross-patient IDs.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>Brain Tumor Imaging Workflow · Data &amp; Provenance Model (03 / 03)</span>
+      <span>Graduation Project · December 2026</span>
+    </div>
+
+  </div>
+</body>
+</html>

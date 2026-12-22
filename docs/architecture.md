@@ -1,10 +1,20 @@
 # Brain Tumor Imaging Workflow — System Architecture
 
-**Diagram files.** [Editable draw.io](design/CT-System-Architecture.drawio) ·
-[Presentation PDF](design/CT-System-Architecture.pdf) ·
-[CT dataset and annotation shortlist](ct-datasets.md).
+**Editorial Architecture Suite (Dual-Modality CT & MRI):**
+[01 System Architecture (HTML)](design/editorial/01-system-architecture.html) · [02 Imaging & Review Pipeline (HTML)](design/editorial/02-imaging-pipeline.html) · [03 Data & Provenance Model (HTML)](design/editorial/03-data-model.html)
+
+**Detailed Technical Specifications:** [Editable draw.io](design/CT-System-Architecture.drawio) ·
+[13-Page Technical PDF](design/CT-System-Architecture.pdf) ·
+[CT dataset and annotation shortlist](ct-datasets.md) ·
+[ADR 0005: Dual-Modality CT & MRI](decisions/0005-dual-modality-ct-and-mri.md).
 
 **Graduation project architecture for supervisor review**
+
+![01 — Unified clinical workflow and asynchronous 3D segmentation](design/editorial/01-system-architecture.png)
+
+![02 — Dual-modality CT and MRI validation, inference and review decision](design/editorial/02-imaging-pipeline.png)
+
+![03 — Clinical encounter and immutable segmentation lineage](design/editorial/03-data-model.png)
 
 The system gives the referring doctor and radiology team one encounter through which they can document a consultation, request a brain CT, review an AI result and exchange an approved report. Two independent pipelines attach their outputs to that encounter. The imaging pipeline analyzes a supported brain CT study. The consultation assistant turns consented speech into an evidence-linked draft note.
 
