@@ -5,6 +5,8 @@
 
 **Proposed CT activity:** [04 Doctor–radiology activity (HTML)](design/editorial/04-doctor-radiology-activity.html) · [Current system design book (PDF)](design/System_Design_2026-12-16.pdf)
 
+**Proposed CT sequences for encounter `E-01`:** [05 CT analysis](design/editorial/05-ct-analysis-sequence.html) · [06 Report approval](design/editorial/06-report-approval-sequence.html)
+
 **Detailed Technical Specifications:** [Editable draw.io](design/CT-System-Architecture.drawio) ·
 [13-Page Technical PDF](design/CT-System-Architecture.pdf) ·
 [CT dataset and annotation shortlist](ct-datasets.md) ·
