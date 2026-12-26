@@ -10,15 +10,15 @@
 
 **Graduation project architecture for supervisor review**
 
-![01 — Unified clinical workflow and asynchronous 3D segmentation](design/editorial/01-system-architecture.png)
+![01 — Local MRI demo architecture and planned clinical services](design/editorial/01-system-architecture.png)
 
-![02 — Dual-modality CT and MRI validation, inference and review decision](design/editorial/02-imaging-pipeline.png)
+![02 — Built MRI reference-mask workflow and planned CT and MRI model pipelines](design/editorial/02-imaging-pipeline.png)
 
-![03 — Clinical encounter and immutable segmentation lineage](design/editorial/03-data-model.png)
+![03 — Built SQLite session storage and planned relational provenance](design/editorial/03-data-model.png)
 
-The system gives the referring doctor and radiology team one encounter through which they can document a consultation, request a brain CT, review an AI result and exchange an approved report. Two independent pipelines attach their outputs to that encounter. The imaging pipeline analyzes a supported brain CT study. The consultation assistant turns consented speech into an evidence-linked draft note.
+The planned system gives the referring doctor and radiology team one encounter through which they can document a consultation, request brain imaging, review an AI result and exchange an approved report. The proposed imaging pipelines analyze supported CT or MRI studies independently. The optional consultation assistant would turn consented speech into an evidence-linked draft note.
 
-The local FastAPI, SQLite and NiiVue prototype demonstrates the encounter and review workflow using earlier MRI research images and supplied annotations. This revision defines the **planned CT system for brain tumor segmentation**. The proposed research input is one 3D planning head CT volume. The first experiment will use a single tumor foreground whose exact definition, CT protocol, dataset and model must be agreed together. CT inference, production authentication and live consultation processing are pending. Dose calculation and treatment delivery are outside the project scope.
+The local FastAPI, SQLite and NiiVue prototype demonstrates a fictional encounter, MRI reference-mask review and report approval using the supplied `BRATS_087` annotation. CT intake, CT and MRI model inference, production authentication and live consultation processing are planned. The technical sections below describe the proposed CT system. Its first experiment uses one 3D planning head CT volume and a single tumor foreground whose exact definition, CT protocol, dataset and model must be agreed together. Dose calculation and treatment delivery are outside the project scope.
 
 ## 1. System context and service architecture
 

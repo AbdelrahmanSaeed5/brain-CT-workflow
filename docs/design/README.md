@@ -1,10 +1,12 @@
 # System design
 
-## Dual-Modality Editorial Architecture Suite (CT & MRI)
+## Editorial architecture suite (CT & MRI)
 
-- **[01 System Architecture](editorial/01-system-architecture.html)** ([PNG](editorial/01-system-architecture.png) · [SVG](editorial/01-system-architecture.svg)) — Unified clinical workspace, FastAPI core, PostgreSQL outbox, Redis/Celery queue, MONAI 3D GPU worker, artifact store, 3D Slicer QA and optional consultation scribe.
-- **[02 Dual-Modality Imaging & Review Pipeline](editorial/02-imaging-pipeline.html)** ([PNG](editorial/02-imaging-pipeline.png) · [SVG](editorial/02-imaging-pipeline.svg)) — Modality-specific CT (`HU` / `L40 W80`) and 4-sequence MRI (`FLAIR, T1, T1c, T2`) validation gate, physical mL measurement and radiologist decision flow.
-- **[03 Encounter & Version Provenance Data Model](editorial/03-data-model.html)** ([PNG](editorial/03-data-model.png) · [SVG](editorial/03-data-model.svg)) — Relational ownership and immutable `SegmentationVersion` lineage across CT and MRI.
+Each diagram marks what the [local demo](../../demo/README.md) implements and what the [dual-modality design](../decisions/0005-dual-modality-ct-and-mri.md) proposes.
+
+- **[01 System architecture](editorial/01-system-architecture.html)** ([PNG](editorial/01-system-architecture.png) · [SVG](editorial/01-system-architecture.svg)) — Local FastAPI, SQLite, and NiiVue today. Authenticated workspaces, PostgreSQL, queued model inference, and the optional consultation scribe are planned.
+- **[02 Imaging and review pipeline](editorial/02-imaging-pipeline.html)** ([PNG](editorial/02-imaging-pipeline.png) · [SVG](editorial/02-imaging-pipeline.svg)) — MRI reference-mask validation, measurement, review, and reporting today. CT intake and separate CT and MRI model pipelines are planned.
+- **[03 Encounter data and provenance](editorial/03-data-model.html)** ([PNG](editorial/03-data-model.png) · [SVG](editorial/03-data-model.svg)) — A SQLite session payload today. Relational ownership, immutable segmentation versions, and version-specific report provenance are planned.
 
 ## Detailed CT Sequence & Intake Specifications
 
