@@ -3,6 +3,8 @@
 **Editorial Architecture Suite (Dual-Modality CT & MRI):**
 [01 System Architecture (HTML)](design/editorial/01-system-architecture.html) · [02 Imaging & Review Pipeline (HTML)](design/editorial/02-imaging-pipeline.html) · [03 Data & Provenance Model (HTML)](design/editorial/03-data-model.html)
 
+**Proposed CT activity:** [04 Doctor–radiology activity (HTML)](design/editorial/04-doctor-radiology-activity.html) · [Current system design book (PDF)](design/System_Design_2026-12-16.pdf)
+
 **Detailed Technical Specifications:** [Editable draw.io](design/CT-System-Architecture.drawio) ·
 [13-Page Technical PDF](design/CT-System-Architecture.pdf) ·
 [CT dataset and annotation shortlist](ct-datasets.md) ·
