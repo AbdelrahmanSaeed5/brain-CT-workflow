@@ -7,6 +7,8 @@
 
 **Proposed CT sequences for encounter `E-01`:** [05 CT analysis](design/editorial/05-ct-analysis-sequence.html) · [06 Report approval](design/editorial/06-report-approval-sequence.html)
 
+**Proposed CT actors and objects:** [07 Use cases](design/editorial/07-ct-use-cases.html) · [08 State machines](design/editorial/08-ct-state-machines.html) · [09 Domain class model](design/editorial/09-ct-domain-class-model.html)
+
 **Detailed Technical Specifications:** [Editable draw.io](design/CT-System-Architecture.drawio) ·
 [13-Page Technical PDF](design/CT-System-Architecture.pdf) ·
 [CT dataset and annotation shortlist](ct-datasets.md) ·
