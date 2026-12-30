@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1280" height="768" viewBox="0 0 1280 768" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="04-doctor-radiology-activity-intake-title 04-doctor-radiology-activity-intake-desc" id="d-04-doctor-radiology-activity-root">
+<title id="04-doctor-radiology-activity-intake-title">Study intake and inference</title>
+<desc id="04-doctor-radiology-activity-intake-desc">The doctor requests a brain CT or MRI study and radiology imports the scan. Invalid scans return for correction. Unsuccessful inference is retried only when eligible, or stops without publishing a mask. A successful run publishes an immutable mask version and continues at A.</desc>
+<defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
+      #d-04-doctor-radiology-activity-root { color: #2d3142; }
+      #d-04-doctor-radiology-activity-root .diagram-container { width: 100%; overflow-x: auto; }
+      #d-04-doctor-radiology-activity-root .diagram-container + .diagram-container { margin-top: 16px; border-top: 1px solid #bfc0c0; }
+      #d-04-doctor-radiology-activity-root .diagram-container:focus-visible { outline: 2px solid #2e5aa8; outline-offset: 2px; }
+      #d-04-doctor-radiology-activity-root .sources { padding: 0 clamp(8px, 3.75vw, 48px) 24px; }
+      #d-04-doctor-radiology-activity-root a { color: #2e5aa8; }
+      @media print {
+#d-04-doctor-radiology-activity-root .diagram-container { overflow: visible; break-inside: avoid; }
+      #d-04-doctor-radiology-activity-root .diagram-container + .diagram-container { margin: 0; border: 0; break-before: page; }
+      #d-04-doctor-radiology-activity-root .sources { display: none; }
+}</style>
+<marker id="d-04-doctor-radiology-activity-04-doctor-radiology-activity-intake-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+<polygon points="0,0 8,3 0,6" fill="#4f5d75"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="1280" height="768" rx="0" fill="#f5f5f5" stroke="none"/>
+<text x="48" y="42" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="14" font-weight="600" text-anchor="start">BRAIN TUMOR IMAGING WORKFLOW</text>
+<text x="1232" y="42" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="14" font-weight="600" text-anchor="end">PLANNED ACTIVITY · 04A / 15</text>
+<text x="48" y="89" fill="#2d3142" font-family="Instrument Serif, Georgia, serif" font-size="42" font-weight="400" text-anchor="start">Study intake and inference</text>
+<text x="48" y="117" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="400" text-anchor="start">Illustrative encounter E-01 from a CT or MRI request to a reviewable 3D mask.</text>
+<line x1="48" y1="136" x2="1232" y2="136" stroke="#bfc0c0"/>
+<line x1="48" y1="164" x2="1232" y2="164" stroke="#bfc0c0"/>
+<line x1="336" y1="136" x2="336" y2="672" stroke="#bfc0c0"/>
+<line x1="712" y1="136" x2="712" y2="672" stroke="#bfc0c0"/>
+<line x1="48" y1="672" x2="1232" y2="672" stroke="#bfc0c0"/>
+<text x="48" y="155" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="14" font-weight="600" text-anchor="start">REFERRING DOCTOR</text>
+<text x="352" y="155" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="14" font-weight="600" text-anchor="start">RADIOLOGY REVIEWER</text>
+<text x="728" y="155" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="14" font-weight="600" text-anchor="start">SYSTEM</text>
+<path d="M 192 188 V 202" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#d-04-doctor-radiology-activity-04-doctor-radiology-activity-intake-arrow)"/>
+<path d="M 312 236 H 358" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#d-04-doctor-radiology-activity-04-doctor-radiology-activity-intake-arrow)"/>
+<path d="M 376 236 H 406" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#d-04-doctor-radiology-activity-04-doctor-radiology-activity-intake-arrow)"/>
+<path d="M 664 236 H 992 Q 1000 236 1000 244 V 258" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#d-04-doctor-radiology-activity-04-doctor-radiology-activity-intake-arrow)"/>
+<path d="M 940 288 H 862" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#d-04-doctor-radiology-activity-04-doctor-radiology-activity-intake-arrow)"/>
+<path d="M 788 320 V 344 Q 788 352 780 352 H 376 Q 368 352 368 344 V 246" fill="none" stroke="#4f5d75" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#d-04-doctor-radiology-activity-04-doctor-radiology-activity-intake-arrow)"/>
+<path d="M 1000 316 V 374" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#d-04-doctor-radiology-activity-04-doctor-radiology-activity-intake-arrow)"/>
+<path d="M 1000 392 V 410" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#d-04-doctor-radiology-activity-04-doctor-radiology-activity-intake-arrow)"/>
+<path d="M 1000 476 V 494" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#d-04-doctor-radiology-activity-04-doctor-radiology-activity-intake-arrow)"/>
+<path d="M 940 524 H 862" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#d-04-doctor-radiology-activity-04-doctor-radiology-activity-intake-arrow)"/>
+<path d="M 1060 524 H 1200 Q 1208 524 1208 516 V 392 Q 1208 384 1200 384 H 1010" fill="none" stroke="#4f5d75" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#d-04-doctor-radiology-activity-04-doctor-radiology-activity-intake-arrow)"/>
+<path d="M 1000 552 V 586" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#d-04-doctor-radiology-activity-04-doctor-radiology-activity-intake-arrow)"/>
+<rect x="864" y="266" width="72" height="14" rx="2" fill="#f5f5f5" stroke="none"/>
+<text x="900" y="277" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="11" font-weight="600" text-anchor="middle">[INVALID]</text>
+<rect x="1010" y="339" width="60" height="14" rx="2" fill="#f5f5f5" stroke="none"/>
+<text x="1040" y="350" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="11" font-weight="600" text-anchor="middle">[VALID]</text>
+<rect x="860" y="502" width="80" height="14" rx="2" fill="#f5f5f5" stroke="none"/>
+<text x="900" y="513" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="11" font-weight="600" text-anchor="middle">[NO RETRY]</text>
+<rect x="1146" y="454" width="60" height="14" rx="2" fill="#f5f5f5" stroke="none"/>
+<text x="1176" y="465" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="11" font-weight="600" text-anchor="middle">[RETRY]</text>
+<rect x="1008" y="564" width="88" height="14" rx="2" fill="#f5f5f5" stroke="none"/>
+<text x="1052" y="575" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="11" font-weight="600" text-anchor="middle">[SUCCEEDED]</text>
+<text x="385" y="374" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="start">Correct the import and resubmit</text>
+<circle cx="192" cy="180" r="8" fill="#2d3142"/>
+<rect x="72" y="204" width="240" height="64" rx="6" fill="#ffffff" stroke="#bfc0c0"/>
+<text x="192" y="229" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="600" text-anchor="middle">Open encounter</text>
+<text x="192" y="250" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="middle">Request brain CT or MRI</text>
+<polygon points="368,228 376,236 368,244 360,236" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+<rect x="408" y="204" width="256" height="64" rx="6" fill="#ffffff" stroke="#bfc0c0"/>
+<text x="536" y="229" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="600" text-anchor="middle">Import imaging study</text>
+<text x="536" y="250" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="middle">Select series and log source</text>
+<polygon points="1000,260 1060,288 1000,316 940,288" fill="#fcf0eb" stroke="#bf4520" stroke-width="1.2"/>
+<text x="1000" y="293" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="15" font-weight="600" text-anchor="middle">Scan valid?</text>
+<rect x="716" y="256" width="144" height="64" rx="6" fill="#ffffff" stroke="#bfc0c0"/>
+<text x="788" y="278" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="600" text-anchor="middle">Return error</text>
+<text x="788" y="296" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="middle">Show reason</text>
+<text x="788" y="312" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="middle">Keep request open</text>
+<polygon points="1000,376 1008,384 1000,392 992,384" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+<rect x="864" y="412" width="272" height="64" rx="6" fill="#ffffff" stroke="#bfc0c0"/>
+<text x="1000" y="437" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="600" text-anchor="middle">Run queued inference</text>
+<text x="1000" y="458" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="middle">Record attempt and outcome</text>
+<polygon points="1000,496 1060,524 1000,552 940,524" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+<text x="1000" y="529" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="15" font-weight="600" text-anchor="middle">Run outcome</text>
+<rect x="716" y="492" width="144" height="64" rx="6" fill="#ffffff" stroke="#bfc0c0"/>
+<text x="788" y="514" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="600" text-anchor="middle">Stop analysis</text>
+<text x="788" y="532" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="middle">Show failure</text>
+<text x="788" y="548" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="middle">Publish no mask</text>
+<rect x="864" y="588" width="272" height="64" rx="6" fill="#fcf0eb" stroke="#bf4520"/>
+<text x="1000" y="613" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="600" text-anchor="middle">Publish mask</text>
+<text x="1000" y="634" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="middle">Immutable version for review</text>
+<circle cx="1112" cy="611" r="13" fill="#ffffff" stroke="#4f5d75"/><text x="1112" y="615" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" font-weight="600" text-anchor="middle">A</text>
+<text x="48" y="698" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="16" font-weight="400" text-anchor="start">Check scan geometry, spacing and intensity units at intake. An invalid scan blocks inference.</text>
+<text x="48" y="720" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="16" font-weight="400" text-anchor="start">Retry eligible failures within policy. If the run stops, the encounter stays open with no new mask.</text>
+<text x="1232" y="720" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="13" font-weight="400" text-anchor="end">A CONTINUES TO REVIEW</text>
+<line x1="48" y1="734" x2="1232" y2="734" stroke="#bfc0c0"/>
+<text x="48" y="756" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="13" font-weight="400" text-anchor="start">SYSTEM DESIGN · VIEW 04A / 15</text>
+</svg>

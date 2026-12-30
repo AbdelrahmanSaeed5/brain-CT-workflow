@@ -1,45 +1,90 @@
-# System design
+# System design — Unified Editorial Diagram Suite
 
-## Editorial architecture suite (CT & MRI)
+All fifteen system design views share one editorial visual system (`Instrument Serif`, `Geist`, `Geist Mono` on warm `#f5f5f5` paper, solid cards for built/concrete components, dashed cards for planned architecture, and coral focal boundaries for clinical safety invariants).
 
-Each diagram marks what the [local demo](../../demo/README.md) implements and what the [dual-modality design](../decisions/0005-dual-modality-ct-and-mri.md) proposes.
+Every view is available as self-contained interactive **HTML** (inline accessible SVG), crisp `@2x` **PNG** for GitHub preview and slides, standalone **SVG**, and inside the compiled **[Unified System Design Book (PDF)](System_Design_2026-12-16.pdf)**.
 
-The [current system design book](System_Design_2026-12-16.pdf) collects the overview diagrams, the CT workflow views for illustrative encounter `E-01`, and the technical appendix.
+---
 
-- **[01 System architecture](editorial/01-system-architecture.html)** ([PNG](editorial/01-system-architecture.png) · [SVG](editorial/01-system-architecture.svg)) — Local FastAPI, SQLite, and NiiVue today. Authenticated workspaces, PostgreSQL, queued model inference, and the optional consultation scribe are planned.
-- **[02 Imaging and review pipeline](editorial/02-imaging-pipeline.html)** ([PNG](editorial/02-imaging-pipeline.png) · [SVG](editorial/02-imaging-pipeline.svg)) — MRI reference-mask validation, measurement, review, and reporting today. CT intake and separate CT and MRI model pipelines are planned.
-- **[03 Encounter data and provenance](editorial/03-data-model.html)** ([PNG](editorial/03-data-model.png) · [SVG](editorial/03-data-model.svg)) — A SQLite session payload today. Relational ownership, immutable segmentation versions, and version-specific report provenance are planned.
-- **[04 Doctor–radiology activity](editorial/04-doctor-radiology-activity.html)** — Proposed CT workflow in two swimlane panels. It shows invalid-scan correction, inference retry or stop, and a manual report when the reviewer rejects a mask.
-- **[05 CT analysis sequence](editorial/05-ct-analysis-sequence.html)** — From the validated study in `E-01` to a durable run, worker execution, success or failure, and status polling.
-- **[06 Report approval sequence](editorial/06-report-approval-sequence.html)** — From exact-mask review in `E-01` to a frozen AI-supported or manual report and the doctor’s acknowledgment.
-- **[07 CT workflow use cases](editorial/07-ct-use-cases.html)** — Referring doctor and radiology reviewer actions inside the CT application boundary.
-- **[08 CT workflow state machines](editorial/08-ct-state-machines.html)** — Durable analysis and retry, exact-mask review, report approval, and the separate acknowledgment record.
-- **[09 CT domain class model](editorial/09-ct-domain-class-model.html)** — Proposed object responsibilities and relationships from encounter and request to mask review and reporting.
+## Part I · Foundation, Intake & Evaluation (Built vs. Planned)
 
-### Design coverage
+- **[01 System architecture](editorial/01-system-architecture.html)** ([PNG](editorial/01-system-architecture.png) · [SVG](editorial/01-system-architecture.svg)) — Local FastAPI, SQLite, and NiiVue demonstrator today vs. the planned authenticated React/TypeScript, PostgreSQL, Redis/Celery, and PyTorch/MONAI platform.
+- **[02 Imaging and radiologist review](editorial/02-imaging-pipeline.html)** ([PNG](editorial/02-imaging-pipeline.png) · [SVG](editorial/02-imaging-pipeline.svg)) — Working `BRATS_087` reference-mask workflow today vs. independent CT (`GTV`) and 4-sequence MRI (`WT / TC / ET`) inference tracks feeding shared version-specific review.
+- **[03 Encounter data and provenance](editorial/03-data-model.html)** ([PNG](editorial/03-data-model.png) · [SVG](editorial/03-data-model.svg)) — Current single-row SQLite `sessions(id, payload)` table vs. the 7 core relational provenance entities.
+- **[10 CT and MRI intake and preprocessing](editorial/10-ct-and-mri-intake.html)** ([PNG](editorial/10-ct-and-mri-intake.png) · [SVG](editorial/10-ct-and-mri-intake.svg)) — Single-channel CT Hounsfield Unit calibration (`L40 / W80` display window) and 4-sequence MRI geometry/channel checks converging on one SHA-256 admission gate.
+- **[11 Dataset pairing, patient splits and evaluation](editorial/11-dataset-pairing-and-evaluation.html)** ([PNG](editorial/11-dataset-pairing-and-evaluation.png) · [SVG](editorial/11-dataset-pairing-and-evaluation.svg)) — Offline 3D Slicer pairing QA across `CFB-GBM`, `RFUds v2`, and `MSD Task01`, quarantine manifest, leakage-free patient splits, and `Dice / HD95 / mL` evaluation before worker model registration.
 
-The current views cover the [CT requirements](../requirements.md). Implementation evidence and open work are tracked in the [demo guide](../demo-guide.md) and [CT backlog](../backlog.md).
+---
 
-| Requirement | Design views |
+## Part II · Clinical Behavior, Sequences & Domain UML
+
+- **[04 Doctor–radiology activity (`04A` & `04B`)](editorial/04-doctor-radiology-activity.html)** ([PNG](editorial/04-doctor-radiology-activity.png) · [SVG](editorial/04-doctor-radiology-activity.svg)) — Two swimlane panels tracing illustrative encounter `E-01` from imaging request, intake validation, and retry policy (`04A`) through exact-mask review, manual fallback, report freeze, and doctor acknowledgment (`04B`).
+- **[05 Asynchronous analysis sequence](editorial/05-ct-analysis-sequence.html)** ([PNG](editorial/05-ct-analysis-sequence.png) · [SVG](editorial/05-ct-analysis-sequence.svg)) — Single-transaction `AIRun + OutboxEvent` commit, `202 Accepted`, dispatcher relay, atomic worker claim, and conditional mask publish.
+- **[06 Report approval sequence](editorial/06-report-approval-sequence.html)** ([PNG](editorial/06-report-approval-sequence.png) · [SVG](editorial/06-report-approval-sequence.svg)) — Version-specific `ReviewEvent` recording, AI-supported vs. manual report approval, and referring-doctor acknowledgment receipt.
+- **[07 Role capabilities and encounter scope](editorial/07-ct-use-cases.html)** ([PNG](editorial/07-ct-use-cases.png) · [SVG](editorial/07-ct-use-cases.svg)) — Authorized capabilities for the referring doctor, radiology reviewer, technical administrator, and deferred post-report pharmacist.
+- **[08 Workflow state machines (`08A` & `08B`)](editorial/08-ct-state-machines.html)** ([PNG](editorial/08-ct-state-machines.png) · [SVG](editorial/08-ct-state-machines.svg)) — Durable `AIRun` lifecycle (`Dispatch pending → Queued → Running → Completed / Failed`) and separate `SegmentationVersion` review + `RadiologyReport` revision states.
+- **[09 Domain class model](editorial/09-ct-domain-class-model.html)** ([PNG](editorial/09-ct-domain-class-model.png) · [SVG](editorial/09-ct-domain-class-model.svg)) — Core domain types, multiplicities, and operations from `Encounter` and `ImagingRequest` to `SegmentationVersion`, `ReviewEvent`, and `RadiologyReport`.
+
+---
+
+## Part III · Extensions, Full Database Schema & Operations
+
+- **[12 Optional Egyptian-Arabic consultation scribe](editorial/12-consultation-scribe-workflow.html)** ([PNG](editorial/12-consultation-scribe-workflow.png) · [SVG](editorial/12-consultation-scribe-workflow.svg)) — Consented bilingual speech capture, timestamped utterance segments, evidence-linked English clinical field extraction, manual fallback, and mandatory doctor edit/approval.
+- **[13 Complete relational schema and extensions (23 tables)](editorial/13-full-database-ownership.html)** ([PNG](editorial/13-full-database-ownership.png) · [SVG](editorial/13-full-database-ownership.svg)) — Full PostgreSQL schema grouped into 8 bounded ownership domains around `encounters`, including auth, outbox, optional scribe, and deferred pharmacy (`prescriptions`, `prescription_items`, `dispense_events`).
+- **[14 Deployment zones and security boundaries](editorial/14-deployment-and-security.html)** ([PNG](editorial/14-deployment-and-security.png) · [SVG](editorial/14-deployment-and-security.svg)) — Client/Edge TLS ingress, FastAPI encounter-ACL policy host, and isolated private data & Linux GPU compute network.
+- **[15 Outbox replay, atomic claims and recovery](editorial/15-failure-and-recovery.html)** ([PNG](editorial/15-failure-and-recovery.png) · [SVG](editorial/15-failure-and-recovery.svg)) — Four execution invariants paired with deterministic recovery from Redis outages, duplicate queue deliveries, worker crashes, and late reruns.
+
+---
+
+## Requirement Coverage Matrix
+
+| Requirement | Editorial views |
 | --- | --- |
-| FR-01–04 · Encounter, request, import, validation | 04 activity, 07 use cases, technical CT intake |
-| FR-05–06 · Queued inference, overlays, volumes | 02 imaging pipeline, 05 analysis sequence, 08 run states |
-| FR-07–09 · Exact-version review, report, acknowledgment | 03 provenance, 06 report sequence, 08 review/report states, 09 class model |
-| FR-10 · Role and object access | 07 use cases, technical deployment and authorization views |
-| NFR-01 · Reproducibility | 01 architecture, local demo guide, technical deployment |
-| NFR-02–03 · Provenance and recovery | 03 provenance, 05 analysis sequence, 08 run states, technical recovery |
-| NFR-04 · CT reference pairing and evaluation | Technical CT tumor-mask validation and the [CT evaluation plan](../evaluation-plan.md) |
+| FR-01–04 · Encounter, request, import, CT/MRI validation | [04 Activity](editorial/04-doctor-radiology-activity.png), [07 Capabilities](editorial/07-ct-use-cases.png), [10 CT & MRI Intake](editorial/10-ct-and-mri-intake.png) |
+| FR-05–06 · Queued 3D inference, overlays, physical mL volumes | [02 Imaging Pipeline](editorial/02-imaging-pipeline.png), [05 Analysis Sequence](editorial/05-ct-analysis-sequence.png), [08 Run States](editorial/08-ct-state-machines.png) |
+| FR-07–09 · Exact-version review, frozen report, acknowledgment | [03 Core Provenance](editorial/03-data-model.png), [06 Report Sequence](editorial/06-report-approval-sequence.png), [09 Class Model](editorial/09-ct-domain-class-model.png) |
+| FR-10 · Role, encounter-object access & deferred extensions | [07 Capabilities](editorial/07-ct-use-cases.png), [12 Arabic Scribe](editorial/12-consultation-scribe-workflow.png), [13 Full 23-Table Schema](editorial/13-full-database-ownership.png), [14 Security Zones](editorial/14-deployment-and-security.png) |
+| NFR-01–03 · Reproducibility, provenance & crash recovery | [01 Architecture](editorial/01-system-architecture.png), [14 Deployment](editorial/14-deployment-and-security.png), [15 Failure & Recovery](editorial/15-failure-and-recovery.png) |
+| NFR-04 · 3D Slicer reference pairing & patient-split evaluation | [11 Dataset Pairing & Evaluation](editorial/11-dataset-pairing-and-evaluation.png) and [`evaluation-plan.md`](../evaluation-plan.md) |
 
-## Detailed CT Sequence & Intake Specifications
+---
 
-Use the **[editable CT draw.io architecture](CT-System-Architecture.drawio)**
-and its **[13-page PDF](CT-System-Architecture.pdf)** for sequence-level CT intake, recovery and authorization views.
-The [technical narrative](../architecture.md) explains CT intake, tumor-reference
-pairing, inference, review, reporting, and the optional consultation module.
+## Visual Preview Gallery
 
-## Historical design atlas
+![01 System architecture](editorial/01-system-architecture.png)
 
-The [previous HTML atlas](index.html), [archived MRI PDF](MRI_System_Design_2026-12-16.pdf),
-[Mermaid views](atlas.md), [ERD](database-erd.md), [implementation notes](implementation-notes.md)
-and [traceability table](traceability.md) predate the CT pivot. They preserve the MRI
-prototype design and are useful for background on shared workflow concepts.
+![02 Imaging and radiologist review](editorial/02-imaging-pipeline.png)
+
+![03 Encounter data and provenance](editorial/03-data-model.png)
+
+![04 Doctor–radiology activity](editorial/04-doctor-radiology-activity.png)
+
+![05 Asynchronous analysis sequence](editorial/05-ct-analysis-sequence.png)
+
+![06 Report approval sequence](editorial/06-report-approval-sequence.png)
+
+![07 Role capabilities and encounter scope](editorial/07-ct-use-cases.png)
+
+![08 Workflow state machines](editorial/08-ct-state-machines.png)
+
+![09 Domain class model](editorial/09-ct-domain-class-model.png)
+
+![10 CT and MRI intake and preprocessing](editorial/10-ct-and-mri-intake.png)
+
+![11 Dataset pairing, patient splits and evaluation](editorial/11-dataset-pairing-and-evaluation.png)
+
+![12 Optional Egyptian-Arabic consultation scribe](editorial/12-consultation-scribe-workflow.png)
+
+![13 Complete relational schema and extensions](editorial/13-full-database-ownership.png)
+
+![14 Deployment zones and security boundaries](editorial/14-deployment-and-security.png)
+
+![15 Outbox replay, atomic claims and recovery](editorial/15-failure-and-recovery.png)
+
+---
+
+## Editable & Historical Sources
+
+- **Compiled Vector Books:** [Unified System Design Book (`System_Design_2026-12-16.pdf`)](System_Design_2026-12-16.pdf) · [Technical Architecture Copy (`CT-System-Architecture.pdf`)](CT-System-Architecture.pdf)
+- **Editable Source:** [CT-System-Architecture.drawio](CT-System-Architecture.drawio)
+- **Historical MRI Archive (pre-pivot):** [Legacy HTML Atlas](index.html) · [Archived MRI PDF](MRI_System_Design_2026-12-16.pdf) · [Mermaid Archive](atlas.md) · [ERD Notes](database-erd.md) · [Implementation Notes](implementation-notes.md) · [Traceability](traceability.md)

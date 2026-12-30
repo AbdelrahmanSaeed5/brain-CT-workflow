@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1280" height="720" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="13-full-database-ownership-title 13-full-database-ownership-desc" id="d-13-full-database-ownership-root">
+      <title id="13-full-database-ownership-title">Complete relational schema and extensions</title>
+      <desc id="13-full-database-ownership-desc">Twenty-three planned PostgreSQL tables group into eight bounded ownership domains around encounters: identity, clinical encounter, imaging storage, async execution, mask provenance, radiology reporting, optional scribe, and deferred pharmacy.</desc>
+      <defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
+      #d-13-full-database-ownership-root { color: #2d3142; }
+      #d-13-full-database-ownership-root .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      #d-13-full-database-ownership-root .diagram-container { width: 100%; overflow-x: auto; }
+      #d-13-full-database-ownership-root .diagram-container:focus-visible { outline: 2px solid #2e5aa8; outline-offset: 2px; }
+      #d-13-full-database-ownership-root .sources { margin: 4px clamp(4px, 3.75vw, 48px) 24px; display: flex; flex-wrap: wrap; gap: 4px 2rem; }
+      #d-13-full-database-ownership-root .sources p { margin: 0; }
+      #d-13-full-database-ownership-root a { color: #2e5aa8; }
+      @media print {
+#d-13-full-database-ownership-root .diagram-container { overflow: visible; }
+      #d-13-full-database-ownership-root .sources { display: none; }
+}</style><marker id="d-13-full-database-ownership-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker></defs>
+      <rect width="1280" height="720" fill="#f5f5f5"/>
+      <text x="48" y="47" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="14" font-weight="600">BRAIN TUMOR IMAGING WORKFLOW</text>
+      <text x="1232" y="47" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="14" font-weight="600" text-anchor="end">PLANNED POSTGRESQL SCHEMA · 13 / 15</text>
+      <text x="48" y="95" fill="#2d3142" font-family="Instrument Serif, Georgia, serif" font-size="42" font-weight="400">Complete relational schema and extensions</text>
+      <text x="48" y="123" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="400">How all 23 planned PostgreSQL tables group into eight clean ownership domains around the clinical encounter.</text>
+      <line x1="48" x2="1232" y1="144" y2="144" stroke="#bfc0c0"/>
+
+      <text x="48" y="174" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="14" font-weight="600">CORE ENCOUNTER, IMAGING &amp; ASYNC EXECUTION (13 TABLES)</text>
+      <text x="48" y="380" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="14" font-weight="600">EXTENSIONS &amp; PROVENANCE (10 TABLES)</text>
+
+      <path d="M 320 264 H 350" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#d-13-full-database-ownership-arrow)"/>
+      <path d="M 624 264 H 654" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#d-13-full-database-ownership-arrow)"/>
+      <path d="M 928 264 H 958" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#d-13-full-database-ownership-arrow)"/>
+      <path d="M 1096 340 V 422" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#d-13-full-database-ownership-arrow)"/>
+      <path d="M 960 496 H 930" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#d-13-full-database-ownership-arrow)"/>
+      <path d="M 792 340 V 422" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#d-13-full-database-ownership-arrow)"/>
+      <path d="M 440 340 V 396 Q 440 404 432 404 H 192 Q 184 404 184 412 V 422" fill="none" stroke="#4f5d75" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#d-13-full-database-ownership-arrow)"/>
+      <path d="M 656 496 H 626" fill="none" stroke="#4f5d75" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#d-13-full-database-ownership-arrow)"/>
+
+      <rect x="48" y="192" width="272" height="148" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-dasharray="5 4"/>
+      <text x="64" y="221" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="19" font-weight="600">Identity &amp; access (3)</text>
+      <text x="64" y="248" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="13" font-weight="400">users</text>
+      <text x="64" y="270" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="13" font-weight="400">role_assignments</text>
+      <text x="64" y="292" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="13" font-weight="400">auth_sessions</text>
+      <text x="64" y="318" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400">Doctor, radiology, admin, Rx</text>
+
+      <rect x="352" y="192" width="272" height="148" rx="6" fill="#fcf0eb" stroke="#bf4520"/>
+      <text x="368" y="221" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="19" font-weight="600">Clinical encounter (3)</text>
+      <text x="368" y="248" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="13" font-weight="600">encounters  [root owner]</text>
+      <text x="368" y="270" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="13" font-weight="400">patients</text>
+      <text x="368" y="292" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="13" font-weight="400">audit_events</text>
+      <text x="368" y="318" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400">Scopes all ACL &amp; provenance</text>
+
+      <rect x="656" y="192" width="272" height="148" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-dasharray="5 4"/>
+      <text x="672" y="221" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="19" font-weight="600">Imaging &amp; files (4)</text>
+      <text x="672" y="248" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="13" font-weight="400">imaging_requests (CT|MRI)</text>
+      <text x="672" y="270" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="13" font-weight="400">imaging_studies</text>
+      <text x="672" y="292" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="13" font-weight="400">imaging_series · artifacts</text>
+      <text x="672" y="318" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400">Private keys + SHA-256 hashes</text>
+
+      <rect x="960" y="192" width="272" height="148" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-dasharray="5 4"/>
+      <text x="976" y="221" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="19" font-weight="600">Async &amp; models (3)</text>
+      <text x="976" y="248" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="13" font-weight="400">outbox_events</text>
+      <text x="976" y="270" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="13" font-weight="400">ai_runs · ai_run_attempts</text>
+      <text x="976" y="292" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="13" font-weight="400">(+ pinned model_versions)</text>
+      <text x="976" y="318" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400">Atomic claim &amp; retry history</text>
+
+      <rect x="48" y="424" width="272" height="148" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-dasharray="5 4"/>
+      <text x="64" y="453" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="19" font-weight="600">Optional scribe (3)</text>
+      <text x="64" y="480" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="13" font-weight="400">consultation_sessions</text>
+      <text x="64" y="502" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="13" font-weight="400">transcript_segments</text>
+      <text x="64" y="524" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="13" font-weight="400">encounter_note_revisions</text>
+      <text x="64" y="550" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400">Consented Arabic-to-English</text>
+
+      <rect x="352" y="424" width="272" height="148" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-dasharray="5 4"/>
+      <text x="368" y="453" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="19" font-weight="600">Deferred pharmacy (3)</text>
+      <text x="368" y="480" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="13" font-weight="400">prescriptions</text>
+      <text x="368" y="502" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="13" font-weight="400">prescription_items</text>
+      <text x="368" y="524" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="13" font-weight="400">dispense_events</text>
+      <text x="368" y="550" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400">Post-report medication loop</text>
+
+      <rect x="656" y="424" width="272" height="148" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-dasharray="5 4"/>
+      <text x="672" y="453" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="19" font-weight="600">Reports &amp; ack (2)</text>
+      <text x="672" y="480" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="13" font-weight="400">radiology_reports</text>
+      <text x="672" y="502" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="13" font-weight="400">report_acknowledgments</text>
+      <text x="672" y="528" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400">Frozen approved revisions</text>
+      <text x="672" y="550" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400">Doctor acknowledgment link</text>
+
+      <rect x="960" y="424" width="272" height="148" rx="6" fill="#fcf0eb" stroke="#bf4520" stroke-dasharray="5 4"/>
+      <text x="976" y="453" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="19" font-weight="600">Mask provenance (2)</text>
+      <text x="976" y="480" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="13" font-weight="600">segmentation_versions</text>
+      <text x="976" y="502" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="13" font-weight="400">segmentation_reviews</text>
+      <text x="976" y="528" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400">Immutable v1, v2… outputs</text>
+      <text x="976" y="550" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400">Exact-version accept/reject</text>
+
+      <text x="48" y="608" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="16" font-weight="400">View 03 highlights 7 core provenance records; this map shows all 23 planned tables across auth, outbox, scribe and pharmacy.</text>
+      <text x="48" y="638" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="16" font-weight="400">Pharmacy dispensing attaches only after an approved report and prescription, keeping imaging storage strictly isolated.</text>
+      <line x1="48" x2="1232" y1="668" y2="668" stroke="#bfc0c0"/>
+      <text x="48" y="695" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="13" font-weight="400">SYSTEM DESIGN · VIEW 13 / 15</text>
+      </svg>

@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CT workflow state machines | Brain Tumor Imaging Workflow</title>
+  <title>Workflow state machines · Brain Tumor Imaging Workflow</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; background: #f5f5f5; color: #2d3142; font: 16px/1.5 Geist, Segoe UI, system-ui, sans-serif; }
@@ -29,9 +30,9 @@
 <body>
   <main>
     <h1>CT workflow state machines</h1>
-<section class="diagram-container" tabindex="0" aria-label="CT analysis run states">
+<section class="diagram-container" tabindex="0" aria-label="Analysis run states">
 <svg viewBox="0 0 1280 768" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="08-ct-state-machines-run-title 08-ct-state-machines-run-desc">
-<title id="08-ct-state-machines-run-title">CT analysis run states</title>
+<title id="08-ct-state-machines-run-title">Analysis run states</title>
 <desc id="08-ct-state-machines-run-desc">A run moves from dispatch pending to queued and running. Success publishes a mask. Failure records an attempt, and an eligible retry sends the same run back to dispatch pending.</desc>
 <defs>
 <marker id="08-ct-state-machines-run-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#4f5d75"/></marker>
@@ -42,9 +43,9 @@
 </defs>
 <rect x="0" y="0" width="1280" height="768" rx="0" fill="#f5f5f5" stroke="none"/>
 <text x="48" y="42" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="14" fill="#4f5d75" font-weight="600" text-anchor="start">BRAIN TUMOR IMAGING WORKFLOW</text>
-<text x="1232" y="42" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="14" fill="#4f5d75" font-weight="600" text-anchor="end">PLANNED CT STATE MACHINE</text>
-<text x="48" y="89" font-family="Instrument Serif, Georgia, serif" font-size="42" fill="#2d3142" font-weight="400" text-anchor="start">CT analysis run states</text>
-<text x="48" y="117" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" fill="#4f5d75" font-weight="400" text-anchor="start">Illustrative encounter E-01. The job begins after the CT input is validated.</text>
+<text x="1232" y="42" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="14" fill="#4f5d75" font-weight="600" text-anchor="end">PLANNED STATE MACHINE · 08A / 15</text>
+<text x="48" y="89" font-family="Instrument Serif, Georgia, serif" font-size="42" fill="#2d3142" font-weight="400" text-anchor="start">Analysis run states</text>
+<text x="48" y="117" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" fill="#4f5d75" font-weight="400" text-anchor="start">Illustrative encounter E-01. The job begins after the CT or MRI study passes intake validation.</text>
 <line x1="48" y1="136" x2="1232" y2="136" stroke="#bfc0c0"/>
 <text x="48" y="174" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="14" fill="#4f5d75" font-weight="600" text-anchor="start">ONE DURABLE RUN ID</text>
 <path d="M 50 300 H 62" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#08-ct-state-machines-run-arrow)"/>
@@ -79,9 +80,10 @@
 <rect x="656" y="444" width="216" height="80" rx="8" fill="#ffffff" stroke="#bfc0c0"/>
 <text x="672" y="475" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="19" fill="#2d3142" font-weight="600" text-anchor="start">Failed</text>
 <text x="672" y="500" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="15" fill="#4f5d75" font-weight="400" text-anchor="start">Save attempt error</text>
-<text x="48" y="696" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="16" fill="#4f5d75" font-weight="400" text-anchor="start">Retry keeps the run ID and records a new attempt. A stopped run stays failed and publishes no new mask.</text>
-<text x="48" y="718" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="16" fill="#4f5d75" font-weight="400" text-anchor="start">A deliberate rerun creates a new run. A published mask from that run requires its own review.</text>
-<line x1="48" y1="740" x2="1232" y2="740" stroke="#bfc0c0"/>
+<text x="48" y="692" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="16" fill="#4f5d75" font-weight="400" text-anchor="start">Retry keeps the run ID and records a new attempt. A stopped run stays failed and publishes no new mask.</text>
+<text x="48" y="714" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="16" fill="#4f5d75" font-weight="400" text-anchor="start">A deliberate rerun creates a new run. A published mask from that run requires its own review.</text>
+<line x1="48" y1="734" x2="1232" y2="734" stroke="#bfc0c0"/>
+<text x="48" y="756" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="13" fill="#4f5d75" font-weight="400" text-anchor="start">SYSTEM DESIGN · VIEW 08A / 15</text>
 </svg>
 </section>
 <section class="diagram-container" tabindex="0" aria-label="Mask review and report states">
@@ -97,7 +99,7 @@
 </defs>
 <rect x="0" y="0" width="1280" height="768" rx="0" fill="#f5f5f5" stroke="none"/>
 <text x="48" y="42" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="14" fill="#4f5d75" font-weight="600" text-anchor="start">BRAIN TUMOR IMAGING WORKFLOW</text>
-<text x="1232" y="42" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="14" fill="#4f5d75" font-weight="600" text-anchor="end">PLANNED CT STATE MACHINES</text>
+<text x="1232" y="42" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="14" fill="#4f5d75" font-weight="600" text-anchor="end">PLANNED STATE MACHINE · 08B / 15</text>
 <text x="48" y="89" font-family="Instrument Serif, Georgia, serif" font-size="42" fill="#2d3142" font-weight="400" text-anchor="start">Mask review and report states</text>
 <text x="48" y="117" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" fill="#4f5d75" font-weight="400" text-anchor="start">Illustrative encounter E-01. Each mask version and report revision has its own state.</text>
 <line x1="48" y1="136" x2="1232" y2="136" stroke="#bfc0c0"/>
@@ -138,9 +140,10 @@
 <rect x="976" y="520" width="256" height="80" rx="8" fill="#ffffff" stroke="#bfc0c0" stroke-dasharray="5 4"/>
 <text x="992" y="551" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="19" fill="#2d3142" font-weight="600" text-anchor="start">Acknowledgment</text>
 <text x="992" y="576" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="15" fill="#4f5d75" font-weight="400" text-anchor="start">Separate linked record</text>
-<text x="48" y="696" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="16" fill="#4f5d75" font-weight="400" text-anchor="start">Approval checks the draft revision and study. If the report includes AI output, the exact mask must be accepted.</text>
-<text x="48" y="718" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="16" fill="#4f5d75" font-weight="400" text-anchor="start">A correction creates a new draft revision. Acknowledgment leaves the approved revision frozen.</text>
-<line x1="48" y1="740" x2="1232" y2="740" stroke="#bfc0c0"/>
+<text x="48" y="692" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="16" fill="#4f5d75" font-weight="400" text-anchor="start">Approval checks the draft revision and study. If the report includes AI output, the exact mask must be accepted.</text>
+<text x="48" y="714" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="16" fill="#4f5d75" font-weight="400" text-anchor="start">A correction creates a new draft revision. Acknowledgment leaves the approved revision frozen.</text>
+<line x1="48" y1="734" x2="1232" y2="734" stroke="#bfc0c0"/>
+<text x="48" y="756" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="13" fill="#4f5d75" font-weight="400" text-anchor="start">SYSTEM DESIGN · VIEW 08B / 15</text>
 </svg>
 </section>
     <p class="sources">Based on the <a href="../../architecture.md#5-interfaces-and-states">state and interface design</a> and the <a href="05-ct-analysis-sequence.html">CT analysis</a> and <a href="06-report-approval-sequence.html">report approval</a> sequences.</p>

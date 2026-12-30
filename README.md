@@ -15,7 +15,7 @@ A four-member software engineering and artificial intelligence graduation projec
 ## Quick Navigation
 
 - **Proposals & Scope:** [CT Proposal](docs/proposal.md) · [MRI Archive Proposal](docs/proposal-mri-archive.md) · [Scope](docs/scope.md) · [Requirements](docs/requirements.md)
-- **System Design:** [System Architecture](docs/architecture.md) · [Editorial Diagram Suite](docs/design/README.md) · [Current System Design Book (PDF)](docs/design/System_Design_2026-12-16.pdf) · [Editable CT draw.io](docs/design/CT-System-Architecture.drawio)
+- **System Design:** [System Architecture](docs/architecture.md) · [15-View Editorial Diagram Suite](docs/design/README.md) · [Unified System Design Book (PDF)](docs/design/System_Design_2026-12-16.pdf) · [Editable CT draw.io](docs/design/CT-System-Architecture.drawio)
 - **Data & Evaluation:** [CT Datasets](docs/ct-datasets.md) · [CT Data Plan](docs/data-plan.md) · [MRI Data Record](docs/data-plan-mri-archive.md) · [Evaluation Plan](docs/evaluation-plan.md)
 - **Delivery & Defense:** [First-Month Plan](docs/first-month-plan.md) · [Backlog](docs/backlog.md) · [Local Demo Guide](docs/demo-guide.md) · [Defense Q&A (EN)](docs/supervisor-questions.md) · [Defense Q&A (AR)](docs/supervisor-questions-ar.md) · [ADRs](docs/decisions/README.md)
 
@@ -27,24 +27,11 @@ Brain tumor care relies on complementary 3D imaging: **multiparametric MRI** pro
 
 Our platform connects the referring doctor and the radiology reviewer around one shared encounter while routing **Brain CT** and **Brain MRI** studies through dedicated, modality-aware validation and AI pipelines ([ADR 0005](docs/decisions/0005-dual-modality-ct-and-mri.md)):
 
-```mermaid
-flowchart TD
-    A[Doctor opens patient encounter] --> N[Optional: consented consultation transcript & draft note]
-    A --> B[Doctor requests Brain CT or Brain MRI]
-    B --> C[Radiology imports study & selects series]
-    C --> D{Modality-specific validation}
-    D -->|CT: DICOM/NIfTI, HU scale, slice spacing| E1[1-channel 3D CT segmentation & GTV mL volume]
-    D -->|MRI: 4 aligned sequences FLAIR/T1/T1c/T2| E2[4-channel 3D MRI segmentation & WT/TC/ET mL volumes]
-    D -->|Invalid geometry or missing data| F[Reject safely with actionable error]
-    F --> C
-    E1 --> G[Radiology inspects 3-plane + 3D overlay in NiiVue]
-    E2 --> G
-    G --> H{Accept or reject exact output version}
-    H -->|Accepted| I[Approve report citing exact segmentation version]
-    H -->|Rejected| J[Approve manual report explicitly excluding AI mask]
-    I --> K[Doctor reviews & acknowledges frozen report in encounter]
-    J --> K
-```
+![Imaging and radiologist review pipeline](docs/design/editorial/02-imaging-pipeline.png)
+
+![CT and MRI intake and preprocessing](docs/design/editorial/10-ct-and-mri-intake.png)
+
+> **Full 15-view editorial diagram deck:** Browse every architecture, swimlane, sequence, state-machine, database, Arabic scribe, deployment, and recovery diagram in [`docs/design/README.md`](docs/design/README.md) or open the unified vector [`System_Design_2026-12-16.pdf`](docs/design/System_Design_2026-12-16.pdf).
 
 ### Core Engineering Principles
 - **AI suggests, humans decide:** Model completion never implies clinical approval. Mask acceptance and report approval are separate, append-only decisions.
@@ -73,18 +60,11 @@ Rather than forcing every patient to have co-registered CT and MRI at inference 
 
 ## System Architecture & Data Ownership
 
-```mermaid
-flowchart LR
-    UI[React + TypeScript + NiiVue] -->|Same-origin HTTPS| API[FastAPI modular backend]
-    API -->|Transactions + Outbox| DB[(PostgreSQL)]
-    API -->|Authorized file streams| Store[(Private artifact storage)]
-    DB -->|Committed run IDs| Disp[Outbox dispatcher]
-    Disp --> Q[Redis / Celery]
-    Q --> W[PyTorch / MONAI GPU worker]
-    W -->|Read scans & stage immutable masks| Store
-    W -->|Atomic claim & result commit| DB
-    API -.->|Optional consented stream| Scribe[Speech & structured note adapters]
-```
+![System architecture — built local demonstrator and planned clinical platform](docs/design/editorial/01-system-architecture.png)
+
+![Complete relational schema and extensions — 23 normalized PostgreSQL tables](docs/design/editorial/13-full-database-ownership.png)
+
+![Optional Egyptian-Arabic consultation scribe workflow](docs/design/editorial/12-consultation-scribe-workflow.png)
 
 Every clinical record follows a strict server-enforced ownership chain:
 
@@ -115,7 +95,7 @@ Patient → Encounter → ImagingRequest → ImagingStudy → AIRun → Segmenta
 |---|---|---|
 | **Workflow & Viewer Demo** | Runnable local FastAPI + SQLite + NiiVue slice (`demo/`), 5 unit tests & headless WebGL browser check | Port into authenticated React/TypeScript + PostgreSQL services |
 | **MRI Pipeline** | 484 MSD cases checksum/geometry-verified; 4-sequence viewer & `WT/TC/ET` mL math tested (`BRATS_087`) | Run pinned 4-channel MONAI inference & record GPU runtime/VRAM |
-| **CT Pipeline** | 13-page CT architecture, HU/DICOM intake contract & open dataset shortlist (`CFB-GBM`, `RFUds v2`) | Verify first paired CT–GTV case in 3D Slicer & train 1-channel baseline |
+| **CT Pipeline** | 15-view editorial architecture suite, HU/DICOM intake contract & open dataset shortlist (`CFB-GBM`, `RFUds v2`) | Verify first paired CT–GTV case in 3D Slicer & train 1-channel baseline |
 | **Consultation Scribe** | Proposed event sequence, schema & Egyptian-Arabic/English note-drafting scope documented | Optional post-core prototype using scripted fictional dialogues |
 
 ---
@@ -165,7 +145,7 @@ brain-CT-workflow/
 ├── demo/                 Runnable local FastAPI + SQLite + NiiVue workflow demonstrator
 ├── docs/
 │   ├── decisions/        Architecture Decision Records (ADR 0001–0005)
-│   ├── design/           13-page CT draw.io/PDF architecture & interactive HTML design atlas
+│   ├── design/           15-view editorial HTML/PNG/SVG/PDF architecture suite & editable draw.io
 │   ├── evidence/         Automated validation outputs and UI screenshots
 │   ├── proposal/         Supervisor submission documents and milestone reports
 │   └── ...               Scope, requirements, CT/MRI data plans, evaluation & defense Q&A

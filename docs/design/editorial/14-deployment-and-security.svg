@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1280" height="720" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="14-deployment-and-security-title 14-deployment-and-security-desc" id="d-14-deployment-and-security-root">
+      <title id="14-deployment-and-security-title">Deployment zones and security boundaries</title>
+      <desc id="14-deployment-and-security-desc">Clinician browsers reach the FastAPI policy host only through a same-origin TLS reverse proxy, while PostgreSQL, private imaging artifacts, Redis, and the isolated Linux GPU worker stay inside a private network with no public ingress.</desc>
+      <defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
+      #d-14-deployment-and-security-root { color: #2d3142; }
+      #d-14-deployment-and-security-root .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      #d-14-deployment-and-security-root .diagram-container { width: 100%; overflow-x: auto; }
+      #d-14-deployment-and-security-root .diagram-container:focus-visible { outline: 2px solid #2e5aa8; outline-offset: 2px; }
+      #d-14-deployment-and-security-root .sources { margin: 4px clamp(4px, 3.75vw, 48px) 24px; display: flex; flex-wrap: wrap; gap: 4px 2rem; }
+      #d-14-deployment-and-security-root .sources p { margin: 0; }
+      #d-14-deployment-and-security-root a { color: #2e5aa8; }
+      @media print {
+#d-14-deployment-and-security-root .diagram-container { overflow: visible; }
+      #d-14-deployment-and-security-root .sources { display: none; }
+}</style><marker id="d-14-deployment-and-security-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker></defs>
+      <rect width="1280" height="720" fill="#f5f5f5"/>
+      <text x="48" y="47" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="14" font-weight="600">BRAIN TUMOR IMAGING WORKFLOW</text>
+      <text x="1232" y="47" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="14" font-weight="600" text-anchor="end">PLANNED DEPLOYMENT · 14 / 15</text>
+      <text x="48" y="95" fill="#2d3142" font-family="Instrument Serif, Georgia, serif" font-size="42" font-weight="400">Deployment zones and security boundaries</text>
+      <text x="48" y="123" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="400">Browsers never touch storage buckets, PostgreSQL or GPU workers directly; every byte passes encounter policy checks.</text>
+      <line x1="48" x2="1232" y1="144" y2="144" stroke="#bfc0c0"/>
+
+      <rect x="48" y="164" width="264" height="404" rx="8" fill="#ececec" stroke="#bfc0c0"/>
+      <text x="72" y="192" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="13" font-weight="600">CLIENT &amp; EDGE ZONE</text>
+
+      <rect x="348" y="164" width="308" height="404" rx="8" fill="#ececec" stroke="#bfc0c0"/>
+      <text x="376" y="192" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="13" font-weight="600">APPLICATION POLICY ZONE</text>
+
+      <rect x="692" y="164" width="540" height="404" rx="8" fill="#ececec" stroke="#bfc0c0"/>
+      <text x="724" y="192" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="13" font-weight="600">PRIVATE DATA &amp; GPU COMPUTE ZONE</text>
+
+      <path d="M 180 328 V 410" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#d-14-deployment-and-security-arrow)"/>
+      <path d="M 288 468 H 320 Q 328 468 328 460 V 292 Q 328 284 336 284 H 374" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#d-14-deployment-and-security-arrow)"/>
+      <path d="M 632 260 H 722" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#d-14-deployment-and-security-arrow)"/>
+      <path d="M 632 308 H 668 Q 676 308 676 300 V 212 Q 676 204 684 204 H 1088 Q 1096 204 1096 212 V 222" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#d-14-deployment-and-security-arrow)"/>
+      <path d="M 768 332 V 364 Q 768 372 760 372 H 512 Q 504 372 504 380 V 410" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#d-14-deployment-and-security-arrow)"/>
+      <path d="M 632 468 H 722" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#d-14-deployment-and-security-arrow)"/>
+      <path d="M 948 468 H 982" fill="none" stroke="#4f5d75" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#d-14-deployment-and-security-arrow)"/>
+      <path d="M 1128 412 V 334" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#d-14-deployment-and-security-arrow)"/>
+      <path d="M 1032 412 V 380 Q 1032 372 1024 372 H 852 Q 844 372 844 364 V 334" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#d-14-deployment-and-security-arrow)"/>
+
+      <rect x="188" y="360" width="84" height="16" rx="2" fill="#ececec"/>
+      <text x="230" y="372" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="11" font-weight="600" text-anchor="middle">HTTPS :443</text>
+
+      <rect x="72" y="220" width="216" height="108" rx="6" fill="#ffffff" stroke="#bfc0c0"/>
+      <text x="88" y="249" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="18" font-weight="600">Clinician browser</text>
+      <text x="88" y="272" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400">React + NiiVue WebGL2</text>
+      <text x="88" y="292" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400">HttpOnly cookie + CSRF</text>
+
+      <rect x="72" y="412" width="216" height="112" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-dasharray="5 4"/>
+      <text x="88" y="441" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="18" font-weight="600">TLS reverse proxy</text>
+      <text x="88" y="464" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400">Same-origin ingress</text>
+      <text x="88" y="484" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400">Size &amp; rate limits</text>
+
+      <rect x="376" y="220" width="256" height="124" rx="6" fill="#fcf0eb" stroke="#bf4520" stroke-dasharray="5 4"/>
+      <text x="392" y="249" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="18" font-weight="600">FastAPI policy host</text>
+      <text x="392" y="272" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400">Role + encounter ACL gate</text>
+      <text x="392" y="292" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400">Streams authorized NIfTI</text>
+      <text x="392" y="312" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400">Logs every access event</text>
+
+      <rect x="376" y="412" width="256" height="112" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-dasharray="5 4"/>
+      <text x="392" y="441" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="18" font-weight="600">Outbox dispatcher</text>
+      <text x="392" y="464" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400">Reads pending outbox rows</text>
+      <text x="392" y="484" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400">Enqueues opaque run IDs</text>
+
+      <rect x="724" y="224" width="224" height="108" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-dasharray="5 4"/>
+      <text x="740" y="253" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="18" font-weight="600">PostgreSQL primary</text>
+      <text x="740" y="276" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400">ACID state + outbox</text>
+      <text x="740" y="296" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400">Coordinated daily backup</text>
+
+      <rect x="984" y="224" width="224" height="108" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-dasharray="5 4"/>
+      <text x="1000" y="253" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="18" font-weight="600">Artifact store</text>
+      <text x="1000" y="276" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400">CT, MRI &amp; mask volumes</text>
+      <text x="1000" y="296" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400">No public bucket URLs</text>
+
+      <rect x="724" y="412" width="224" height="112" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-dasharray="5 4"/>
+      <text x="740" y="441" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="18" font-weight="600">Private Redis queue</text>
+      <text x="740" y="464" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400">Internal broker :6379</text>
+      <text x="740" y="484" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400">Zero PHI in queue payload</text>
+
+      <rect x="984" y="412" width="224" height="112" rx="6" fill="#fcf0eb" stroke="#bf4520" stroke-dasharray="5 4"/>
+      <text x="1000" y="441" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="18" font-weight="600">Linux GPU worker</text>
+      <text x="1000" y="464" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400">PyTorch / MONAI 3D</text>
+      <text x="1000" y="484" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400">Outbound DB/store only</text>
+
+      <text x="48" y="608" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="16" font-weight="400">Object-level authorization ensures a signed-in clinician can stream imaging files only for encounters assigned to them.</text>
+      <text x="48" y="638" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="16" font-weight="400">Backups pair PostgreSQL snapshots with content-addressed artifact manifests so SHA-256 pointers never dangle after restore.</text>
+      <line x1="48" x2="1232" y1="668" y2="668" stroke="#bfc0c0"/>
+      <text x="48" y="695" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="13" font-weight="400">SYSTEM DESIGN · VIEW 14 / 15</text>
+      </svg>

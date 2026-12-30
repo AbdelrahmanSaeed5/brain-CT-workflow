@@ -3,7 +3,8 @@
       <title id="02-imaging-pipeline-title">Imaging and radiologist review</title>
       <desc id="02-imaging-pipeline-desc">The demo validates and reviews one MRI reference mask before freezing a report, while future CT and MRI models feed the same version-specific radiologist review.</desc>
       <defs>
-      <style>#d-02-imaging-pipeline-root { color: #2d3142; }
+      <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
+      #d-02-imaging-pipeline-root { color: #2d3142; }
       #d-02-imaging-pipeline-root .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
       #d-02-imaging-pipeline-root .diagram-container { width: 100%; overflow-x: auto; }
       #d-02-imaging-pipeline-root .diagram-container:focus-visible { outline: 2px solid #2e5aa8; outline-offset: 2px; }
@@ -69,5 +70,5 @@
       <text x="784" y="515" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="15" font-weight="400">Approve an AI-supported or manual report</text>
       <text x="48" y="638" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="16" font-weight="400">Next CT milestone · Verify one CT–tumor mask pair in 3D Slicer, load it in NiiVue, then evaluate a model prediction.</text>
       <line x1="48" x2="1232" y1="668" y2="668" stroke="#bfc0c0"/>
-      <text x="48" y="695" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="13" font-weight="400">BASE REVISION 9BFFAEF</text>
+      <text x="48" y="695" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="13" font-weight="400">SYSTEM DESIGN · VIEW 02 / 15</text>
       </svg>

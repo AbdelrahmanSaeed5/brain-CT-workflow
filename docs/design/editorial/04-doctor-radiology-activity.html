@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Doctor-radiology activity | Brain Tumor Imaging Workflow</title>
+  <title>Doctor-radiology activity · Brain Tumor Imaging Workflow</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; background: #f5f5f5; color: #2d3142; font: 16px/1.5 Geist, Segoe UI, system-ui, sans-serif; }
@@ -28,10 +29,10 @@
 <body>
   <main>
     <h1>Doctor-radiology activity diagram</h1>
-<section class="diagram-container" tabindex="0" aria-label="CT intake and inference">
+<section class="diagram-container" tabindex="0" aria-label="Study intake and inference">
 <svg viewBox="0 0 1280 768" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="04-doctor-radiology-activity-intake-title 04-doctor-radiology-activity-intake-desc">
-<title id="04-doctor-radiology-activity-intake-title">CT intake and inference</title>
-<desc id="04-doctor-radiology-activity-intake-desc">The doctor requests CT and radiology imports a series. Invalid scans return for correction. Unsuccessful inference is retried only when eligible, or stops without publishing a mask. A successful run publishes an immutable mask version and continues at A.</desc>
+<title id="04-doctor-radiology-activity-intake-title">Study intake and inference</title>
+<desc id="04-doctor-radiology-activity-intake-desc">The doctor requests a brain CT or MRI study and radiology imports the scan. Invalid scans return for correction. Unsuccessful inference is retried only when eligible, or stops without publishing a mask. A successful run publishes an immutable mask version and continues at A.</desc>
 <defs>
 <marker id="04-doctor-radiology-activity-intake-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
 <polygon points="0,0 8,3 0,6" fill="#4f5d75"/>
@@ -39,9 +40,9 @@
 </defs>
 <rect x="0" y="0" width="1280" height="768" rx="0" fill="#f5f5f5" stroke="none"/>
 <text x="48" y="42" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="14" font-weight="600" text-anchor="start">BRAIN TUMOR IMAGING WORKFLOW</text>
-<text x="1232" y="42" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="14" font-weight="600" text-anchor="end">PLANNED CT ACTIVITY</text>
-<text x="48" y="89" fill="#2d3142" font-family="Instrument Serif, Georgia, serif" font-size="42" font-weight="400" text-anchor="start">CT intake and inference</text>
-<text x="48" y="117" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="400" text-anchor="start">Illustrative encounter E-01 from the CT request to a reviewable mask.</text>
+<text x="1232" y="42" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="14" font-weight="600" text-anchor="end">PLANNED ACTIVITY · 04A / 15</text>
+<text x="48" y="89" fill="#2d3142" font-family="Instrument Serif, Georgia, serif" font-size="42" font-weight="400" text-anchor="start">Study intake and inference</text>
+<text x="48" y="117" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="400" text-anchor="start">Illustrative encounter E-01 from a CT or MRI request to a reviewable 3D mask.</text>
 <line x1="48" y1="136" x2="1232" y2="136" stroke="#bfc0c0"/>
 <line x1="48" y1="164" x2="1232" y2="164" stroke="#bfc0c0"/>
 <line x1="336" y1="136" x2="336" y2="672" stroke="#bfc0c0"/>
@@ -76,13 +77,13 @@
 <circle cx="192" cy="180" r="8" fill="#2d3142"/>
 <rect x="72" y="204" width="240" height="64" rx="6" fill="#ffffff" stroke="#bfc0c0"/>
 <text x="192" y="229" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="600" text-anchor="middle">Open encounter</text>
-<text x="192" y="250" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="middle">Request brain CT</text>
+<text x="192" y="250" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="middle">Request brain CT or MRI</text>
 <polygon points="368,228 376,236 368,244 360,236" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
 <rect x="408" y="204" width="256" height="64" rx="6" fill="#ffffff" stroke="#bfc0c0"/>
-<text x="536" y="229" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="600" text-anchor="middle">Import brain CT</text>
+<text x="536" y="229" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="600" text-anchor="middle">Import imaging study</text>
 <text x="536" y="250" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="middle">Select series and log source</text>
 <polygon points="1000,260 1060,288 1000,316 940,288" fill="#fcf0eb" stroke="#bf4520" stroke-width="1.2"/>
-<text x="1000" y="293" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="15" font-weight="600" text-anchor="middle">CT valid?</text>
+<text x="1000" y="293" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="15" font-weight="600" text-anchor="middle">Scan valid?</text>
 <rect x="716" y="256" width="144" height="64" rx="6" fill="#ffffff" stroke="#bfc0c0"/>
 <text x="788" y="278" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="600" text-anchor="middle">Return error</text>
 <text x="788" y="296" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="middle">Show reason</text>
@@ -101,10 +102,11 @@
 <text x="1000" y="613" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="600" text-anchor="middle">Publish mask</text>
 <text x="1000" y="634" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="middle">Immutable version for review</text>
 <circle cx="1112" cy="611" r="13" fill="#ffffff" stroke="#4f5d75"/><text x="1112" y="615" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" font-weight="600" text-anchor="middle">A</text>
-<text x="48" y="704" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="16" font-weight="400" text-anchor="start">Check scan geometry, spacing and intensity units at intake. An invalid scan blocks inference.</text>
-<text x="48" y="728" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="16" font-weight="400" text-anchor="start">Retry eligible failures within policy. If the run stops, the encounter stays open and has no new mask to review.</text>
-<text x="984" y="728" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="13" font-weight="400" text-anchor="start">A CONTINUES TO REVIEW</text>
-<line x1="48" y1="740" x2="1232" y2="740" stroke="#bfc0c0"/>
+<text x="48" y="698" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="16" font-weight="400" text-anchor="start">Check scan geometry, spacing and intensity units at intake. An invalid scan blocks inference.</text>
+<text x="48" y="720" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="16" font-weight="400" text-anchor="start">Retry eligible failures within policy. If the run stops, the encounter stays open with no new mask.</text>
+<text x="1232" y="720" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="13" font-weight="400" text-anchor="end">A CONTINUES TO REVIEW</text>
+<line x1="48" y1="734" x2="1232" y2="734" stroke="#bfc0c0"/>
+<text x="48" y="756" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="13" font-weight="400" text-anchor="start">SYSTEM DESIGN · VIEW 04A / 15</text>
 </svg>
 </section>
 <section class="diagram-container" tabindex="0" aria-label="Radiologist review and reporting">
@@ -118,7 +120,7 @@
 </defs>
 <rect x="0" y="0" width="1280" height="768" rx="0" fill="#f5f5f5" stroke="none"/>
 <text x="48" y="42" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="14" font-weight="600" text-anchor="start">BRAIN TUMOR IMAGING WORKFLOW</text>
-<text x="1232" y="42" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="14" font-weight="600" text-anchor="end">PLANNED CT ACTIVITY</text>
+<text x="1232" y="42" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="14" font-weight="600" text-anchor="end">PLANNED ACTIVITY · 04B / 15</text>
 <text x="48" y="89" fill="#2d3142" font-family="Instrument Serif, Georgia, serif" font-size="42" font-weight="400" text-anchor="start">Radiologist review and reporting</text>
 <text x="48" y="117" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="400" text-anchor="start">Illustrative encounter E-01 from exact-version review to doctor acknowledgment.</text>
 <line x1="48" y1="136" x2="1232" y2="136" stroke="#bfc0c0"/>
@@ -135,10 +137,10 @@
 <path d="M 580 312 H 608 Q 616 312 616 320 V 366" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#04-doctor-radiology-activity-report-arrow)"/>
 <path d="M 432 432 V 452 Q 432 460 440 460 H 514" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#04-doctor-radiology-activity-report-arrow)"/>
 <path d="M 616 432 V 452 Q 616 460 608 460 H 534" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#04-doctor-radiology-activity-report-arrow)"/>
-<path d="M 524 468 V 502" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#04-doctor-radiology-activity-report-arrow)"/>
-<path d="M 656 536 H 862" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#04-doctor-radiology-activity-report-arrow)"/>
-<path d="M 1000 568 V 620 Q 1000 628 992 628 H 314" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#04-doctor-radiology-activity-report-arrow)"/>
-<path d="M 192 660 V 674" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#04-doctor-radiology-activity-report-arrow)"/>
+<path d="M 524 468 V 486" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#04-doctor-radiology-activity-report-arrow)"/>
+<path d="M 656 520 H 862" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#04-doctor-radiology-activity-report-arrow)"/>
+<path d="M 1000 552 V 580 Q 1000 588 992 588 H 314" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#04-doctor-radiology-activity-report-arrow)"/>
+<path d="M 192 620 V 636" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#04-doctor-radiology-activity-report-arrow)"/>
 <rect x="360" y="336" width="64" height="14" rx="2" fill="#f5f5f5" stroke="none"/>
 <text x="392" y="347" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="11" font-weight="600" text-anchor="middle">[REJECT]</text>
 <rect x="633" y="336" width="64" height="14" rx="2" fill="#f5f5f5" stroke="none"/>
@@ -159,19 +161,20 @@
 <text x="616" y="408" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="middle">Record decision</text>
 <text x="616" y="424" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="middle">Cite exact version</text>
 <polygon points="524,452 532,460 524,468 516,460" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
-<rect x="392" y="504" width="264" height="64" rx="6" fill="#ffffff" stroke="#bfc0c0"/>
-<text x="524" y="529" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="600" text-anchor="middle">Approve report</text>
-<text x="524" y="550" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="middle">Manual or with accepted mask</text>
-<rect x="864" y="504" width="272" height="64" rx="6" fill="#ffffff" stroke="#bfc0c0"/>
-<text x="1000" y="529" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="600" text-anchor="middle">Freeze approved report</text>
-<text x="1000" y="550" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="middle">Preserve text and provenance</text>
-<rect x="72" y="596" width="240" height="64" rx="6" fill="#ffffff" stroke="#bfc0c0"/>
-<text x="192" y="621" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="600" text-anchor="middle">Acknowledge report</text>
-<text x="192" y="642" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="middle">In the original encounter</text>
-<circle cx="192" cy="686" r="10" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
-<circle cx="192" cy="686" r="5.5" fill="#2d3142"/>
-<text x="48" y="728" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="16" font-weight="400" text-anchor="start">A new mask version needs a fresh review. Corrections to an approved report create a new revision.</text>
-<line x1="48" y1="740" x2="1232" y2="740" stroke="#bfc0c0"/>
+<rect x="392" y="488" width="264" height="64" rx="6" fill="#ffffff" stroke="#bfc0c0"/>
+<text x="524" y="513" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="600" text-anchor="middle">Approve report</text>
+<text x="524" y="534" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="middle">Manual or with accepted mask</text>
+<rect x="864" y="488" width="272" height="64" rx="6" fill="#ffffff" stroke="#bfc0c0"/>
+<text x="1000" y="513" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="600" text-anchor="middle">Freeze approved report</text>
+<text x="1000" y="534" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="middle">Preserve text and provenance</text>
+<rect x="72" y="556" width="240" height="64" rx="6" fill="#ffffff" stroke="#bfc0c0"/>
+<text x="192" y="581" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="600" text-anchor="middle">Acknowledge report</text>
+<text x="192" y="602" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="middle">In the original encounter</text>
+<circle cx="192" cy="648" r="10" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+<circle cx="192" cy="648" r="5.5" fill="#2d3142"/>
+<text x="48" y="704" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="16" font-weight="400" text-anchor="start">A new mask version needs a fresh review. Corrections to an approved report create a new revision.</text>
+<line x1="48" y1="734" x2="1232" y2="734" stroke="#bfc0c0"/>
+<text x="48" y="756" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="13" font-weight="400" text-anchor="start">SYSTEM DESIGN · VIEW 04B / 15</text>
 </svg>
 </section>
     <p class="sources">Planned workflow based on <a href="../CT-System-Architecture.drawio">CT system architecture, page 2</a> and the <a href="../../architecture.md#3-ct-intake-inference-and-reporting">CT intake and recovery design</a>. The <a href="../../../demo/README.md">working demo</a> uses an MRI reference mask.</p>

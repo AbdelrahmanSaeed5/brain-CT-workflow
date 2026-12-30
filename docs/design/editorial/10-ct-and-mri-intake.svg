@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1280" height="720" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="10-ct-and-mri-intake-title 10-ct-and-mri-intake-desc" id="d-10-ct-and-mri-intake-root">
+      <title id="10-ct-and-mri-intake-title">CT and MRI intake and preprocessing</title>
+      <desc id="10-ct-and-mri-intake-desc">CT intake validates slice geometry and Hounsfield Units with a brain display window, while MRI intake verifies four aligned sequences and channel order; both converge on an admission and SHA-256 gate before queueing 3D inference.</desc>
+      <defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
+      #d-10-ct-and-mri-intake-root { color: #2d3142; }
+      #d-10-ct-and-mri-intake-root .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      #d-10-ct-and-mri-intake-root .diagram-container { width: 100%; overflow-x: auto; }
+      #d-10-ct-and-mri-intake-root .diagram-container:focus-visible { outline: 2px solid #2e5aa8; outline-offset: 2px; }
+      #d-10-ct-and-mri-intake-root .sources { margin: 4px clamp(4px, 3.75vw, 48px) 24px; display: flex; flex-wrap: wrap; gap: 4px 2rem; }
+      #d-10-ct-and-mri-intake-root .sources p { margin: 0; }
+      #d-10-ct-and-mri-intake-root a { color: #2e5aa8; }
+      @media print {
+#d-10-ct-and-mri-intake-root .diagram-container { overflow: visible; }
+      #d-10-ct-and-mri-intake-root .sources { display: none; }
+}</style><marker id="d-10-ct-and-mri-intake-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker></defs>
+      <rect width="1280" height="720" fill="#f5f5f5"/>
+      <text x="48" y="47" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="14" font-weight="600">BRAIN TUMOR IMAGING WORKFLOW</text>
+      <text x="1232" y="47" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="14" font-weight="600" text-anchor="end">PLANNED INTAKE · 10 / 15</text>
+      <text x="48" y="95" fill="#2d3142" font-family="Instrument Serif, Georgia, serif" font-size="42" font-weight="400">CT and MRI intake and preprocessing</text>
+      <text x="48" y="123" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="400">Modality-specific physics and geometry checks feed one admission gate before any model job is created.</text>
+      <line x1="48" x2="1232" y1="144" y2="144" stroke="#bfc0c0"/>
+
+      <text x="48" y="176" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="14" font-weight="600">CT TRACK  ·  SINGLE-CHANNEL HOUNSFIELD UNIT VOLUME</text>
+      <text x="48" y="344" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="14" font-weight="600">MRI TRACK  ·  FOUR CO-REGISTERED SEQUENCES</text>
+      <text x="920" y="176" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="14" font-weight="600">SHARED ADMISSION GATE</text>
+
+      <path d="M 280 244 H 314" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#d-10-ct-and-mri-intake-arrow)"/>
+      <path d="M 572 244 H 606" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#d-10-ct-and-mri-intake-arrow)"/>
+      <path d="M 848 244 H 918" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#d-10-ct-and-mri-intake-arrow)"/>
+      <path d="M 280 412 H 314" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#d-10-ct-and-mri-intake-arrow)"/>
+      <path d="M 572 412 H 606" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#d-10-ct-and-mri-intake-arrow)"/>
+      <path d="M 848 412 H 868 Q 876 412 876 404 V 288 Q 876 280 884 280 H 918" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#d-10-ct-and-mri-intake-arrow)"/>
+      <path d="M 1076 312 V 362" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#d-10-ct-and-mri-intake-arrow)"/>
+      <path d="M 980 312 V 328 Q 980 336 972 336 H 904 Q 896 336 896 344 V 524 Q 896 532 904 532 H 918" fill="none" stroke="#4f5d75" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#d-10-ct-and-mri-intake-arrow)"/>
+
+      <rect x="1084" y="328" width="60" height="16" rx="2" fill="#f5f5f5"/>
+      <text x="1114" y="340" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="11" font-weight="600" text-anchor="middle">[VALID]</text>
+      <rect x="812" y="484" width="76" height="16" rx="2" fill="#f5f5f5"/>
+      <text x="850" y="496" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="11" font-weight="600" text-anchor="middle">[INVALID]</text>
+
+      <rect x="48" y="196" width="232" height="96" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-dasharray="5 4"/>
+      <text x="64" y="225" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="19" font-weight="600">CT series selection</text>
+      <text x="64" y="248" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="15" font-weight="400">3D head CT DICOM/NIfTI</text>
+      <text x="64" y="267" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="15" font-weight="400">Skip scouts &amp; bone-only</text>
+
+      <rect x="316" y="196" width="256" height="96" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-dasharray="5 4"/>
+      <text x="332" y="225" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="19" font-weight="600">HU &amp; slice validation</text>
+      <text x="332" y="248" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="15" font-weight="400">HU = v × slope + offset</text>
+      <text x="332" y="267" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="15" font-weight="400">Check slice order &amp; spacing</text>
+
+      <rect x="608" y="196" width="240" height="96" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-dasharray="5 4"/>
+      <text x="624" y="225" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="19" font-weight="600">Brain display preset</text>
+      <text x="624" y="248" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="15" font-weight="400">Viewer L40 / W80 window</text>
+      <text x="624" y="267" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="15" font-weight="400">Keeps raw HU unchanged</text>
+
+      <rect x="48" y="364" width="232" height="96" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-dasharray="5 4"/>
+      <text x="64" y="393" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="19" font-weight="600">Four MRI sequences</text>
+      <text x="64" y="416" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="15" font-weight="400">FLAIR, T1w, T1ce and T2w</text>
+      <text x="64" y="435" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="15" font-weight="400">Require all 4 volumes</text>
+
+      <rect x="316" y="364" width="256" height="96" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-dasharray="5 4"/>
+      <text x="332" y="393" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="19" font-weight="600">Geometry alignment</text>
+      <text x="332" y="416" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="15" font-weight="400">Match 3D shape &amp; affine</text>
+      <text x="332" y="435" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="15" font-weight="400">Confirm mm spacing units</text>
+
+      <rect x="608" y="364" width="240" height="96" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-dasharray="5 4"/>
+      <text x="624" y="393" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="19" font-weight="600">Channel adapter</text>
+      <text x="624" y="416" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="15" font-weight="400">Order [2, 1, 3, 0] map</text>
+      <text x="624" y="435" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="15" font-weight="400">Per-channel z-normalize</text>
+
+      <rect x="920" y="196" width="312" height="116" rx="6" fill="#fcf0eb" stroke="#bf4520" stroke-dasharray="5 4"/>
+      <text x="936" y="227" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="19" font-weight="600">Admission &amp; SHA-256 gate</text>
+      <text x="936" y="252" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="15" font-weight="400">Log modality, affine &amp; hashes</text>
+      <text x="936" y="273" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="15" font-weight="400">Reject corrupt or bad geometry</text>
+
+      <rect x="920" y="364" width="312" height="96" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-dasharray="5 4"/>
+      <text x="936" y="393" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="19" font-weight="600">Admitted study &amp; queue</text>
+      <text x="936" y="416" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="15" font-weight="400">Ready for NiiVue visual check</text>
+      <text x="936" y="435" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="15" font-weight="400">Eligible for 3D worker dispatch</text>
+
+      <rect x="920" y="488" width="312" height="88" rx="6" fill="#ffffff" stroke="#bfc0c0"/>
+      <text x="936" y="517" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="19" font-weight="600">Actionable intake error</text>
+      <text x="936" y="540" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="15" font-weight="400">Show exact geometry/unit failure</text>
+      <text x="936" y="559" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="15" font-weight="400">Create no AI run or partial mask</text>
+
+      <text x="48" y="616" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="16" font-weight="400">CT uses calibrated Hounsfield Units (1 channel → GTV); MRI uses four aligned sequences (4 channels → WT / TC / ET).</text>
+      <text x="48" y="644" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="16" font-weight="400">The working demo already implements the MRI shape, affine and millimeter-unit checks in demo/imaging.py.</text>
+      <line x1="48" x2="1232" y1="668" y2="668" stroke="#bfc0c0"/>
+      <text x="48" y="695" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="13" font-weight="400">SYSTEM DESIGN · VIEW 10 / 15</text>
+      </svg>
