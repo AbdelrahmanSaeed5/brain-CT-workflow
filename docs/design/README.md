@@ -1,6 +1,6 @@
 # System design — Diagram index
 
-The 24 diagrams cover the imaging models, consultation assistant, clinical workflow and database design.
+The 25 diagrams cover the imaging models, consultation assistant, clinical workflow and 3-sheet database ERD.
 
 Open the HTML to read a diagram, use the SVG for editing or download the PNG for slides. The [design book](System_Design_2026-12-16.pdf) collects the diagrams in one PDF.
 
@@ -30,9 +30,10 @@ Open the HTML to read a diagram, use the SVG for editing or download the PNG for
 ## Part III · Extensions, Full Database Schema & Operations
 
 - **[12 Optional Egyptian-Arabic consultation scribe](diagrams/12-consultation-scribe-workflow.html)** ([PNG](diagrams/12-consultation-scribe-workflow.png) · [SVG](diagrams/12-consultation-scribe-workflow.svg)) — Consented bilingual speech capture, timestamped utterance segments, evidence-linked English clinical field extraction, manual fallback, and mandatory doctor edit/approval.
-- **[13 Complete relational schema and extensions (23 tables)](diagrams/13-full-database-ownership.html)** ([PNG](diagrams/13-full-database-ownership.png) · [SVG](diagrams/13-full-database-ownership.svg)) — Full PostgreSQL schema grouped into 8 bounded ownership domains around `encounters`, including auth, outbox, optional scribe, and deferred pharmacy (`prescriptions`, `prescription_items`, `dispense_events`).
-- **[23 Core clinical, imaging and reporting ERD](diagrams/23-core-clinical-erd.html)** ([PNG](diagrams/23-core-clinical-erd.png) · [SVG](diagrams/23-core-clinical-erd.svg)) — Detailed entity-relationship diagram with `#` PKs, `→` FKs, SQL column types, and cardinalities across `patients`, `encounters`, `imaging_requests`, `imaging_studies`, `storage_artifacts`, `ai_runs` (`synth | cls | seg`), `segmentation_versions`, `review_events`, and `radiology_reports`.
-- **[24 Access, consultation scribe and pharmacy ERD](diagrams/24-extensions-and-governance-erd.html)** ([PNG](diagrams/24-extensions-and-governance-erd.png) · [SVG](diagrams/24-extensions-and-governance-erd.svg)) — Companion entity-relationship diagram covering `users`, `encounter_assignments`, `report_acknowledgments`, `consultation_sessions`, `transcript_segments`, `encounter_note_revisions`, `prescriptions`, and `dispense_events` (see [`database-erd.md`](database-erd.md)).
+- **[13 Complete relational schema and extensions (26 tables)](diagrams/13-full-database-ownership.html)** ([PNG](diagrams/13-full-database-ownership.png) · [SVG](diagrams/13-full-database-ownership.svg)) — Full PostgreSQL schema grouped into 8 bounded ownership domains around `encounters`, covering CT/MRI series, synthesis/classification/segmentation outputs, AI conversation listener, and deferred pharmacy.
+- **[23 Encounter, CT/MRI series and reporting ERD](diagrams/23-core-clinical-erd.html)** ([PNG](diagrams/23-core-clinical-erd.png) · [SVG](diagrams/23-core-clinical-erd.svg)) — ERD Sheet 1 of 3: `#` PKs, `→` FKs, SQL column types, and cardinalities across `patients`, `encounters`, `imaging_requests` (`ct | mri`), `imaging_studies`, `ct_and_mri_series` (CT HU `hu_slope_intercept` & spacing), `storage_artifacts`, `research_provenance`, `radiology_reports`, and `report_acknowledgments`.
+- **[24 Synthesis, classification & segmentation ERD](diagrams/24-ai-imaging-tasks-erd.html)** ([PNG](diagrams/24-ai-imaging-tasks-erd.png) · [SVG](diagrams/24-ai-imaging-tasks-erd.svg)) — ERD Sheet 2 of 3: side-by-side output tables for `synthetic_images` (`is_synthetic_badge = true`), `segmentation_versions` (`gtv_or_subregion_ml`), and `classification_results` (`predicted_class`, `confidence_score`), gated by `ai_review_events` before `report_result_citations`.
+- **[25 AI conversation, consultation & pharmacy ERD](diagrams/25-consultation-and-access-erd.html)** ([PNG](diagrams/25-consultation-and-access-erd.png) · [SVG](diagrams/25-consultation-and-access-erd.svg)) — ERD Sheet 3 of 3: consented `consultation_sessions` → `transcript_segments` (`ar-EG + en` speech utterances) → `extracted_clinical_facts` (AI-extracted clinical facts with negation & utterance link) → doctor-approved `consultation_reports`, alongside `users`, `encounter_assignments`, `prescriptions`, and `dispense_events` (see [`database-erd.md`](database-erd.md)).
 - **[14 Deployment zones and security boundaries](diagrams/14-deployment-and-security.html)** ([PNG](diagrams/14-deployment-and-security.png) · [SVG](diagrams/14-deployment-and-security.svg)) — Client/Edge TLS ingress, FastAPI encounter-ACL policy host, and isolated private data & Linux GPU compute network.
 - **[15 Outbox replay, atomic claims and recovery](diagrams/15-failure-and-recovery.html)** ([PNG](diagrams/15-failure-and-recovery.png) · [SVG](diagrams/15-failure-and-recovery.svg)) — How the worker recovers from Redis outages, duplicate queue deliveries, worker crashes, and late reruns.
 
@@ -94,9 +95,11 @@ Open the HTML to read a diagram, use the SVG for editing or download the PNG for
 
 ![15 Outbox replay, atomic claims and recovery](diagrams/15-failure-and-recovery.png)
 
-![23 Core clinical, imaging and reporting ERD](diagrams/23-core-clinical-erd.png)
+![23 Encounter, CT/MRI series and reporting ERD](diagrams/23-core-clinical-erd.png)
 
-![24 Access, consultation scribe and pharmacy ERD](diagrams/24-extensions-and-governance-erd.png)
+![24 Synthesis, classification & segmentation ERD](diagrams/24-ai-imaging-tasks-erd.png)
+
+![25 AI conversation, consultation & pharmacy ERD](diagrams/25-consultation-and-access-erd.png)
 
 ---
 

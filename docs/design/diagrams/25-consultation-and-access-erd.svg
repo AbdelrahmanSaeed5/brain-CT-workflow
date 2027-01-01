@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1280" height="880" viewBox="0 0 1280 880" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="25-consultation-and-access-erd-title 25-consultation-and-access-erd-desc" id="d-25-consultation-and-access-erd-root">
+      <title id="25-consultation-and-access-erd-title">AI conversation, consultation &amp; pharmacy ERD</title>
+      <desc id="25-consultation-and-access-erd-desc">Entity-relationship diagram of the AI doctor-patient conversation listener (consented consultation sessions, Arabic-English dialogue transcript segments, evidence-linked extracted clinical facts with negation, and doctor-approved consultation reports) alongside encounter RBAC and deferred pharmacy dispensing.</desc>
+      <defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
+      #d-25-consultation-and-access-erd-root { color: #2d3142; }
+      #d-25-consultation-and-access-erd-root .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      #d-25-consultation-and-access-erd-root .diagram-container { width: 100%; overflow-x: auto; }
+      #d-25-consultation-and-access-erd-root .diagram-container:focus-visible { outline: 2px solid #2e5aa8; outline-offset: 2px; }
+      #d-25-consultation-and-access-erd-root .sources { margin: 4px clamp(4px, 3.75vw, 48px) 24px; display: flex; flex-wrap: wrap; gap: 4px 2rem; }
+      #d-25-consultation-and-access-erd-root .sources p { margin: 0; }
+      #d-25-consultation-and-access-erd-root a { color: #2e5aa8; }
+      @media print {
+#d-25-consultation-and-access-erd-root .diagram-container { overflow: visible; }
+      #d-25-consultation-and-access-erd-root .sources { display: none; }
+}</style>
+        <marker id="d-25-consultation-and-access-erd-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/>
+        </marker>
+      </defs>
+      <rect width="1280" height="880" fill="#f5f5f5"/>
+      <text x="48" y="47" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="14" font-weight="600">BRAIN TUMOR IMAGING WORKFLOW</text>
+      <text x="1232" y="47" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="14" font-weight="600" text-anchor="end">ENTITY-RELATIONSHIP DIAGRAM · 25 / 25</text>
+      <text x="48" y="95" fill="#2d3142" font-family="Instrument Serif, Georgia, serif" font-size="42" font-weight="400">AI conversation, consultation &amp; pharmacy ERD</text>
+      <text x="48" y="123" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="400">Sheet 3 of 3 · Consented doctor–patient speech ASR, AI-extracted clinical facts, doctor sign-off, RBAC &amp; pharmacy.</text>
+      <line x1="48" x2="1232" y1="144" y2="144" stroke="#bfc0c0"/>
+
+      <!-- Relationship connectors (drawn before boxes) -->
+      <!-- 1. users -> encounter_assignments -->
+      <path d="M 384 260 H 470" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#d-25-consultation-and-access-erd-arrow)"/>
+      <!-- 2. encounters -> encounter_assignments -->
+      <path d="M 640 400 V 346" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#d-25-consultation-and-access-erd-arrow)"/>
+      <!-- 3. encounters -> prescriptions -->
+      <path d="M 744 400 V 380 Q 744 372 752 372 H 1000 Q 1008 372 1008 364 V 346" fill="none" stroke="#4f5d75" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#d-25-consultation-and-access-erd-arrow)"/>
+      <!-- 4. prescriptions -> dispense_events -->
+      <path d="M 1144 344 V 398" fill="none" stroke="#4f5d75" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#d-25-consultation-and-access-erd-arrow)"/>
+      <!-- 5. encounters -> consultation_sessions (AI listener session) -->
+      <path d="M 472 484 H 386" fill="none" stroke="#4f5d75" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#d-25-consultation-and-access-erd-arrow)"/>
+      <!-- 6. consultation_sessions -> transcript_segments (ASR utterances) -->
+      <path d="M 216 568 V 622" fill="none" stroke="#4f5d75" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#d-25-consultation-and-access-erd-arrow)"/>
+      <!-- 7. transcript_segments -> extracted_clinical_facts (AI NLP extraction) -->
+      <path d="M 384 708 H 470" fill="none" stroke="#4f5d75" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#d-25-consultation-and-access-erd-arrow)"/>
+      <!-- 8. extracted_clinical_facts -> consultation_reports -->
+      <path d="M 808 708 H 894" fill="none" stroke="#4f5d75" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#d-25-consultation-and-access-erd-arrow)"/>
+      <!-- 9. encounters -> consultation_reports -->
+      <path d="M 744 568 V 588 Q 744 596 752 596 H 1056 Q 1064 596 1064 604 V 622" fill="none" stroke="#4f5d75" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#d-25-consultation-and-access-erd-arrow)"/>
+
+      <!-- Cardinalities -->
+      <text x="398" y="248" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="11" font-weight="600" text-anchor="middle">1</text>
+      <text x="452" y="248" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="11" font-weight="600" text-anchor="middle">0..*</text>
+
+      <text x="652" y="390" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="11" font-weight="600">1</text>
+      <text x="652" y="362" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="11" font-weight="600">0..*</text>
+
+      <text x="756" y="392" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="11" font-weight="600">1</text>
+      <text x="1020" y="362" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="11" font-weight="600">0..*</text>
+
+      <text x="1156" y="362" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="11" font-weight="600">1</text>
+      <text x="1156" y="390" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="11" font-weight="600">0..*</text>
+
+      <text x="458" y="472" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="11" font-weight="600" text-anchor="middle">1</text>
+      <text x="404" y="472" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="11" font-weight="600" text-anchor="middle">0..*</text>
+
+      <text x="228" y="586" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="11" font-weight="600">1</text>
+      <text x="228" y="614" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="11" font-weight="600">0..*</text>
+
+      <text x="398" y="696" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="11" font-weight="600" text-anchor="middle">1</text>
+      <text x="452" y="696" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="11" font-weight="600" text-anchor="middle">0..*</text>
+
+      <text x="826" y="696" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="11" font-weight="600" text-anchor="middle">1..*</text>
+      <text x="880" y="696" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="11" font-weight="600" text-anchor="middle">1</text>
+
+      <text x="756" y="586" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="11" font-weight="600">1</text>
+      <text x="1076" y="614" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="11" font-weight="600">0..*</text>
+
+      <!-- ROW 1, COL 1: users -->
+      <rect x="48" y="176" width="336" height="168" rx="6" fill="#ffffff" stroke="#bfc0c0"/>
+      <line x1="48" x2="384" y1="224" y2="224" stroke="#bfc0c0"/>
+      <text x="64" y="195" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="10" font-weight="600">ENTITY · IDENTITY</text>
+      <text x="64" y="215" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="600">users</text>
+      <text x="64" y="246" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12"># id</text>
+      <text x="368" y="246" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">uuid · pk</text>
+      <text x="64" y="268" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">email</text>
+      <text x="368" y="268" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">text · uq</text>
+      <text x="64" y="290" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">password_hash</text>
+      <text x="368" y="290" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">text</text>
+      <text x="64" y="312" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">primary_role</text>
+      <text x="368" y="312" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">doc|rad|rx|adm</text>
+      <text x="64" y="334" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">account_status</text>
+      <text x="368" y="334" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">active | locked</text>
+
+      <!-- ROW 1, COL 2: encounter_assignments -->
+      <rect x="472" y="176" width="336" height="168" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-dasharray="5 4"/>
+      <line x1="472" x2="808" y1="224" y2="224" stroke="#bfc0c0"/>
+      <text x="488" y="195" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="10" font-weight="600">JOIN · ENCOUNTER RBAC</text>
+      <text x="488" y="215" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="600">encounter_assignments</text>
+      <text x="488" y="246" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12"># id</text>
+      <text x="792" y="246" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">uuid · pk</text>
+      <text x="488" y="268" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">→ user_id</text>
+      <text x="792" y="268" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">uuid · fk</text>
+      <text x="488" y="290" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">→ encounter_id</text>
+      <text x="792" y="290" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">uuid · fk</text>
+      <text x="488" y="312" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">permitted_role</text>
+      <text x="792" y="312" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">doc | rad | rx</text>
+      <text x="488" y="334" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">granted_at</text>
+      <text x="792" y="334" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">timestamptz</text>
+
+      <!-- ROW 1, COL 3: prescriptions -->
+      <rect x="896" y="176" width="336" height="168" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-dasharray="5 4"/>
+      <line x1="896" x2="1232" y1="224" y2="224" stroke="#bfc0c0"/>
+      <text x="912" y="195" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="10" font-weight="600">DEFERRED · PHARMACY ORDER</text>
+      <text x="912" y="215" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="600">prescriptions</text>
+      <text x="912" y="246" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12"># id</text>
+      <text x="1216" y="246" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">uuid · pk</text>
+      <text x="912" y="268" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">→ encounter_id</text>
+      <text x="1216" y="268" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">uuid · fk</text>
+      <text x="912" y="290" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">→ report_ack_id</text>
+      <text x="1216" y="290" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">uuid · fk</text>
+      <text x="912" y="312" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">medication_items</text>
+      <text x="1216" y="312" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">jsonb</text>
+      <text x="912" y="334" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">order_status</text>
+      <text x="1216" y="334" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">enum</text>
+
+      <!-- ROW 2, COL 1: consultation_sessions (AI LISTENING SESSION!) -->
+      <rect x="48" y="400" width="336" height="168" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-dasharray="5 4"/>
+      <line x1="48" x2="384" y1="448" y2="448" stroke="#bfc0c0"/>
+      <text x="64" y="419" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="10" font-weight="600">AI CONVO · CONSENTED AUDIO</text>
+      <text x="64" y="439" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="600">consultation_sessions</text>
+      <text x="64" y="470" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12"># id</text>
+      <text x="368" y="470" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">uuid · pk</text>
+      <text x="64" y="492" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">→ encounter_id</text>
+      <text x="368" y="492" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">uuid · fk</text>
+      <text x="64" y="514" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">patient_consent</text>
+      <text x="368" y="514" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">boolean</text>
+      <text x="64" y="536" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">speech_adapter</text>
+      <text x="368" y="536" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">ar-EG + en</text>
+      <text x="64" y="558" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">capture_state</text>
+      <text x="368" y="558" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">enum</text>
+
+      <!-- ROW 2, COL 2: encounters (FOCAL 1) -->
+      <rect x="472" y="400" width="336" height="168" rx="6" fill="#fcf0eb" stroke="#bf4520"/>
+      <line x1="472" x2="808" y1="448" y2="448" stroke="#bf4520"/>
+      <text x="488" y="419" fill="#bf4520" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="10" font-weight="600">ENTITY · AGGREGATE ROOT</text>
+      <text x="488" y="439" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="600">encounters</text>
+      <text x="488" y="470" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12"># id</text>
+      <text x="792" y="470" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">uuid · pk</text>
+      <text x="488" y="492" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">→ patient_id</text>
+      <text x="792" y="492" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">uuid · fk</text>
+      <text x="488" y="514" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">→ assigned_doctor_id</text>
+      <text x="792" y="514" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">uuid · fk</text>
+      <text x="488" y="536" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">doctor_diagnosis</text>
+      <text x="792" y="536" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">text?</text>
+      <text x="488" y="558" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">workflow_state</text>
+      <text x="792" y="558" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">enum</text>
+
+      <!-- ROW 2, COL 3: dispense_events -->
+      <rect x="896" y="400" width="336" height="168" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-dasharray="5 4"/>
+      <line x1="896" x2="1232" y1="448" y2="448" stroke="#bfc0c0"/>
+      <text x="912" y="419" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="10" font-weight="600">DEFERRED · PHARMACIST LOG</text>
+      <text x="912" y="439" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="600">dispense_events</text>
+      <text x="912" y="470" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12"># id</text>
+      <text x="1216" y="470" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">uuid · pk</text>
+      <text x="912" y="492" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">→ prescription_id</text>
+      <text x="1216" y="492" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">uuid · fk</text>
+      <text x="912" y="514" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">→ pharmacist_user_id</text>
+      <text x="1216" y="514" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">uuid · fk</text>
+      <text x="912" y="536" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">dispense_notes</text>
+      <text x="1216" y="536" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">text?</text>
+      <text x="912" y="558" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">dispensed_at</text>
+      <text x="1216" y="558" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">timestamptz</text>
+
+      <!-- ROW 3, COL 1: transcript_segments (DIALOGUE ASR!) -->
+      <rect x="48" y="624" width="336" height="168" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-dasharray="5 4"/>
+      <line x1="48" x2="384" y1="672" y2="672" stroke="#bfc0c0"/>
+      <text x="64" y="643" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="10" font-weight="600">AI CONVO · SPEECH SEGMENTS</text>
+      <text x="64" y="663" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="600">transcript_segments</text>
+      <text x="64" y="694" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12"># id</text>
+      <text x="368" y="694" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">uuid · pk</text>
+      <text x="64" y="716" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">→ session_id</text>
+      <text x="368" y="716" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">uuid · fk</text>
+      <text x="64" y="738" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">speaker_role</text>
+      <text x="368" y="738" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">doc | pat | unk</text>
+      <text x="64" y="760" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">dialogue_utterance</text>
+      <text x="368" y="760" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">text</text>
+      <text x="64" y="782" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">start_end_ms</text>
+      <text x="368" y="782" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">int4range</text>
+
+      <!-- ROW 3, COL 2: extracted_clinical_facts (AI NLP FACT EXTRACTOR!) -->
+      <rect x="472" y="624" width="336" height="168" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-dasharray="5 4"/>
+      <line x1="472" x2="808" y1="672" y2="672" stroke="#bfc0c0"/>
+      <text x="488" y="643" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="10" font-weight="600">AI CONVO · EVIDENCE EXTRACTOR</text>
+      <text x="488" y="663" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="600">extracted_clinical_facts</text>
+      <text x="488" y="694" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12"># id</text>
+      <text x="792" y="694" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">uuid · pk</text>
+      <text x="488" y="716" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">→ source_segment_id</text>
+      <text x="792" y="716" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">uuid · fk</text>
+      <text x="488" y="738" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">→ consult_report_id</text>
+      <text x="792" y="738" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">uuid · fk</text>
+      <text x="488" y="760" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">fact_domain</text>
+      <text x="792" y="760" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">sym|hx|med|plan</text>
+      <text x="488" y="782" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">assertion_polarity</text>
+      <text x="792" y="782" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">pos | neg | unc</text>
+
+      <!-- ROW 3, COL 3: consultation_reports (FOCAL 2 - APPROVED CONSULTATION REPORT!) -->
+      <rect x="896" y="624" width="336" height="168" rx="6" fill="#fcf0eb" stroke="#bf4520" stroke-dasharray="5 4"/>
+      <line x1="896" x2="1232" y1="672" y2="672" stroke="#bf4520"/>
+      <text x="912" y="643" fill="#bf4520" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="10" font-weight="600">AI CONVO · DOCTOR SIGN-OFF</text>
+      <text x="912" y="663" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="600">consultation_reports</text>
+      <text x="912" y="694" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12"># id</text>
+      <text x="1216" y="694" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">uuid · pk</text>
+      <text x="912" y="716" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">→ encounter_id</text>
+      <text x="1216" y="716" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">uuid · fk</text>
+      <text x="912" y="738" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">→ approved_by_id</text>
+      <text x="1216" y="738" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">uuid? · fk</text>
+      <text x="912" y="760" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">clinical_draft_body</text>
+      <text x="1216" y="760" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">jsonb</text>
+      <text x="912" y="782" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">approval_state</text>
+      <text x="1216" y="782" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">draft | approved</text>
+
+      <!-- Legend & Footer -->
+      <line x1="48" x2="1232" y1="812" y2="812" stroke="#bfc0c0"/>
+      <rect x="48" y="823" width="16" height="12" rx="2" fill="#fcf0eb" stroke="#bf4520"/>
+      <text x="72" y="834" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="13">Encounter root / approved note</text>
+      <rect x="284" y="823" width="16" height="12" rx="2" fill="#ffffff" stroke="#bfc0c0"/>
+      <text x="308" y="834" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="13">Core table</text>
+      <rect x="400" y="823" width="16" height="12" rx="2" fill="#ffffff" stroke="#4f5d75" stroke-dasharray="4 3"/>
+      <text x="424" y="834" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="13">AI convo / RBAC / pharmacy</text>
+      <text x="632" y="834" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="13">Every AI-extracted fact links to its transcript quote &amp; preserves negation.</text>
+
+      <line x1="48" x2="1232" y1="848" y2="848" stroke="#bfc0c0"/>
+      <text x="48" y="868" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="13">SYSTEM DESIGN · VIEW 25 / 25</text>
+      </svg>

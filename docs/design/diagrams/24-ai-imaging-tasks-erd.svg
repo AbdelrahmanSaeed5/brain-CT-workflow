@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1280" height="880" viewBox="0 0 1280 880" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="24-ai-imaging-tasks-erd-title 24-ai-imaging-tasks-erd-desc" id="d-24-ai-imaging-tasks-erd-root">
+      <title id="24-ai-imaging-tasks-erd-title">Synthesis, classification &amp; segmentation ERD</title>
+      <desc id="24-ai-imaging-tasks-erd-desc">Entity-relationship diagram of the three imaging AI tasks: validated CT or MRI series and pinned model versions feed queued AI runs that publish synthetic images, CT GTV or MRI segmentation mask versions, and tumor classification results, each gated by explicit reviewer acceptance before citation in radiology reports.</desc>
+      <defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
+      #d-24-ai-imaging-tasks-erd-root { color: #2d3142; }
+      #d-24-ai-imaging-tasks-erd-root .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      #d-24-ai-imaging-tasks-erd-root .diagram-container { width: 100%; overflow-x: auto; }
+      #d-24-ai-imaging-tasks-erd-root .diagram-container:focus-visible { outline: 2px solid #2e5aa8; outline-offset: 2px; }
+      #d-24-ai-imaging-tasks-erd-root .sources { margin: 4px clamp(4px, 3.75vw, 48px) 24px; display: flex; flex-wrap: wrap; gap: 4px 2rem; }
+      #d-24-ai-imaging-tasks-erd-root .sources p { margin: 0; }
+      #d-24-ai-imaging-tasks-erd-root a { color: #2e5aa8; }
+      @media print {
+#d-24-ai-imaging-tasks-erd-root .diagram-container { overflow: visible; }
+      #d-24-ai-imaging-tasks-erd-root .sources { display: none; }
+}</style>
+        <marker id="d-24-ai-imaging-tasks-erd-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/>
+        </marker>
+      </defs>
+      <rect width="1280" height="880" fill="#f5f5f5"/>
+      <text x="48" y="47" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="14" font-weight="600">BRAIN TUMOR IMAGING WORKFLOW</text>
+      <text x="1232" y="47" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="14" font-weight="600" text-anchor="end">ENTITY-RELATIONSHIP DIAGRAM · 24 / 25</text>
+      <text x="48" y="95" fill="#2d3142" font-family="Instrument Serif, Georgia, serif" font-size="42" font-weight="400">Synthesis, classification &amp; segmentation ERD</text>
+      <text x="48" y="123" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="400">Sheet 2 of 3 · Dedicated output tables and clinician fidelity/contour/class review across all three AI tasks.</text>
+      <line x1="48" x2="1232" y1="144" y2="144" stroke="#bfc0c0"/>
+
+      <!-- Relationship connectors (drawn before boxes) -->
+      <!-- 1. ct_and_mri_series -> ai_runs -->
+      <path d="M 384 260 H 470" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#d-24-ai-imaging-tasks-erd-arrow)"/>
+      <!-- 2. model_versions -> ai_runs -->
+      <path d="M 896 260 H 810" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#d-24-ai-imaging-tasks-erd-arrow)"/>
+      <!-- 3. ai_runs -> synthetic_images -->
+      <path d="M 536 344 V 364 Q 536 372 528 372 H 224 Q 216 372 216 380 V 398" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#d-24-ai-imaging-tasks-erd-arrow)"/>
+      <!-- 4. ai_runs -> segmentation_versions -->
+      <path d="M 640 344 V 398" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#d-24-ai-imaging-tasks-erd-arrow)"/>
+      <!-- 5. ai_runs -> classification_results -->
+      <path d="M 744 344 V 364 Q 744 372 752 372 H 1056 Q 1064 372 1064 380 V 398" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#d-24-ai-imaging-tasks-erd-arrow)"/>
+      <!-- 6. synthetic_images -> storage_artifacts -->
+      <path d="M 144 568 V 622" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#d-24-ai-imaging-tasks-erd-arrow)"/>
+      <!-- 7. synthetic_images -> ai_review_events -->
+      <path d="M 288 568 V 588 Q 288 596 296 596 H 528 Q 536 596 536 604 V 622" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#d-24-ai-imaging-tasks-erd-arrow)"/>
+      <!-- 8. segmentation_versions -> ai_review_events -->
+      <path d="M 640 568 V 622" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#d-24-ai-imaging-tasks-erd-arrow)"/>
+      <!-- 9. classification_results -> ai_review_events -->
+      <path d="M 1064 568 V 588 Q 1064 596 1056 596 H 752 Q 744 596 744 604 V 622" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#d-24-ai-imaging-tasks-erd-arrow)"/>
+      <!-- 10. ai_review_events -> report_result_citations -->
+      <path d="M 808 708 H 894" fill="none" stroke="#4f5d75" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#d-24-ai-imaging-tasks-erd-arrow)"/>
+
+      <!-- Cardinalities -->
+      <text x="398" y="248" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="11" font-weight="600" text-anchor="middle">1</text>
+      <text x="452" y="248" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="11" font-weight="600" text-anchor="middle">0..*</text>
+
+      <text x="882" y="248" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="11" font-weight="600" text-anchor="middle">1</text>
+      <text x="828" y="248" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="11" font-weight="600" text-anchor="middle">0..*</text>
+
+      <text x="518" y="362" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="11" font-weight="600" text-anchor="end">1</text>
+      <text x="228" y="392" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="11" font-weight="600">0..1</text>
+
+      <text x="652" y="362" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="11" font-weight="600">1</text>
+      <text x="652" y="390" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="11" font-weight="600">0..1</text>
+
+      <text x="762" y="362" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="11" font-weight="600">1</text>
+      <text x="1076" y="392" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="11" font-weight="600">0..1</text>
+
+      <text x="156" y="586" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="11" font-weight="600">0..1</text>
+      <text x="156" y="614" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="11" font-weight="600">1</text>
+
+      <text x="300" y="586" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="11" font-weight="600">1</text>
+      <text x="518" y="616" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="11" font-weight="600" text-anchor="end">0..*</text>
+
+      <text x="652" y="586" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="11" font-weight="600">1</text>
+      <text x="652" y="614" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="11" font-weight="600">0..*</text>
+
+      <text x="1076" y="586" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="11" font-weight="600">1</text>
+      <text x="756" y="616" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="11" font-weight="600">0..*</text>
+
+      <text x="822" y="696" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="11" font-weight="600" text-anchor="middle">1</text>
+      <text x="876" y="696" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="11" font-weight="600" text-anchor="middle">0..*</text>
+
+      <!-- ROW 1, COL 1: ct_and_mri_series -->
+      <rect x="48" y="176" width="336" height="168" rx="6" fill="#ffffff" stroke="#bfc0c0"/>
+      <line x1="48" x2="384" y1="224" y2="224" stroke="#bfc0c0"/>
+      <text x="64" y="195" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="10" font-weight="600">ENTITY · VALIDATED INPUT</text>
+      <text x="64" y="215" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="600">ct_and_mri_series</text>
+      <text x="64" y="246" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12"># id</text>
+      <text x="368" y="246" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">uuid · pk</text>
+      <text x="64" y="268" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">→ study_id</text>
+      <text x="368" y="268" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">uuid · fk</text>
+      <text x="64" y="290" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">modality</text>
+      <text x="368" y="290" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">ct | mri</text>
+      <text x="64" y="312" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">hu_slope_intercept</text>
+      <text x="368" y="312" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">jsonb?</text>
+      <text x="64" y="334" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">affine_4x4</text>
+      <text x="368" y="334" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">jsonb</text>
+
+      <!-- ROW 1, COL 2: ai_runs (FOCAL 1) -->
+      <rect x="472" y="176" width="336" height="168" rx="6" fill="#fcf0eb" stroke="#bf4520"/>
+      <line x1="472" x2="808" y1="224" y2="224" stroke="#bf4520"/>
+      <text x="488" y="195" fill="#bf4520" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="10" font-weight="600">ENTITY · QUEUED GPU JOB</text>
+      <text x="488" y="215" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="600">ai_runs</text>
+      <text x="488" y="246" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12"># id</text>
+      <text x="792" y="246" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">uuid · pk</text>
+      <text x="488" y="268" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">→ source_series_id</text>
+      <text x="792" y="268" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">uuid · fk</text>
+      <text x="488" y="290" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">→ model_version_id</text>
+      <text x="792" y="290" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">uuid · fk</text>
+      <text x="488" y="312" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">task_kind</text>
+      <text x="792" y="312" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">synth | cls | seg</text>
+      <text x="488" y="334" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">run_state</text>
+      <text x="792" y="334" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">enum</text>
+
+      <!-- ROW 1, COL 3: model_versions -->
+      <rect x="896" y="176" width="336" height="168" rx="6" fill="#ffffff" stroke="#bfc0c0"/>
+      <line x1="896" x2="1232" y1="224" y2="224" stroke="#bfc0c0"/>
+      <text x="912" y="195" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="10" font-weight="600">ENTITY · PINNED REGISTRY</text>
+      <text x="912" y="215" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="600">model_versions</text>
+      <text x="912" y="246" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12"># id</text>
+      <text x="1216" y="246" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">uuid · pk</text>
+      <text x="912" y="268" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">task_kind</text>
+      <text x="1216" y="268" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">synth | cls | seg</text>
+      <text x="912" y="290" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">input_modality</text>
+      <text x="1216" y="290" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">ct | mri</text>
+      <text x="912" y="312" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">weights_sha256</text>
+      <text x="1216" y="312" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">char(64)</text>
+      <text x="912" y="334" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">held_out_metrics</text>
+      <text x="1216" y="334" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">jsonb</text>
+
+      <!-- ROW 2, COL 1: synthetic_images (IMAGE SYNTHESIS TABLE!) -->
+      <rect x="48" y="400" width="336" height="168" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-dasharray="5 4"/>
+      <line x1="48" x2="384" y1="448" y2="448" stroke="#bfc0c0"/>
+      <text x="64" y="419" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="10" font-weight="600">TASK 1 · IMAGE SYNTHESIS</text>
+      <text x="64" y="439" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="600">synthetic_images</text>
+      <text x="64" y="470" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12"># id</text>
+      <text x="368" y="470" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">uuid · pk</text>
+      <text x="64" y="492" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">→ ai_run_id</text>
+      <text x="368" y="492" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">uuid · uq</text>
+      <text x="64" y="514" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">→ synth_artifact_id</text>
+      <text x="368" y="514" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">uuid · uq</text>
+      <text x="64" y="536" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">synthesis_target</text>
+      <text x="368" y="536" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">ct↔mri | seq</text>
+      <text x="64" y="558" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">is_synthetic_badge</text>
+      <text x="368" y="558" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">bool = true</text>
+
+      <!-- ROW 2, COL 2: segmentation_versions (CT & MRI SEGMENTATION TABLE!) -->
+      <rect x="472" y="400" width="336" height="168" rx="6" fill="#ffffff" stroke="#bfc0c0"/>
+      <line x1="472" x2="808" y1="448" y2="448" stroke="#bfc0c0"/>
+      <text x="488" y="419" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="10" font-weight="600">TASK 2 · CT &amp; MRI SEGMENTATION</text>
+      <text x="488" y="439" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="600">segmentation_versions</text>
+      <text x="488" y="470" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12"># id</text>
+      <text x="792" y="470" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">uuid · pk</text>
+      <text x="488" y="492" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">→ ai_run_id</text>
+      <text x="792" y="492" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">uuid · uq</text>
+      <text x="488" y="514" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">→ mask_artifact_id</text>
+      <text x="792" y="514" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">uuid · uq</text>
+      <text x="488" y="536" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">gtv_or_subregion_ml</text>
+      <text x="792" y="536" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">jsonb</text>
+      <text x="488" y="558" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">version_no</text>
+      <text x="792" y="558" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">integer</text>
+
+      <!-- ROW 2, COL 3: classification_results (IMAGE CLASSIFICATION TABLE!) -->
+      <rect x="896" y="400" width="336" height="168" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-dasharray="5 4"/>
+      <line x1="896" x2="1232" y1="448" y2="448" stroke="#bfc0c0"/>
+      <text x="912" y="419" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="10" font-weight="600">TASK 3 · CLASSIFICATION</text>
+      <text x="912" y="439" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="600">classification_results</text>
+      <text x="912" y="470" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12"># id</text>
+      <text x="1216" y="470" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">uuid · pk</text>
+      <text x="912" y="492" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">→ ai_run_id</text>
+      <text x="1216" y="492" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">uuid · uq</text>
+      <text x="912" y="514" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">predicted_class</text>
+      <text x="1216" y="514" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">text</text>
+      <text x="912" y="536" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">confidence_score</text>
+      <text x="1216" y="536" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">numeric(5,4)</text>
+      <text x="912" y="558" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">class_probabilities</text>
+      <text x="1216" y="558" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">jsonb</text>
+
+      <!-- ROW 3, COL 1: storage_artifacts -->
+      <rect x="48" y="624" width="336" height="168" rx="6" fill="#ffffff" stroke="#bfc0c0"/>
+      <line x1="48" x2="384" y1="672" y2="672" stroke="#bfc0c0"/>
+      <text x="64" y="643" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="10" font-weight="600">ENTITY · GENERATED VOLUMES</text>
+      <text x="64" y="663" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="600">storage_artifacts</text>
+      <text x="64" y="694" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12"># id</text>
+      <text x="368" y="694" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">uuid · pk</text>
+      <text x="64" y="716" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">→ study_id</text>
+      <text x="368" y="716" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">uuid · fk</text>
+      <text x="64" y="738" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">artifact_kind</text>
+      <text x="368" y="738" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">synth | mask</text>
+      <text x="64" y="760" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">storage_key</text>
+      <text x="368" y="760" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">text · uq</text>
+      <text x="64" y="782" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">sha256_checksum</text>
+      <text x="368" y="782" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">char(64)</text>
+
+      <!-- ROW 3, COL 2: ai_review_events (FOCAL 2 - HUMAN GATE) -->
+      <rect x="472" y="624" width="336" height="168" rx="6" fill="#fcf0eb" stroke="#bf4520"/>
+      <line x1="472" x2="808" y1="672" y2="672" stroke="#bf4520"/>
+      <text x="488" y="643" fill="#bf4520" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="10" font-weight="600">ENTITY · CLINICIAN REVIEW GATE</text>
+      <text x="488" y="663" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="600">ai_review_events</text>
+      <text x="488" y="694" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12"># id</text>
+      <text x="792" y="694" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">uuid · pk</text>
+      <text x="488" y="716" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">→ target_result_id</text>
+      <text x="792" y="716" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">uuid · fk</text>
+      <text x="488" y="738" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">target_kind</text>
+      <text x="792" y="738" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">synth | seg | cls</text>
+      <text x="488" y="760" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">decision</text>
+      <text x="792" y="760" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">accept | reject</text>
+      <text x="488" y="782" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">artifact_or_rationale</text>
+      <text x="792" y="782" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">text?</text>
+
+      <!-- ROW 3, COL 3: report_result_citations -->
+      <rect x="896" y="624" width="336" height="168" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-dasharray="5 4"/>
+      <line x1="896" x2="1232" y1="672" y2="672" stroke="#bfc0c0"/>
+      <text x="912" y="643" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="10" font-weight="600">JOIN · ACCEPTED AI CITATIONS</text>
+      <text x="912" y="663" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="600">report_result_citations</text>
+      <text x="912" y="694" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12"># id</text>
+      <text x="1216" y="694" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">uuid · pk</text>
+      <text x="912" y="716" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">→ report_id</text>
+      <text x="1216" y="716" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">uuid · fk</text>
+      <text x="912" y="738" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">→ accepted_review_id</text>
+      <text x="1216" y="738" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">uuid · fk</text>
+      <text x="912" y="760" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">task_kind</text>
+      <text x="1216" y="760" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">synth | seg | cls</text>
+      <text x="912" y="782" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12">cited_at</text>
+      <text x="1216" y="782" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="12" text-anchor="end">timestamptz</text>
+
+      <!-- Legend & Footer -->
+      <line x1="48" x2="1232" y1="812" y2="812" stroke="#bfc0c0"/>
+      <rect x="48" y="823" width="16" height="12" rx="2" fill="#fcf0eb" stroke="#bf4520"/>
+      <text x="72" y="834" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="13">Focal run / human review gate</text>
+      <rect x="284" y="823" width="16" height="12" rx="2" fill="#ffffff" stroke="#bfc0c0"/>
+      <text x="308" y="834" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="13">Core table</text>
+      <rect x="404" y="823" width="16" height="12" rx="2" fill="#ffffff" stroke="#4f5d75" stroke-dasharray="4 3"/>
+      <text x="428" y="834" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="13">Synthesis / class / citation</text>
+      <text x="632" y="834" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="13">Synthetic volumes keep is_synthetic_badge = true; rejected outputs are withheld.</text>
+
+      <line x1="48" x2="1232" y1="848" y2="848" stroke="#bfc0c0"/>
+      <text x="48" y="868" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="13">SYSTEM DESIGN · VIEW 24 / 25</text>
+      </svg>

@@ -132,14 +132,20 @@
 
 ![Image segmentation activity](diagrams/22-image-segmentation-activity.svg)
 
-## Core clinical, imaging and reporting ERD
+## Encounter, CT/MRI series and reporting ERD
 
 [Open standalone diagram](diagrams/23-core-clinical-erd.html)
 
-![Core clinical, imaging and reporting ERD](diagrams/23-core-clinical-erd.svg)
+![Encounter, CT/MRI series and reporting ERD](diagrams/23-core-clinical-erd.svg)
 
-## Access, consultation scribe and pharmacy ERD
+## Synthesis, classification & segmentation ERD
 
-[Open standalone diagram](diagrams/24-extensions-and-governance-erd.html)
+[Open standalone diagram](diagrams/24-ai-imaging-tasks-erd.html)
 
-![Access, consultation scribe and pharmacy ERD](diagrams/24-extensions-and-governance-erd.svg)
+![Synthesis, classification & segmentation ERD](diagrams/24-ai-imaging-tasks-erd.svg)
+
+## AI conversation, consultation & pharmacy ERD
+
+[Open standalone diagram](diagrams/25-consultation-and-access-erd.html)
+
+![AI conversation, consultation & pharmacy ERD](diagrams/25-consultation-and-access-erd.svg)

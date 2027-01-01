@@ -7,8 +7,8 @@ try{
  page.on('pageerror',error=>errors.push(String(error)));
  await page.route('**/*',r=>r.request().url().startsWith('file:')?r.continue():r.abort());
  await page.goto(pathToFileURL(path.resolve('docs/design/index.html')).href);
- if(await page.locator('.board').count()!==24)throw Error('Expected 24 boards');
- for(let i=0;i<24;i++){
+ if(await page.locator('.board').count()!==25)throw Error('Expected 25 boards');
+ for(let i=0;i<25;i++){
   await page.locator(`.nav-item[data-page="${i}"]`).click();
   const board=page.locator(`.board[data-board="${i}"]`);if(!await board.isVisible())throw Error('Navigation failed');
  }
@@ -24,7 +24,7 @@ try{
  if(!(await page.locator('#board-title').innerText()).toLowerCase().includes('architecture'))throw Error('Tablet selection failed');
  await page.screenshot({path:'test-results/design-book-tablet.png',fullPage:true});
  if(errors.length)throw Error(errors.join('\n'));
- const result={status:'passed',boards:24,external_network:'blocked',checks:['all 24 navigation entries','next button','keyboard arrows','zoom and fit','search filter','tablet selector'],browser_errors:errors};
+ const result={status:'passed',boards:25,external_network:'blocked',checks:['all 25 navigation entries','next button','keyboard arrows','zoom and fit','search filter','tablet selector'],browser_errors:errors};
  console.log(JSON.stringify(result));
 }finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exit(1)});
