@@ -1,8 +1,8 @@
 # System design — Unified Editorial Diagram Suite
 
-All fifteen system design views share one editorial visual system (`Instrument Serif`, `Geist`, `Geist Mono` on warm `#f5f5f5` paper, solid cards for built/concrete components, dashed cards for planned architecture, and coral focal boundaries for clinical safety invariants).
+All nineteen system design views share one editorial visual system (`Instrument Serif`, `Geist`, `Geist Mono` on warm `#f5f5f5` paper, solid cards for built/concrete components, dashed cards for planned architecture, and coral focal boundaries for clinical safety invariants).
 
-Every view is available as self-contained interactive **HTML** (inline accessible SVG), crisp `@2x` **PNG** for GitHub preview and slides, standalone **SVG**, and inside the compiled **[Unified System Design Book (PDF)](System_Design_2026-12-16.pdf)**.
+The original fifteen views are available as self-contained interactive **HTML** (inline accessible SVG), crisp `@2x` **PNG** for GitHub preview and slides, standalone **SVG**, and inside the compiled **[Unified System Design Book (PDF)](System_Design_2026-12-16.pdf)**.
 
 ---
 
@@ -35,6 +35,13 @@ Every view is available as self-contained interactive **HTML** (inline accessibl
 - **[15 Outbox replay, atomic claims and recovery](diagrams/15-failure-and-recovery.html)** ([PNG](diagrams/15-failure-and-recovery.png) · [SVG](diagrams/15-failure-and-recovery.svg)) — Four execution invariants paired with deterministic recovery from Redis outages, duplicate queue deliveries, worker crashes, and late reruns.
 
 ---
+
+## Additional activity diagrams
+
+- [Study admission activity](diagrams/16-study-admission-activity.svg)
+- [Worker publication activity](diagrams/17-worker-publication-activity.svg)
+- [Report release activity](diagrams/18-report-release-activity.svg)
+- [Consultation note activity](diagrams/19-consultation-note-activity.svg)
 
 ## Requirement Coverage Matrix
 

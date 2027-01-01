@@ -89,3 +89,27 @@
 [Open standalone diagram](diagrams/15-failure-and-recovery.html)
 
 ![Outbox replay, atomic claims and recovery](diagrams/15-failure-and-recovery.svg)
+
+## Study admission activity
+
+[Open standalone diagram](diagrams/16-study-admission-activity.html)
+
+![Study admission activity](diagrams/16-study-admission-activity.svg)
+
+## Inference and result publication activity
+
+[Open standalone diagram](diagrams/17-worker-publication-activity.html)
+
+![Inference and result publication activity](diagrams/17-worker-publication-activity.svg)
+
+## Report review and release activity
+
+[Open standalone diagram](diagrams/18-report-release-activity.html)
+
+![Report review and release activity](diagrams/18-report-release-activity.svg)
+
+## Consultation note approval activity
+
+[Open standalone diagram](diagrams/19-consultation-note-activity.html)
+
+![Consultation note approval activity](diagrams/19-consultation-note-activity.svg)
