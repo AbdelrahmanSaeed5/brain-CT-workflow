@@ -3,8 +3,8 @@
 **Editorial Architecture Suite (15 Unified Views — HTML / PNG / SVG / PDF):**
 - **Foundation & Pipelines:** [01 System Architecture](design/diagrams/01-system-architecture.html) · [02 Imaging & Review Pipeline](design/diagrams/02-imaging-pipeline.html) · [03 Core Provenance](design/diagrams/03-data-model.html) · [10 CT & MRI Intake](design/diagrams/10-ct-and-mri-intake.html) · [11 Dataset Pairing & Evaluation](design/diagrams/11-dataset-pairing-and-evaluation.html)
 - **Clinical Behavior & UML:** [04 Doctor–Radiology Activity](design/diagrams/04-doctor-radiology-activity.html) · [05 Analysis Sequence](design/diagrams/05-ct-analysis-sequence.html) · [06 Report Approval Sequence](design/diagrams/06-report-approval-sequence.html) · [07 Role Capabilities](design/diagrams/07-ct-use-cases.html) · [08 State Machines](design/diagrams/08-ct-state-machines.html) · [09 Domain Class Model](design/diagrams/09-ct-domain-class-model.html)
-- **Extensions & Operations:** [12 Arabic Consultation Scribe](design/diagrams/12-consultation-scribe-workflow.html) · [13 Full 23-Table Schema](design/diagrams/13-full-database-ownership.html) · [14 Deployment & Security Zones](design/diagrams/14-deployment-and-security.html) · [15 Outbox & Failure Recovery](design/diagrams/15-failure-and-recovery.html)
-- **Compiled Books & Specs:** [Unified System Design Book (PDF)](design/System_Design_2026-12-16.pdf) · [Diagram Index](design/README.md) · [CT Datasets](ct-datasets.md) · [ADR 0005: Dual-Modality CT & MRI](decisions/0005-dual-modality-ct-and-mri.md)
+- **Extensions, ERD & Operations:** [12 Arabic Consultation Scribe](design/diagrams/12-consultation-scribe-workflow.html) · [13 Full 23-Table Map](design/diagrams/13-full-database-ownership.html) · [23 Core Clinical ERD](design/diagrams/23-core-clinical-erd.html) · [24 Access, Scribe & Pharmacy ERD](design/diagrams/24-extensions-and-governance-erd.html) · [14 Deployment & Security Zones](design/diagrams/14-deployment-and-security.html) · [15 Outbox & Failure Recovery](design/diagrams/15-failure-and-recovery.html)
+- **Compiled Books & Specs:** [Database ERD Spec](design/database-erd.md) · [Unified System Design Book (PDF)](design/System_Design_2026-12-16.pdf) · [Diagram Index](design/README.md) · [CT Datasets](ct-datasets.md) · [ADR 0005: Dual-Modality CT & MRI](decisions/0005-dual-modality-ct-and-mri.md)
 
 **Graduation project architecture for supervisor review**
 
@@ -41,6 +41,10 @@ The local FastAPI, SQLite and NiiVue prototype demonstrates a fictional encounte
 ## 2. Shared data and ownership
 
 ![13 — Complete relational schema and extensions (23 PostgreSQL tables)](design/diagrams/13-full-database-ownership.png)
+
+![23 — Core clinical, imaging and reporting ERD](design/diagrams/23-core-clinical-erd.png)
+
+![24 — Access, consultation scribe and pharmacy ERD](design/diagrams/24-extensions-and-governance-erd.png)
 
 ![09 — Domain class model](design/diagrams/09-ct-domain-class-model.png)
 

@@ -1,8 +1,8 @@
 # System design — Unified Editorial Diagram Suite
 
-All twenty-two system design views share one editorial visual system (`Instrument Serif`, `Geist`, `Geist Mono` on warm `#f5f5f5` paper, solid cards for built/concrete components, dashed cards for planned architecture, and coral focal boundaries for clinical safety invariants).
+All twenty-four system design views share one editorial visual system (`Instrument Serif`, `Geist`, `Geist Mono` on warm `#f5f5f5` paper, solid cards for built/concrete components, dashed cards for planned architecture, and coral focal boundaries for clinical safety invariants).
 
-The original fifteen views are available as self-contained interactive **HTML** (inline accessible SVG), crisp `@2x` **PNG** for GitHub preview and slides, standalone **SVG**, and inside the compiled **[Unified System Design Book (PDF)](System_Design_2026-12-16.pdf)**.
+Every view is available as self-contained interactive **HTML** (inline accessible SVG), crisp `@2x` **PNG** for GitHub preview and slides, standalone **SVG**, and inside the compiled **[Unified System Design Book (PDF)](System_Design_2026-12-16.pdf)**.
 
 ---
 
@@ -31,6 +31,8 @@ The original fifteen views are available as self-contained interactive **HTML** 
 
 - **[12 Optional Egyptian-Arabic consultation scribe](diagrams/12-consultation-scribe-workflow.html)** ([PNG](diagrams/12-consultation-scribe-workflow.png) · [SVG](diagrams/12-consultation-scribe-workflow.svg)) — Consented bilingual speech capture, timestamped utterance segments, evidence-linked English clinical field extraction, manual fallback, and mandatory doctor edit/approval.
 - **[13 Complete relational schema and extensions (23 tables)](diagrams/13-full-database-ownership.html)** ([PNG](diagrams/13-full-database-ownership.png) · [SVG](diagrams/13-full-database-ownership.svg)) — Full PostgreSQL schema grouped into 8 bounded ownership domains around `encounters`, including auth, outbox, optional scribe, and deferred pharmacy (`prescriptions`, `prescription_items`, `dispense_events`).
+- **[23 Core clinical, imaging and reporting ERD](diagrams/23-core-clinical-erd.html)** ([PNG](diagrams/23-core-clinical-erd.png) · [SVG](diagrams/23-core-clinical-erd.svg)) — Detailed entity-relationship diagram with `#` PKs, `→` FKs, SQL column types, and cardinalities across `patients`, `encounters`, `imaging_requests`, `imaging_studies`, `storage_artifacts`, `ai_runs` (`synth | cls | seg`), `segmentation_versions`, `review_events`, and `radiology_reports`.
+- **[24 Access, consultation scribe and pharmacy ERD](diagrams/24-extensions-and-governance-erd.html)** ([PNG](diagrams/24-extensions-and-governance-erd.png) · [SVG](diagrams/24-extensions-and-governance-erd.svg)) — Companion entity-relationship diagram covering `users`, `encounter_assignments`, `report_acknowledgments`, `consultation_sessions`, `transcript_segments`, `encounter_note_revisions`, `prescriptions`, and `dispense_events` (see [`database-erd.md`](database-erd.md)).
 - **[14 Deployment zones and security boundaries](diagrams/14-deployment-and-security.html)** ([PNG](diagrams/14-deployment-and-security.png) · [SVG](diagrams/14-deployment-and-security.svg)) — Client/Edge TLS ingress, FastAPI encounter-ACL policy host, and isolated private data & Linux GPU compute network.
 - **[15 Outbox replay, atomic claims and recovery](diagrams/15-failure-and-recovery.html)** ([PNG](diagrams/15-failure-and-recovery.png) · [SVG](diagrams/15-failure-and-recovery.svg)) — Four execution invariants paired with deterministic recovery from Redis outages, duplicate queue deliveries, worker crashes, and late reruns.
 
@@ -92,10 +94,15 @@ The original fifteen views are available as self-contained interactive **HTML** 
 
 ![15 Outbox replay, atomic claims and recovery](diagrams/15-failure-and-recovery.png)
 
+![23 Core clinical, imaging and reporting ERD](diagrams/23-core-clinical-erd.png)
+
+![24 Access, consultation scribe and pharmacy ERD](diagrams/24-extensions-and-governance-erd.png)
+
 ---
 
 ## Editable & Historical Sources
 
+- **Database ERD Specification:** [Full PostgreSQL Entity-Relationship Specification (`database-erd.md`)](database-erd.md)
 - **Compiled Vector Books:** [Unified System Design Book (`System_Design_2026-12-16.pdf`)](System_Design_2026-12-16.pdf) · [Technical Architecture Copy (`CT-System-Architecture.pdf`)](CT-System-Architecture.pdf)
 - **Editable Source:** [CT-System-Architecture.drawio](CT-System-Architecture.drawio)
 - **Editorial atlas:** [Browse all diagrams](index.html) · [Markdown gallery](atlas.md)

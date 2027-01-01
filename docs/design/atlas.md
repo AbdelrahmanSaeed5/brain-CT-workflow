@@ -131,3 +131,15 @@
 [Open standalone diagram](diagrams/22-image-segmentation-activity.html)
 
 ![Image segmentation activity](diagrams/22-image-segmentation-activity.svg)
+
+## Core clinical, imaging and reporting ERD
+
+[Open standalone diagram](diagrams/23-core-clinical-erd.html)
+
+![Core clinical, imaging and reporting ERD](diagrams/23-core-clinical-erd.svg)
+
+## Access, consultation scribe and pharmacy ERD
+
+[Open standalone diagram](diagrams/24-extensions-and-governance-erd.html)
+
+![Access, consultation scribe and pharmacy ERD](diagrams/24-extensions-and-governance-erd.svg)

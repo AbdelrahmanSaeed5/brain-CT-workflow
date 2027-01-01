@@ -13,7 +13,7 @@ The four-person team is developing the imaging and consultation workflows descri
 ## Quick Navigation
 
 - **Proposals & Scope:** [CT Proposal](docs/proposal.md) · [MRI Archive Proposal](docs/proposal-mri-archive.md) · [Scope](docs/scope.md) · [Requirements](docs/requirements.md)
-- **System Design:** [System Architecture](docs/architecture.md) · [22-View Editorial Diagram Suite](docs/design/README.md) · [Unified System Design Book (PDF)](docs/design/System_Design_2026-12-16.pdf) · [Editable CT draw.io](docs/design/CT-System-Architecture.drawio)
+- **System Design:** [System Architecture](docs/architecture.md) · [Database ERD](docs/design/database-erd.md) · [24-View Editorial Diagram Suite](docs/design/README.md) · [Unified System Design Book (PDF)](docs/design/System_Design_2026-12-16.pdf) · [Editable CT draw.io](docs/design/CT-System-Architecture.drawio)
 - **Data & Evaluation:** [CT Datasets](docs/ct-datasets.md) · [CT Data Plan](docs/data-plan.md) · [MRI Data Record](docs/data-plan-mri-archive.md) · [Evaluation Plan](docs/evaluation-plan.md)
 - **Delivery & Defense:** [First-Month Plan](docs/first-month-plan.md) · [Backlog](docs/backlog.md) · [Local Demo Guide](docs/demo-guide.md) · [Defense Q&A (EN)](docs/supervisor-questions.md) · [Defense Q&A (AR)](docs/supervisor-questions-ar.md) · [ADRs](docs/decisions/README.md)
 
@@ -29,7 +29,7 @@ Our platform connects the referring doctor and the radiology reviewer around one
 
 ![CT and MRI intake and preprocessing](docs/design/diagrams/10-ct-and-mri-intake.png)
 
-> **Full 22-view editorial diagram deck:** Browse every architecture, swimlane, sequence, state-machine, database, Arabic scribe, deployment, and recovery diagram in [`docs/design/README.md`](docs/design/README.md) or open the unified vector [`System_Design_2026-12-16.pdf`](docs/design/System_Design_2026-12-16.pdf).
+> **Full 24-view editorial diagram deck:** Browse every architecture, ERD, swimlane, sequence, state-machine, Arabic scribe, deployment, and recovery diagram in [`docs/design/README.md`](docs/design/README.md) or open the unified vector [`System_Design_2026-12-16.pdf`](docs/design/System_Design_2026-12-16.pdf).
 
 ### Review and processing rules
 - **Clinical review:** Model completion never implies clinical approval. Mask acceptance and report approval are separate, append-only decisions.
@@ -60,7 +60,9 @@ CT and MRI studies have separate input requirements and share the viewer and rev
 
 ![System architecture — built local demonstrator and planned clinical platform](docs/design/diagrams/01-system-architecture.png)
 
-![Complete relational schema and extensions — 23 normalized PostgreSQL tables](docs/design/diagrams/13-full-database-ownership.png)
+![Core clinical, imaging and reporting ERD](docs/design/diagrams/23-core-clinical-erd.png)
+
+![Access, consultation scribe and pharmacy ERD](docs/design/diagrams/24-extensions-and-governance-erd.png)
 
 ![Optional Egyptian-Arabic consultation scribe workflow](docs/design/diagrams/12-consultation-scribe-workflow.png)
 
@@ -93,7 +95,7 @@ Patient → Encounter → ImagingRequest → ImagingStudy → AIRun → Segmenta
 |---|---|---|
 | **Workflow & Viewer Demo** | Runnable local FastAPI + SQLite + NiiVue slice (`demo/`), 5 unit tests & headless WebGL browser check | Port into authenticated React/TypeScript + PostgreSQL services |
 | **MRI Pipeline** | 484 MSD cases checksum/geometry-verified; 4-sequence viewer & `WT/TC/ET` mL math tested (`BRATS_087`) | Run pinned 4-channel MONAI inference & record GPU runtime/VRAM |
-| **CT Pipeline** | 22-view editorial architecture suite, HU/DICOM intake contract & open dataset shortlist (`CFB-GBM`, `RFUds v2`) | Verify first paired CT–GTV case in 3D Slicer & train 1-channel baseline |
+| **CT Pipeline** | 24-view editorial architecture & ERD suite, HU/DICOM intake contract & open dataset shortlist (`CFB-GBM`, `RFUds v2`) | Verify first paired CT–GTV case in 3D Slicer & train 1-channel baseline |
 | **Consultation Scribe** | Proposed event sequence, schema & Egyptian-Arabic/English note-drafting scope documented | Optional post-core prototype using scripted fictional dialogues |
 
 ---
