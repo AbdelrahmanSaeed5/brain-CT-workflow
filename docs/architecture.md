@@ -8,13 +8,15 @@
 
 **Graduation project architecture for supervisor review**
 
+The [expanded proposal](proposal.md) maps image synthesis, classification, segmentation and consultation reporting to their inputs, outputs and review responsibilities.
+
 ![01 — Local MRI demo architecture and planned clinical services](design/diagrams/01-system-architecture.png)
 
 ![02 — Built MRI reference-mask workflow and planned CT and MRI model pipelines](design/diagrams/02-imaging-pipeline.png)
 
 ![03 — Built SQLite session storage and planned relational provenance](design/diagrams/03-data-model.png)
 
-The planned system gives the referring doctor and radiology team one encounter through which they can document a consultation, request brain imaging, review an AI result and exchange an approved report. The proposed imaging pipelines analyze supported CT or MRI studies independently. The optional consultation assistant would turn consented speech into an evidence-linked draft note.
+The planned system gives the referring doctor and radiology team one encounter through which they can document a consultation, request brain imaging, review an AI result and exchange an approved report. The proposed imaging pipelines analyze supported CT or MRI studies independently. The planned consultation assistant would turn consented speech into an evidence-linked draft note.
 
 The local FastAPI, SQLite and NiiVue prototype demonstrates a fictional encounter, MRI reference-mask review and report approval using the supplied `BRATS_087` annotation. CT intake, CT and MRI model inference, production authentication and live consultation processing are planned. The technical sections below describe the proposed CT system. Its first experiment uses one 3D planning head CT volume and a single tumor foreground whose exact definition, CT protocol, dataset and model must be agreed together. Dose calculation and treatment delivery are outside the project scope.
 

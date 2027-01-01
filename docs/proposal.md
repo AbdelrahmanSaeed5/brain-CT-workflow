@@ -1,19 +1,30 @@
-# AI-Assisted Brain Tumor Segmentation on CT
+# AI-assisted brain imaging and consultation reporting
 
-This graduation project will build a research prototype that segments a defined
-intracranial tumor target in a supported 3D head CT series. The proposed initial setting
-is radiotherapy planning CT, with a reviewer inspecting the contour and a referring
-doctor receiving the approved report in the original encounter.
+The proposed research prototype brings two kinds of evidence into a patient encounter. On the imaging side, the team plans image synthesis, classification and segmentation for defined brain imaging tasks. On the consultation side, a model listens to a consented doctor–patient conversation and drafts a report for the doctor. The doctor uses the reviewed history alongside the radiology findings when assessing the patient.
 
-## Problem and contribution
+![Encounter context and the two reviewed reports](proposal/system-context.svg)
 
-The project links the source scan, model result, review and approved report so the
-clinical team can trace exactly which output was considered. The assessed contribution
-combines a CT-specific imaging pipeline, a controlled model evaluation and a working
-human review workflow. The scope covers a research software prototype. Treatment
-selection, dose calculation, machine integration and delivery are excluded.
+## Imaging research tasks
 
-## Research question
+![Model inputs, outputs and review for synthesis, classification and segmentation](proposal/imaging-tasks.svg)
+
+| Task | Proposed experiment and evidence |
+| --- | --- |
+| Image synthesis | Specify what images the model receives and what it should generate. Select a suitable reference and assess fidelity and anatomical artifacts on held-out patients. Keep generated images identifiable throughout review. |
+| Image classification | Define the prediction unit, classes and source of reference labels before training. Report patient-level split membership, class counts, a confusion matrix and per-class recall on the reserved set. |
+| Tumor segmentation | Compare the predicted mask with the verified reference on the source grid. Report Dice, HD95 and volume error for the selected cohort. The initial CT experiment is described below. |
+
+The synthesis direction, classification labels and any dependency between the three models are open design decisions.
+
+## Consultation report and diagnostic support
+
+![Conversation capture, extraction and doctor approval](proposal/consultation-evidence.svg)
+
+With consent, capture the conversation and transcribe finalized speech segments. Draft the presenting complaint, symptom timeline, relevant patient-reported history, medications, allergies and the doctor's stated assessment or plan. Link each extracted fact to its transcript evidence. Preserve negation and uncertainty, and mark missing information for clarification. The doctor checks the draft, corrects it and approves the consultation report in the same encounter as the reviewed imaging findings.
+
+Start with scripted fictional conversations. Compare drafts with clinician-reviewed reference notes for omitted history, unsupported additions, incorrect speaker attribution and lost negation. Track the corrections needed before approval. The doctor owns the diagnostic assessment.
+
+## Initial segmentation experiment
 
 How well can a reproducible CT-only segmentation model recover a specified reference
 tumor target within the agreed planning CT cohort? Start with a binary foreground and

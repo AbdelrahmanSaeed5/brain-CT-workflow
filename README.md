@@ -1,6 +1,6 @@
 # Brain Tumor Imaging Workflow
 
-**AI-assisted 3D brain tumor segmentation across CT and MRI, integrated into a traceable doctor–radiologist clinical workflow.**
+**A proposed CT/MRI research system for image synthesis, classification and segmentation, with a consultation assistant that drafts an evidence-linked report from doctor–patient dialogue.**
 
 [![Documentation and demo checks](https://github.com/AbdelrahmanSaeed5/brain-CT-workflow/actions/workflows/checks.yml/badge.svg)](https://github.com/AbdelrahmanSaeed5/brain-CT-workflow/actions/workflows/checks.yml)
 

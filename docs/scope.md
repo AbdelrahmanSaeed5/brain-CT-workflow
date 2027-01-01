@@ -1,6 +1,6 @@
 # Project scope
 
-The primary task is **brain tumor segmentation on CT**. The referring doctor and
+The first imaging experiment is **brain tumor segmentation on CT**. The referring doctor and
 radiology reviewer work through a simulated clinic-to-radiology encounter. Start with
 one supported planning head CT acquisition and one versioned tumor foreground derived
 from a verified reference. Confirm whether the initial GTV definition includes a
@@ -11,8 +11,8 @@ postoperative cavity before the first experiment.
 - Assigned reviewer, immutable result version, explicit acceptance or rejection,
   approved report and doctor acknowledgment.
 - Role and encounter authorization for record and file access.
-- Optional consultation note prototype using consented fictional dialogue.
+- Image synthesis and classification with task-specific references and clinician review.
+- Consultation reports drafted from consented dialogue to support history review and diagnostic assessment.
 
-Patient-facing services, platform integrations, diagnostic screening, generalized
-tumor classification and radiotherapy hardware, dose or treatment delivery are outside
+Patient-facing services, platform integrations, population screening and radiotherapy hardware, dose or treatment delivery are outside
 this graduation prototype. See the [proposal](proposal.md) and [CT intake design](architecture.md).
