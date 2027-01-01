@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 670" role="img" aria-labelledby="title"><title id="title">What counts as evidence</title><rect width="100%" height="100%" fill="#f5f5f5"/>
+<rect x="24" y="12" width="1052" height="60" fill="#f5f5f5"/>
+<text x="36" y="52.24" font-family="Arial,sans-serif" font-size="32" font-weight="700" fill="#2d3142">What counts as evidence</text>
+<rect x="24" y="80" width="255" height="40" fill="#e8ded8"/>
+<text x="36" y="105.12" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#2d3142">Research task</text>
+<rect x="24" y="124" width="255" height="102" fill="#ececec"/>
+<text x="36" y="180.44" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#2d3142">Image synthesis</text>
+<rect x="24" y="230" width="255" height="102" fill="#ececec"/>
+<text x="36" y="286.44" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#2d3142">Classification</text>
+<rect x="24" y="336" width="255" height="102" fill="#ececec"/>
+<text x="36" y="392.44" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#2d3142">Segmentation</text>
+<rect x="24" y="442" width="255" height="102" fill="#ececec"/>
+<text x="36" y="498.44" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#2d3142">Consultation reporting</text>
+<rect x="24" y="548" width="255" height="102" fill="#ececec"/>
+<text x="36" y="604.44" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#2d3142">Software workflow</text>
+<rect x="283" y="80" width="365" height="40" fill="#e8ded8"/>
+<text x="295" y="105.12" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#2d3142">Reference</text>
+<rect x="283" y="124" width="365" height="102" fill="#ececec"/>
+<text x="295" y="169.44" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#2d3142">Specify source and target images</text>
+<text x="295" y="191.44" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#2d3142">before selecting the cohort.</text>
+<rect x="283" y="230" width="365" height="102" fill="#ececec"/>
+<text x="295" y="275.44" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#2d3142">Agree on the unit of prediction and</text>
+<text x="295" y="297.44" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#2d3142">reference class labels.</text>
+<rect x="283" y="336" width="365" height="102" fill="#ececec"/>
+<text x="295" y="381.44" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#2d3142">Verify the contour on the source</text>
+<text x="295" y="403.44" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#2d3142">grid in three planes.</text>
+<rect x="283" y="442" width="365" height="102" fill="#ececec"/>
+<text x="295" y="487.44" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#2d3142">Prepare reviewed notes for scripted</text>
+<text x="295" y="509.44" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#2d3142">conversations.</text>
+<rect x="283" y="548" width="365" height="102" fill="#ececec"/>
+<text x="295" y="582.44" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#2d3142">Define expected outcomes for</text>
+<text x="295" y="604.44" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#2d3142">assigned and unauthorized</text>
+<text x="295" y="626.44" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#2d3142">encounters.</text>
+<rect x="652" y="80" width="424" height="40" fill="#e8ded8"/>
+<text x="664" y="105.12" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#2d3142">Evidence to report</text>
+<rect x="652" y="124" width="424" height="102" fill="#ececec"/>
+<text x="664" y="169.44" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#2d3142">Assess fidelity and anatomical artifacts</text>
+<text x="664" y="191.44" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#2d3142">on held-out patients.</text>
+<rect x="652" y="230" width="424" height="102" fill="#ececec"/>
+<text x="664" y="275.44" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#2d3142">Report class counts, confusion matrix and</text>
+<text x="664" y="297.44" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#2d3142">recall for each class.</text>
+<rect x="652" y="336" width="424" height="102" fill="#ececec"/>
+<text x="664" y="381.44" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#2d3142">Report Dice, HD95 in mm and absolute</text>
+<text x="664" y="403.44" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#2d3142">volume error in mL.</text>
+<rect x="652" y="442" width="424" height="102" fill="#ececec"/>
+<text x="664" y="476.44" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#2d3142">Count missing facts, unsupported</text>
+<text x="664" y="498.44" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#2d3142">additions, speaker errors and lost</text>
+<text x="664" y="520.44" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#2d3142">negation.</text>
+<rect x="652" y="548" width="424" height="102" fill="#ececec"/>
+<text x="664" y="593.44" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#2d3142">Demonstrate review, report acknowledgment</text>
+<text x="664" y="615.44" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#2d3142">and duplicate-job handling.</text>
+</svg>

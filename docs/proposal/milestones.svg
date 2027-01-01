@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 564" role="img" aria-labelledby="title"><title id="title">First-month milestones</title><rect width="100%" height="100%" fill="#f5f5f5"/>
+<rect x="24" y="12" width="1052" height="60" fill="#f5f5f5"/>
+<text x="36" y="52.24" font-family="Arial,sans-serif" font-size="32" font-weight="700" fill="#2d3142">First-month milestones</text>
+<rect x="24" y="80" width="255" height="40" fill="#e8ded8"/>
+<text x="36" y="105.12" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#2d3142">Week</text>
+<rect x="24" y="124" width="255" height="102" fill="#ececec"/>
+<text x="36" y="180.44" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#2d3142">01</text>
+<rect x="24" y="230" width="255" height="102" fill="#ececec"/>
+<text x="36" y="286.44" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#2d3142">02</text>
+<rect x="24" y="336" width="255" height="102" fill="#ececec"/>
+<text x="36" y="392.44" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#2d3142">03</text>
+<rect x="24" y="442" width="255" height="102" fill="#ececec"/>
+<text x="36" y="498.44" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#2d3142">04</text>
+<rect x="283" y="80" width="365" height="40" fill="#e8ded8"/>
+<text x="295" y="105.12" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#2d3142">Deliverable</text>
+<rect x="283" y="124" width="365" height="102" fill="#ececec"/>
+<text x="295" y="180.44" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#2d3142">Select a CT cohort and target</text>
+<rect x="283" y="230" width="365" height="102" fill="#ececec"/>
+<text x="295" y="286.44" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#2d3142">Connect intake to the viewer</text>
+<rect x="283" y="336" width="365" height="102" fill="#ececec"/>
+<text x="295" y="392.44" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#2d3142">Run segmentation and review</text>
+<rect x="283" y="442" width="365" height="102" fill="#ececec"/>
+<text x="295" y="498.44" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#2d3142">Evaluate and hand off</text>
+<rect x="652" y="80" width="424" height="40" fill="#e8ded8"/>
+<text x="664" y="105.12" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#2d3142">Evidence at review</text>
+<rect x="652" y="124" width="424" height="102" fill="#ececec"/>
+<text x="664" y="169.44" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#2d3142">One verified CT and contour pair, overlay</text>
+<text x="664" y="191.44" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#2d3142">and source manifest.</text>
+<rect x="652" y="230" width="424" height="102" fill="#ececec"/>
+<text x="664" y="275.44" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#2d3142">One eligible volume displayed in three</text>
+<text x="664" y="297.44" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#2d3142">planes in the correct encounter.</text>
+<rect x="652" y="336" width="424" height="102" fill="#ececec"/>
+<text x="664" y="381.44" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#2d3142">One inference result with model version,</text>
+<text x="664" y="403.44" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#2d3142">runtime and exact-mask review.</text>
+<rect x="652" y="442" width="424" height="102" fill="#ececec"/>
+<text x="664" y="487.44" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#2d3142">Patient-level split, available baseline</text>
+<text x="664" y="509.44" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#2d3142">results and a failure walkthrough.</text>
+</svg>

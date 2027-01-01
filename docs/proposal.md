@@ -67,3 +67,25 @@ schedule. The existing local MRI demo illustrates the workflow only.
 The four owners cover imaging/architecture, AI and evaluation, backend and data, and
 frontend and workflow. The [work plan](first-month-plan.md) defines the first integration
 gates. The [previous MRI proposal](proposal-mri-archive.md) remains available for history.
+
+## Proposal review figures
+
+![First-month Gantt chart](proposal/first-month-gantt.svg)
+
+![First-month milestones](proposal/milestones.svg)
+
+![Who delivers each part](proposal/work-packages.svg)
+
+![What counts as evidence](proposal/evaluation-evidence.svg)
+
+![What could stop the project](proposal/risks.svg)
+
+The four-week schedule covers the first CT experiment. Dates for synthesis, classification and consultation-model evaluation depend on reference data and supervisor agreement.
+
+[Edit the planning figures and three model activities in draw.io](proposal/proposal-planning.drawio) · [Edit the system architecture](design/CT-System-Architecture.drawio) · [Browse the system diagrams](design/atlas.md)
+
+### Basis for figure selection
+
+The proposal uses a timeline and named handoffs to show how the team will deliver its first experiment. COMSATS asks for a Gantt chart, and a Kansas student proposal shows tasks alongside owners and dates. [COMSATS Lahore](https://lahore.comsats.edu.pk/cs/fyp/index.aspx) · [University of Kansas student example](https://people.eecs.ku.edu/~davidojo/capstone2021/Capstone%202021-2022/Team-13%20-%20Musa/1-Team%2013%20Project%20Proposal%20Report.pdf)
+
+The evaluation and risk figures show what evidence the team needs and what it will do if an assumption fails. Cambridge emphasizes evaluation criteria, while Australian National University asks teams to plan milestones, work packages and risks. [Cambridge project proposals](https://www.cl.cam.ac.uk/teaching/projects/project-proposal.html) · [ANU capstone assessment](https://eng.anu.edu.au/engage/capstone-design-project/information-students/assessment-guide-capstone-project)

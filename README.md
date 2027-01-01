@@ -4,9 +4,7 @@
 
 [![Documentation and demo checks](https://github.com/AbdelrahmanSaeed5/brain-CT-workflow/actions/workflows/checks.yml/badge.svg)](https://github.com/AbdelrahmanSaeed5/brain-CT-workflow/actions/workflows/checks.yml)
 
-A four-member software engineering and artificial intelligence graduation project uniting patient encounters, brain **CT & MRI** study validation, asynchronous 3D tumor segmentation, physical volume measurements (mL), and versioned radiology reporting in one auditable case record.
-
-> **Research prototype notice:** Built for academic research and workflow engineering using de-identified public imaging cohorts and explicitly fictional clinical encounters. Autonomous clinical diagnosis, treatment selection, and radiotherapy dose computation are outside project scope.
+The four-person team is developing the imaging and consultation workflows described in the [proposal](docs/proposal.md). The local demo uses a fictional encounter and a prepared MRI reference mask.
 
 ![Multiplanar NiiVue imaging workspace with reference overlay](docs/evidence/imaging-workspace.png)
 
@@ -33,17 +31,17 @@ Our platform connects the referring doctor and the radiology reviewer around one
 
 > **Full 22-view editorial diagram deck:** Browse every architecture, swimlane, sequence, state-machine, database, Arabic scribe, deployment, and recovery diagram in [`docs/design/README.md`](docs/design/README.md) or open the unified vector [`System_Design_2026-12-16.pdf`](docs/design/System_Design_2026-12-16.pdf).
 
-### Core Engineering Principles
-- **AI suggests, humans decide:** Model completion never implies clinical approval. Mask acceptance and report approval are separate, append-only decisions.
+### Review and processing rules
+- **Clinical review:** Model completion never implies clinical approval. Mask acceptance and report approval are separate, append-only decisions.
 - **Versioned provenance:** Re-running a model or revising a mask creates a new `SegmentationVersion` with SHA-256 hashes; an earlier approval can never silently carry over.
-- **Modality-honest geometry:** Physical volume is computed from verified spatial headers (`voxel_count × |det(affine)| / 1000` mL), never assuming `1 mm³` isotropic voxels.
+- **Volume measurement:** Physical volume is computed from verified spatial headers (`voxel_count × |det(affine)| / 1000` mL), never assuming `1 mm³` isotropic voxels.
 - **Non-blocking inference:** 3D GPU inference is dispatched via a PostgreSQL transactional outbox to Redis/Celery workers so web requests never block.
 
 ---
 
 ## Dual-Modality Imaging Pipelines (CT & MRI)
 
-Rather than forcing every patient to have co-registered CT and MRI at inference time, each study runs through its own validated contract while sharing the same database ownership, NiiVue workspace, and review rules:
+CT and MRI studies have separate input requirements and share the viewer and review workflow.
 
 | Dimension | Brain CT Pipeline | Brain MRI Pipeline |
 |---|---|---|
