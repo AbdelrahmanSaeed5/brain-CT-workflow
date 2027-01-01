@@ -1,5 +1,7 @@
 # AI-assisted brain imaging and consultation reporting
 
+[Standalone Word proposal](proposal/CT-MRI-project-proposal.docx) · [Standalone PDF proposal](proposal/CT-MRI-project-proposal.pdf)
+
 We are building a brain imaging and consultation prototype for referring doctors and radiology reviewers. Radiology will review synthetic images, class predictions and tumor masks from CT or MRI studies. With the patient's consent, the consultation assistant will transcribe the visit and draft a report. The referring doctor checks the patient's history in that draft and uses the approved note and imaging findings in the assessment.
 
 ![Encounter context and the two reviewed reports](proposal/system-context.svg)
