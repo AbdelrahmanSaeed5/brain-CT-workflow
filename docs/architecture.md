@@ -1,18 +1,18 @@
 # Brain Tumor Imaging Workflow — System Architecture
 
 **Editorial Architecture Suite (15 Unified Views — HTML / PNG / SVG / PDF):**
-- **Foundation & Pipelines:** [01 System Architecture](design/editorial/01-system-architecture.html) · [02 Imaging & Review Pipeline](design/editorial/02-imaging-pipeline.html) · [03 Core Provenance](design/editorial/03-data-model.html) · [10 CT & MRI Intake](design/editorial/10-ct-and-mri-intake.html) · [11 Dataset Pairing & Evaluation](design/editorial/11-dataset-pairing-and-evaluation.html)
-- **Clinical Behavior & UML:** [04 Doctor–Radiology Activity](design/editorial/04-doctor-radiology-activity.html) · [05 Analysis Sequence](design/editorial/05-ct-analysis-sequence.html) · [06 Report Approval Sequence](design/editorial/06-report-approval-sequence.html) · [07 Role Capabilities](design/editorial/07-ct-use-cases.html) · [08 State Machines](design/editorial/08-ct-state-machines.html) · [09 Domain Class Model](design/editorial/09-ct-domain-class-model.html)
-- **Extensions & Operations:** [12 Arabic Consultation Scribe](design/editorial/12-consultation-scribe-workflow.html) · [13 Full 23-Table Schema](design/editorial/13-full-database-ownership.html) · [14 Deployment & Security Zones](design/editorial/14-deployment-and-security.html) · [15 Outbox & Failure Recovery](design/editorial/15-failure-and-recovery.html)
+- **Foundation & Pipelines:** [01 System Architecture](design/diagrams/01-system-architecture.html) · [02 Imaging & Review Pipeline](design/diagrams/02-imaging-pipeline.html) · [03 Core Provenance](design/diagrams/03-data-model.html) · [10 CT & MRI Intake](design/diagrams/10-ct-and-mri-intake.html) · [11 Dataset Pairing & Evaluation](design/diagrams/11-dataset-pairing-and-evaluation.html)
+- **Clinical Behavior & UML:** [04 Doctor–Radiology Activity](design/diagrams/04-doctor-radiology-activity.html) · [05 Analysis Sequence](design/diagrams/05-ct-analysis-sequence.html) · [06 Report Approval Sequence](design/diagrams/06-report-approval-sequence.html) · [07 Role Capabilities](design/diagrams/07-ct-use-cases.html) · [08 State Machines](design/diagrams/08-ct-state-machines.html) · [09 Domain Class Model](design/diagrams/09-ct-domain-class-model.html)
+- **Extensions & Operations:** [12 Arabic Consultation Scribe](design/diagrams/12-consultation-scribe-workflow.html) · [13 Full 23-Table Schema](design/diagrams/13-full-database-ownership.html) · [14 Deployment & Security Zones](design/diagrams/14-deployment-and-security.html) · [15 Outbox & Failure Recovery](design/diagrams/15-failure-and-recovery.html)
 - **Compiled Books & Specs:** [Unified System Design Book (PDF)](design/System_Design_2026-12-16.pdf) · [Diagram Index](design/README.md) · [CT Datasets](ct-datasets.md) · [ADR 0005: Dual-Modality CT & MRI](decisions/0005-dual-modality-ct-and-mri.md)
 
 **Graduation project architecture for supervisor review**
 
-![01 — Local MRI demo architecture and planned clinical services](design/editorial/01-system-architecture.png)
+![01 — Local MRI demo architecture and planned clinical services](design/diagrams/01-system-architecture.png)
 
-![02 — Built MRI reference-mask workflow and planned CT and MRI model pipelines](design/editorial/02-imaging-pipeline.png)
+![02 — Built MRI reference-mask workflow and planned CT and MRI model pipelines](design/diagrams/02-imaging-pipeline.png)
 
-![03 — Built SQLite session storage and planned relational provenance](design/editorial/03-data-model.png)
+![03 — Built SQLite session storage and planned relational provenance](design/diagrams/03-data-model.png)
 
 The planned system gives the referring doctor and radiology team one encounter through which they can document a consultation, request brain imaging, review an AI result and exchange an approved report. The proposed imaging pipelines analyze supported CT or MRI studies independently. The optional consultation assistant would turn consented speech into an evidence-linked draft note.
 
@@ -20,9 +20,9 @@ The local FastAPI, SQLite and NiiVue prototype demonstrates a fictional encounte
 
 ## 1. System context and service architecture
 
-![07 — Role capabilities and encounter scope](design/editorial/07-ct-use-cases.png)
+![07 — Role capabilities and encounter scope](design/diagrams/07-ct-use-cases.png)
 
-![14 — Deployment zones and security boundaries](design/editorial/14-deployment-and-security.png)
+![14 — Deployment zones and security boundaries](design/diagrams/14-deployment-and-security.png)
 
 | Component | Responsibility |
 |---|---|
@@ -38,23 +38,23 @@ The local FastAPI, SQLite and NiiVue prototype demonstrates a fictional encounte
 
 ## 2. Shared data and ownership
 
-![13 — Complete relational schema and extensions (23 PostgreSQL tables)](design/editorial/13-full-database-ownership.png)
+![13 — Complete relational schema and extensions (23 PostgreSQL tables)](design/diagrams/13-full-database-ownership.png)
 
-![09 — Domain class model](design/editorial/09-ct-domain-class-model.png)
+![09 — Domain class model](design/diagrams/09-ct-domain-class-model.png)
 
 The API derives the patient through the authorized encounter. A demonstration study retains the research dataset, release and subject ID alongside an explicit simulated association. Each extracted fact references the transcript segment revision that supports it. A report that includes AI output stores the exact segmentation version and the applicable accepted review event. Approval checks that these records belong to the same study. Notes and reports have separate approval records.
 
 ## 3. CT and MRI intake, inference and reporting
 
-![10 — CT and MRI intake and preprocessing](design/editorial/10-ct-and-mri-intake.png)
+![10 — CT and MRI intake and preprocessing](design/diagrams/10-ct-and-mri-intake.png)
 
-![04 — Doctor–radiology encounter activity](design/editorial/04-doctor-radiology-activity.png)
+![04 — Doctor–radiology encounter activity](design/diagrams/04-doctor-radiology-activity.png)
 
-![05 — Asynchronous analysis sequence](design/editorial/05-ct-analysis-sequence.png)
+![05 — Asynchronous analysis sequence](design/diagrams/05-ct-analysis-sequence.png)
 
-![06 — Report approval sequence](design/editorial/06-report-approval-sequence.png)
+![06 — Report approval sequence](design/diagrams/06-report-approval-sequence.png)
 
-![11 — Dataset pairing, patient splits and evaluation](design/editorial/11-dataset-pairing-and-evaluation.png)
+![11 — Dataset pairing, patient splits and evaluation](design/diagrams/11-dataset-pairing-and-evaluation.png)
 
 1. The doctor creates a brain CT request under an assigned encounter. Radiology imports a de-identified DICOM study of a supported type or a prepared 3D NIfTI research volume with a manifest. The reviewer confirms the input series when the study has multiple series.
 2. The backend groups DICOM instances by study and series IDs, checks CT modality and supported acquisition metadata, and validates orientation, slice positions and spacing. For the initial single-frame stack, order slices using their position along the stack normal. Exclude scouts and reject missing, duplicate, inconsistent or unsupported geometry. For NIfTI, validate the 3D geometry and require a manifest giving intensity units, source series provenance and preprocessing. Unknown scan protocol, contrast status or calibration blocks model execution whenever the pinned input contract requires it. A failed import shows the issue and leaves the request available for correction.
@@ -69,7 +69,7 @@ Train against verified tumor masks or one explicitly selected gross tumor volume
 
 ## 4. Live consultation assistant
 
-![12 — Optional Egyptian-Arabic consultation scribe](design/editorial/12-consultation-scribe-workflow.png)
+![12 — Optional Egyptian-Arabic consultation scribe](design/diagrams/12-consultation-scribe-workflow.png)
 
 The proposed assistant extracts documented symptoms, duration, pertinent negatives, relevant history, medications, allergies and the doctor's stated plan. Each fact carries evidence, subject and assertion status such as reported, denied, uncertain or not discussed. Speaker roles remain unknown until established. The transcription can update as speech arrives. Extraction uses finalized segments so unstable partial text does not repeatedly change persisted facts. Edits after approval create a new draft revision.
 
@@ -77,7 +77,7 @@ The MVP uses scripted fictional consultations. The provider, transport details, 
 
 ## 5. Interfaces and states
 
-![08 — Analysis run, mask review and report state machines](design/editorial/08-ct-state-machines.png)
+![08 — Analysis run, mask review and report state machines](design/diagrams/08-ct-state-machines.png)
 
 | Interface | Proposed action |
 |---|---|
@@ -97,7 +97,7 @@ CT job states are dispatch pending, queued, running, completed and failed. Revie
 
 ## 6. Deployment, security and recovery
 
-![15 — Outbox replay, atomic claims and recovery](design/editorial/15-failure-and-recovery.png)
+![15 — Outbox replay, atomic claims and recovery](design/diagrams/15-failure-and-recovery.png)
 
 Deploy one same-origin HTTPS application, a private PostgreSQL database, private artifact storage and a separate Linux inference worker. Keep database and broker ports private. Begin with one measured worker and add capacity after benchmarking. The local demonstration remains a separate development entry point.
 

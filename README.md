@@ -27,9 +27,9 @@ Brain tumor care relies on complementary 3D imaging: **multiparametric MRI** pro
 
 Our platform connects the referring doctor and the radiology reviewer around one shared encounter while routing **Brain CT** and **Brain MRI** studies through dedicated, modality-aware validation and AI pipelines ([ADR 0005](docs/decisions/0005-dual-modality-ct-and-mri.md)):
 
-![Imaging and radiologist review pipeline](docs/design/editorial/02-imaging-pipeline.png)
+![Imaging and radiologist review pipeline](docs/design/diagrams/02-imaging-pipeline.png)
 
-![CT and MRI intake and preprocessing](docs/design/editorial/10-ct-and-mri-intake.png)
+![CT and MRI intake and preprocessing](docs/design/diagrams/10-ct-and-mri-intake.png)
 
 > **Full 15-view editorial diagram deck:** Browse every architecture, swimlane, sequence, state-machine, database, Arabic scribe, deployment, and recovery diagram in [`docs/design/README.md`](docs/design/README.md) or open the unified vector [`System_Design_2026-12-16.pdf`](docs/design/System_Design_2026-12-16.pdf).
 
@@ -60,11 +60,11 @@ Rather than forcing every patient to have co-registered CT and MRI at inference 
 
 ## System Architecture & Data Ownership
 
-![System architecture — built local demonstrator and planned clinical platform](docs/design/editorial/01-system-architecture.png)
+![System architecture — built local demonstrator and planned clinical platform](docs/design/diagrams/01-system-architecture.png)
 
-![Complete relational schema and extensions — 23 normalized PostgreSQL tables](docs/design/editorial/13-full-database-ownership.png)
+![Complete relational schema and extensions — 23 normalized PostgreSQL tables](docs/design/diagrams/13-full-database-ownership.png)
 
-![Optional Egyptian-Arabic consultation scribe workflow](docs/design/editorial/12-consultation-scribe-workflow.png)
+![Optional Egyptian-Arabic consultation scribe workflow](docs/design/diagrams/12-consultation-scribe-workflow.png)
 
 Every clinical record follows a strict server-enforced ownership chain:
 
