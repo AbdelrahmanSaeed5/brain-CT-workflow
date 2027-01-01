@@ -103,7 +103,7 @@
 <path d="M 48 648 H 88" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#d-09-ct-domain-class-model-09-ct-domain-class-model-open)"/>
 <text x="98" y="652" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" fill="#4f5d75" font-weight="400" text-anchor="start">directed association with multiplicity</text>
 <rect x="424" y="640" width="20" height="16" rx="3" fill="#fcf0eb" stroke="#bf4520"/>
-<text x="454" y="652" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" fill="#4f5d75" font-weight="400" text-anchor="start">immutable focal artifact requiring version-specific review</text>
+<text x="454" y="652" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" fill="#4f5d75" font-weight="400" text-anchor="start">each mask version needs its own review</text>
 <text x="48" y="692" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="16" fill="#4f5d75" font-weight="400" text-anchor="start">A report that uses a mask cites its accepted review. A manual report excludes rejected output and its measurements.</text>
 <text x="48" y="714" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="16" fill="#4f5d75" font-weight="400" text-anchor="start">A report links to its owning study. Doctor acknowledgment is a separate record tied to the approved revision.</text>
 <line x1="48" y1="734" x2="1232" y2="734" stroke="#bfc0c0"/>

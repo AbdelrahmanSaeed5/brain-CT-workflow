@@ -9,7 +9,7 @@ We propose a doctor-radiology platform that keeps patient encounters, MRI reques
 ### Current position
 The documentation baseline and an executable local feasibility demo are ready for supervisor review. The demo renders real MRI and supplied reference masks, calculates physical region volumes, and persists a fictional request-to-report handoff. An AI model has not yet been run.
 
-| Area | Evidence today | Next gate |
+| Area | Evidence today | Next check |
 |---|---|---|
 | Data | Verified MSD cohort and image/mask geometry | Freeze patient-level research split |
 | Imaging | Four sequences, three planes, reference overlays and measurements | Independent Slicer comparison |
@@ -102,7 +102,7 @@ Successful software checks establish the tested behavior only. They do not estab
 
 <!-- page -->
 ## 5. AI research and evaluation plan
-The first AI gate is a pinned MONAI inference execution with recorded model/configuration hashes, input order, output encoding, GPU memory and complete-job runtime. The [MONAI brain-tumor tutorial](https://github.com/Project-MONAI/tutorials/blob/main/3d_segmentation/brats_segmentation_3d.ipynb) is an implementation reference, not a substitute for the team's experiment.
+The first model test is to run a fixed MONAI version with recorded model/configuration hashes, input order, output encoding, GPU memory and complete-job runtime. The [MONAI brain-tumor tutorial](https://github.com/Project-MONAI/tutorials/blob/main/3d_segmentation/brats_segmentation_3d.ipynb) is an implementation reference, not a substitute for the team's experiment.
 
 The selected pretrained bundle may expect channels ordered T1c, T1, T2, FLAIR and may save older 0/1/2/4 labels. A tested adapter must map anatomical meanings to MSD. The reference mask must never be an inference input. Predictions and reference annotations must remain distinguishable in files, measurements and the interface.
 

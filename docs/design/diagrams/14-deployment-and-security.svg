@@ -56,7 +56,7 @@
 
       <rect x="376" y="220" width="256" height="124" rx="6" fill="#fcf0eb" stroke="#bf4520" stroke-dasharray="5 4"/>
       <text x="392" y="249" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="18" font-weight="600">FastAPI policy host</text>
-      <text x="392" y="272" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400">Role + encounter ACL gate</text>
+      <text x="392" y="272" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400">Role and encounter check</text>
       <text x="392" y="292" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400">Streams authorized NIfTI</text>
       <text x="392" y="312" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="400">Logs every access event</text>
 

@@ -10,12 +10,12 @@ Neuro-oncology workflows routinely combine **diagnostic multiparametric MRI** (`
 
 Support **both Brain CT and Brain MRI** as distinct, explicitly validated imaging modalities inside one shared encounter-to-report workflow:
 
-1. **Shared clinical backbone:** `Patient → Encounter → ImagingRequest → ImagingStudy → AIRun → SegmentationVersion → RadiologyReport` remains identical across modalities, with `modality` recorded explicitly on the request, study and model contract.
-2. **Separate modality pipelines (no silent cross-modal substitution):**
+1. **Shared encounter records:** `Patient → Encounter → ImagingRequest → ImagingStudy → AIRun → SegmentationVersion → RadiologyReport` remains identical across modalities, with `modality` recorded explicitly on the request, study and model contract.
+2. **Study inputs by modality:**
    - **MRI path:** requires four aligned sequences (`FLAIR, T1w, T1ce, T2w`), channel-order adaptation, and nested `WT / TC / ET` volumetric measurements in mL.
    - **CT path:** requires one validated 3D head CT series in verified Hounsfield Units (`HU`), window/level display presets (without altering stored intensities), and single-target (`GTV`) volumetric measurement in mL.
-3. **Independent models and evaluation:** CT-only and MRI-only models use separate checkpoints, preprocessing contracts and patient-level evaluation splits. Requiring co-registered CT+MRI for every patient at inference time is avoided so either modality works independently.
+3. **Independent models and evaluation:** CT-only and MRI-only models use separate checkpoints, preprocessing contracts and patient-level evaluation splits. Each model can run on its own modality.
 
 ## Consequences
 
-The project preserves its verified MRI dataset and viewer foundation while adding genuine 3D CT intake, HU validation and single-channel CT segmentation—allowing a clean comparative discussion of soft-tissue MRI subregions versus planning-CT tumor targets within one auditable clinical platform.
+The MRI workflow keeps its existing dataset and viewer. The planned CT workflow adds series import, HU validation and single-channel segmentation. Reviewers will see MRI subregions and planning CT contours as distinct outputs.

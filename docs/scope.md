@@ -1,9 +1,7 @@
 # Project scope
 
 The first imaging experiment is **brain tumor segmentation on CT**. The referring doctor and
-radiology reviewer work through a simulated clinic-to-radiology encounter. Start with
-one supported planning head CT acquisition and one versioned tumor foreground derived
-from a verified reference. Confirm whether the initial GTV definition includes a
+radiology reviewer work through a simulated clinic-to-radiology encounter. The first experiment uses one supported type of planning head CT and a binary tumor mask from a verified reference contour. Confirm whether the initial GTV definition includes a
 postoperative cavity before the first experiment.
 
 - Doctor encounter, brain CT request, validated study import and selected series.

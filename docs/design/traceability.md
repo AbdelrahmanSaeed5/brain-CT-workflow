@@ -2,7 +2,7 @@
 
 # Requirement-to-design traceability
 
-This table maps proposed design views to verification gates. It does not mark planned
+This table maps proposed design views to verification checks. It does not mark planned
 capabilities as implemented. Current executable evidence remains in the milestone report.
 
 | Requirement | Design views | Implementation acceptance evidence |

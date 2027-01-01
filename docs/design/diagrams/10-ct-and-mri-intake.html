@@ -31,18 +31,18 @@
     <div class="diagram-container" tabindex="0" role="region" aria-label="Scrollable diagram">
       <svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="10-ct-and-mri-intake-title 10-ct-and-mri-intake-desc">
       <title id="10-ct-and-mri-intake-title">CT and MRI intake and preprocessing</title>
-      <desc id="10-ct-and-mri-intake-desc">CT intake validates slice geometry and Hounsfield Units with a brain display window, while MRI intake verifies four aligned sequences and channel order; both converge on an admission and SHA-256 gate before queueing 3D inference.</desc>
+      <desc id="10-ct-and-mri-intake-desc">CT intake validates slice geometry and Hounsfield Units with a brain display window, while MRI intake verifies four aligned sequences and channel order; both paths validate and hash the input before queuing inference.</desc>
       <defs><marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker></defs>
       <rect width="1280" height="720" fill="#f5f5f5"/>
       <text x="48" y="47" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="14" font-weight="600">BRAIN TUMOR IMAGING WORKFLOW</text>
       <text x="1232" y="47" fill="#4f5d75" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="14" font-weight="600" text-anchor="end">PLANNED INTAKE · 10 / 15</text>
       <text x="48" y="95" fill="#2d3142" font-family="Instrument Serif, Georgia, serif" font-size="42" font-weight="400">CT and MRI intake and preprocessing</text>
-      <text x="48" y="123" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="400">Modality-specific physics and geometry checks feed one admission gate before any model job is created.</text>
+      <text x="48" y="123" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="400">Before queuing a study, check CT intensity and geometry or MRI sequence alignment and order.</text>
       <line x1="48" x2="1232" y1="144" y2="144" stroke="#bfc0c0"/>
 
       <text x="48" y="176" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="14" font-weight="600">CT TRACK  ·  SINGLE-CHANNEL HOUNSFIELD UNIT VOLUME</text>
       <text x="48" y="344" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="14" font-weight="600">MRI TRACK  ·  FOUR CO-REGISTERED SEQUENCES</text>
-      <text x="920" y="176" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="14" font-weight="600">SHARED ADMISSION GATE</text>
+      <text x="920" y="176" fill="#2d3142" font-family="Geist Mono, Consolas, ui-monospace, monospace" font-size="14" font-weight="600">FINAL INPUT CHECK</text>
 
       <path d="M 280 244 H 314" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
       <path d="M 572 244 H 606" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
@@ -89,7 +89,7 @@
       <text x="624" y="435" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="15" font-weight="400">Per-channel z-normalize</text>
 
       <rect x="920" y="196" width="312" height="116" rx="6" fill="#fcf0eb" stroke="#bf4520" stroke-dasharray="5 4"/>
-      <text x="936" y="227" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="19" font-weight="600">Admission &amp; SHA-256 gate</text>
+      <text x="936" y="227" fill="#2d3142" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="19" font-weight="600">Validate and hash input</text>
       <text x="936" y="252" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="15" font-weight="400">Log modality, affine &amp; hashes</text>
       <text x="936" y="273" fill="#4f5d75" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="15" font-weight="400">Reject corrupt or bad geometry</text>
 

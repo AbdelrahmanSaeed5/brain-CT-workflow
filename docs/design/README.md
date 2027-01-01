@@ -1,8 +1,8 @@
-# System design — Unified Editorial Diagram Suite
+# System design — Diagram index
 
-All twenty-four system design views share one editorial visual system (`Instrument Serif`, `Geist`, `Geist Mono` on warm `#f5f5f5` paper, solid cards for built/concrete components, dashed cards for planned architecture, and coral focal boundaries for clinical safety invariants).
+The 24 diagrams cover the imaging models, consultation assistant, clinical workflow and database design.
 
-Every view is available as self-contained interactive **HTML** (inline accessible SVG), crisp `@2x` **PNG** for GitHub preview and slides, standalone **SVG**, and inside the compiled **[Unified System Design Book (PDF)](System_Design_2026-12-16.pdf)**.
+Open the HTML to read a diagram, use the SVG for editing or download the PNG for slides. The [design book](System_Design_2026-12-16.pdf) collects the diagrams in one PDF.
 
 ---
 
@@ -11,7 +11,7 @@ Every view is available as self-contained interactive **HTML** (inline accessibl
 - **[01 System architecture](diagrams/01-system-architecture.html)** ([PNG](diagrams/01-system-architecture.png) · [SVG](diagrams/01-system-architecture.svg)) — Local FastAPI, SQLite, and NiiVue demonstrator today vs. the planned authenticated React/TypeScript, PostgreSQL, Redis/Celery, and PyTorch/MONAI platform.
 - **[02 Imaging and radiologist review](diagrams/02-imaging-pipeline.html)** ([PNG](diagrams/02-imaging-pipeline.png) · [SVG](diagrams/02-imaging-pipeline.svg)) — Working `BRATS_087` reference-mask workflow today vs. independent CT (`GTV`) and 4-sequence MRI (`WT / TC / ET`) inference tracks feeding shared version-specific review.
 - **[03 Encounter data and provenance](diagrams/03-data-model.html)** ([PNG](diagrams/03-data-model.png) · [SVG](diagrams/03-data-model.svg)) — Current single-row SQLite `sessions(id, payload)` table vs. the 7 core relational provenance entities.
-- **[10 CT and MRI intake and preprocessing](diagrams/10-ct-and-mri-intake.html)** ([PNG](diagrams/10-ct-and-mri-intake.png) · [SVG](diagrams/10-ct-and-mri-intake.svg)) — Single-channel CT Hounsfield Unit calibration (`L40 / W80` display window) and 4-sequence MRI geometry/channel checks converging on one SHA-256 admission gate.
+- **[10 CT and MRI intake and preprocessing](diagrams/10-ct-and-mri-intake.html)** ([PNG](diagrams/10-ct-and-mri-intake.png) · [SVG](diagrams/10-ct-and-mri-intake.svg)) — The CT path checks HU calibration and uses an L40 / W80 display window. The MRI path checks geometry and channel order. Both record the input hash.
 - **[11 Dataset pairing, patient splits and evaluation](diagrams/11-dataset-pairing-and-evaluation.html)** ([PNG](diagrams/11-dataset-pairing-and-evaluation.png) · [SVG](diagrams/11-dataset-pairing-and-evaluation.svg)) — Offline 3D Slicer pairing QA across `CFB-GBM`, `RFUds v2`, and `MSD Task01`, quarantine manifest, leakage-free patient splits, and `Dice / HD95 / mL` evaluation before worker model registration.
 
 ---
@@ -34,7 +34,7 @@ Every view is available as self-contained interactive **HTML** (inline accessibl
 - **[23 Core clinical, imaging and reporting ERD](diagrams/23-core-clinical-erd.html)** ([PNG](diagrams/23-core-clinical-erd.png) · [SVG](diagrams/23-core-clinical-erd.svg)) — Detailed entity-relationship diagram with `#` PKs, `→` FKs, SQL column types, and cardinalities across `patients`, `encounters`, `imaging_requests`, `imaging_studies`, `storage_artifacts`, `ai_runs` (`synth | cls | seg`), `segmentation_versions`, `review_events`, and `radiology_reports`.
 - **[24 Access, consultation scribe and pharmacy ERD](diagrams/24-extensions-and-governance-erd.html)** ([PNG](diagrams/24-extensions-and-governance-erd.png) · [SVG](diagrams/24-extensions-and-governance-erd.svg)) — Companion entity-relationship diagram covering `users`, `encounter_assignments`, `report_acknowledgments`, `consultation_sessions`, `transcript_segments`, `encounter_note_revisions`, `prescriptions`, and `dispense_events` (see [`database-erd.md`](database-erd.md)).
 - **[14 Deployment zones and security boundaries](diagrams/14-deployment-and-security.html)** ([PNG](diagrams/14-deployment-and-security.png) · [SVG](diagrams/14-deployment-and-security.svg)) — Client/Edge TLS ingress, FastAPI encounter-ACL policy host, and isolated private data & Linux GPU compute network.
-- **[15 Outbox replay, atomic claims and recovery](diagrams/15-failure-and-recovery.html)** ([PNG](diagrams/15-failure-and-recovery.png) · [SVG](diagrams/15-failure-and-recovery.svg)) — Four execution invariants paired with deterministic recovery from Redis outages, duplicate queue deliveries, worker crashes, and late reruns.
+- **[15 Outbox replay, atomic claims and recovery](diagrams/15-failure-and-recovery.html)** ([PNG](diagrams/15-failure-and-recovery.png) · [SVG](diagrams/15-failure-and-recovery.svg)) — How the worker recovers from Redis outages, duplicate queue deliveries, worker crashes, and late reruns.
 
 ---
 

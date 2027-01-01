@@ -1,6 +1,6 @@
 # Brain Tumor Imaging Workflow — System Architecture
 
-**Editorial Architecture Suite (15 Unified Views — HTML / PNG / SVG / PDF):**
+**System diagrams:**
 - **Foundation & Pipelines:** [01 System Architecture](design/diagrams/01-system-architecture.html) · [02 Imaging & Review Pipeline](design/diagrams/02-imaging-pipeline.html) · [03 Core Provenance](design/diagrams/03-data-model.html) · [10 CT & MRI Intake](design/diagrams/10-ct-and-mri-intake.html) · [11 Dataset Pairing & Evaluation](design/diagrams/11-dataset-pairing-and-evaluation.html)
 - **Clinical Behavior & UML:** [04 Doctor–Radiology Activity](design/diagrams/04-doctor-radiology-activity.html) · [05 Analysis Sequence](design/diagrams/05-ct-analysis-sequence.html) · [06 Report Approval Sequence](design/diagrams/06-report-approval-sequence.html) · [07 Role Capabilities](design/diagrams/07-ct-use-cases.html) · [08 State Machines](design/diagrams/08-ct-state-machines.html) · [09 Domain Class Model](design/diagrams/09-ct-domain-class-model.html)
 - **Extensions, ERD & Operations:** [12 Arabic Consultation Scribe](design/diagrams/12-consultation-scribe-workflow.html) · [13 Full 23-Table Map](design/diagrams/13-full-database-ownership.html) · [23 Core Clinical ERD](design/diagrams/23-core-clinical-erd.html) · [24 Access, Scribe & Pharmacy ERD](design/diagrams/24-extensions-and-governance-erd.html) · [14 Deployment & Security Zones](design/diagrams/14-deployment-and-security.html) · [15 Outbox & Failure Recovery](design/diagrams/15-failure-and-recovery.html)
@@ -111,9 +111,9 @@ Check user role and case assignment on every record and artifact request. Use se
 
 The outbox supports recovery after dispatch failure. Expired worker claims and incomplete outputs remain unpublished. A consultation disconnect displays the interrupted state and preserves finalized segments already committed. Back up PostgreSQL and referenced artifacts together and test restoration. Track queue age, inference duration, failures and final-segment-to-summary latency.
 
-## 7. Implementation and verification gates
+## 7. Implementation and verification checks
 
-| Gate | Evidence to show |
+| Check | Evidence to show |
 |---|---|
 | CT intake | Confirm selected series, position-based slice ordering, geometry, units and protocol. Exercise an unsupported or inconsistent series. |
 | CT inference | One genuine pinned CT model output, CT label verification, three-plane alignment, measured GPU memory and runtime |

@@ -11,7 +11,7 @@
         <mxCell id="title" value="System overview" style="text;strokeColor=none;fillColor=none;fontColor=#153833;fontSize=34;fontStyle=1;align=left;" vertex="1" parent="1">
           <mxGeometry x="40" y="94" width="1500" height="46" as="geometry" />
         </mxCell>
-        <mxCell id="subtitle" value="How the doctor, radiology team and two AI pipelines share one encounter." style="text;strokeColor=none;fillColor=none;fontColor=#496563;fontSize=18;align=left;" vertex="1" parent="1">
+        <mxCell id="subtitle" value="The doctor requests imaging and reviews the approved report. Radiology checks the model output." style="text;strokeColor=none;fillColor=none;fontColor=#496563;fontSize=18;align=left;" vertex="1" parent="1">
           <mxGeometry x="40" y="145" width="1500" height="34" as="geometry" />
         </mxCell>
         <mxCell id="doctor" value="&lt;b&gt;Referring doctor&lt;/b&gt;&lt;div style=&quot;margin-top:7px;font-size:13px&quot;&gt;Consultation • CT request • report review&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#F0F5FF;strokeColor=#8199C4;strokeWidth=1.5;fontColor=#173A39;fontSize=17;spacing=8;" vertex="1" parent="1">

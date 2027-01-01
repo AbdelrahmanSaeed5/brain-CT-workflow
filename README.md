@@ -29,7 +29,7 @@ Our platform connects the referring doctor and the radiology reviewer around one
 
 ![CT and MRI intake and preprocessing](docs/design/diagrams/10-ct-and-mri-intake.png)
 
-> **Full 24-view editorial diagram deck:** Browse every architecture, ERD, swimlane, sequence, state-machine, Arabic scribe, deployment, and recovery diagram in [`docs/design/README.md`](docs/design/README.md) or open the unified vector [`System_Design_2026-12-16.pdf`](docs/design/System_Design_2026-12-16.pdf).
+[Browse the 24 system diagrams](docs/design/README.md) or [download the design book](docs/design/System_Design_2026-12-16.pdf).
 
 ### Review and processing rules
 - **Clinical review:** Model completion never implies clinical approval. Mask acceptance and report approval are separate, append-only decisions.
@@ -91,7 +91,7 @@ Patient → Encounter → ImagingRequest → ImagingStudy → AIRun → Segmenta
 
 ## Current Project Status
 
-| Milestone Area | Current Evidence in Repository | Next Engineering Gate |
+| Milestone Area | Current Evidence in Repository | Next milestone |
 |---|---|---|
 | **Workflow & Viewer Demo** | Runnable local FastAPI + SQLite + NiiVue slice (`demo/`), 5 unit tests & headless WebGL browser check | Port into authenticated React/TypeScript + PostgreSQL services |
 | **MRI Pipeline** | 484 MSD cases checksum/geometry-verified; 4-sequence viewer & `WT/TC/ET` mL math tested (`BRATS_087`) | Run pinned 4-channel MONAI inference & record GPU runtime/VRAM |
@@ -160,9 +160,9 @@ brain-CT-workflow/
 
 | Role | Primary Focus | Shared Responsibility |
 |---|---|---|
-| **Imaging & Visualization** | CT/MRI input validation, HU & affine geometry, NiiVue viewer, mL measurements & 3D Slicer checks | Code review, end-to-end integration, verification gates & academic documentation |
-| **AI & Evaluation** | Dataset filtering, patient-level splits, MONAI 3D training/inference & Dice/HD95/volume metrics | Code review, end-to-end integration, verification gates & academic documentation |
-| **Backend & Data** | FastAPI services, PostgreSQL schema/migrations, RBAC/object permissions, outbox & Celery queue | Code review, end-to-end integration, verification gates & academic documentation |
-| **Frontend & Workflow** | Doctor & radiology worklists, encounter workspace, report versioning UI & consultation prototype | Code review, end-to-end integration, verification gates & academic documentation |
+| **Imaging & Visualization** | CT/MRI input validation, HU & affine geometry, NiiVue viewer, mL measurements & 3D Slicer checks | Code review, end-to-end integration, verification checks & academic documentation |
+| **AI & Evaluation** | Dataset filtering, patient-level splits, MONAI 3D training/inference & Dice/HD95/volume metrics | Code review, end-to-end integration, verification checks & academic documentation |
+| **Backend & Data** | FastAPI services, PostgreSQL schema/migrations, RBAC/object permissions, outbox & Celery queue | Code review, end-to-end integration, verification checks & academic documentation |
+| **Frontend & Workflow** | Doctor & radiology worklists, encounter workspace, report versioning UI & consultation prototype | Code review, end-to-end integration, verification checks & academic documentation |
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) for branching, review, and verification rules. Third-party libraries, datasets, and pretrained checkpoints retain their own licenses and attribution terms; see [`docs/research-sources.md`](docs/research-sources.md).

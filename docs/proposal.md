@@ -1,6 +1,6 @@
 # AI-assisted brain imaging and consultation reporting
 
-The proposed research prototype brings two kinds of evidence into a patient encounter. On the imaging side, the team plans image synthesis, classification and segmentation for defined brain imaging tasks. On the consultation side, a model listens to a consented doctor–patient conversation and drafts a report for the doctor. The doctor uses the reviewed history alongside the radiology findings when assessing the patient.
+We are building a brain imaging and consultation prototype for referring doctors and radiology reviewers. Radiology will review synthetic images, class predictions and tumor masks from CT or MRI studies. With the patient's consent, the consultation assistant will transcribe the visit and draft a report. The referring doctor checks the patient's history in that draft and uses the approved note and imaging findings in the assessment.
 
 ![Encounter context and the two reviewed reports](proposal/system-context.svg)
 
@@ -20,7 +20,7 @@ Detailed activity diagrams follow each model output through review.
 - [Image classification activity](design/diagrams/21-image-classification-activity.svg)
 - [Image segmentation activity](design/diagrams/22-image-segmentation-activity.svg)
 
-See the [updated use case diagram](design/diagrams/07-ct-use-cases.svg) for actor responsibilities.
+See the [use case diagram](design/diagrams/07-ct-use-cases.svg) for actor responsibilities.
 
 The synthesis direction, classification labels and any dependency between the three models are open design decisions.
 
@@ -28,16 +28,13 @@ The synthesis direction, classification labels and any dependency between the th
 
 ![Conversation capture, extraction and doctor approval](proposal/consultation-evidence.svg)
 
-With consent, capture the conversation and transcribe finalized speech segments. Draft the presenting complaint, symptom timeline, relevant patient-reported history, medications, allergies and the doctor's stated assessment or plan. Link each extracted fact to its transcript evidence. Preserve negation and uncertainty, and mark missing information for clarification. The doctor checks the draft, corrects it and approves the consultation report in the same encounter as the reviewed imaging findings.
+The assistant drafts the presenting complaint, symptom timeline, patient-reported history, medications, allergies and the doctor's stated assessment or plan. Each item links to the finalized transcript segment that supports it. The draft distinguishes a symptom the patient denied from one the doctor never asked about. The doctor can check the wording, clarify missing details and approve the report in the patient's encounter.
 
-Start with scripted fictional conversations. Compare drafts with clinician-reviewed reference notes for omitted history, unsupported additions, incorrect speaker attribution and lost negation. Track the corrections needed before approval. The doctor owns the diagnostic assessment.
+We will test the assistant on scripted fictional visits. A reviewer will compare each draft with a clinician-reviewed reference note and count missing history, unsupported statements, speaker mix-ups and changes in meaning such as a dropped negative. We will also record the corrections the doctor makes before approval.
 
 ## Initial segmentation experiment
 
-How well can a reproducible CT-only segmentation model recover a specified reference
-tumor target within the agreed planning CT cohort? Start with a binary foreground and
-background definition after the supervisor reviews the cohort's GTV semantics, including
-postoperative cavities where present. Confirm contrast protocol, anatomy, pathology and
+How closely do the CT model’s predicted contours match the reference contours in the selected planning CT cohort? Start with a binary tumor mask. Ask the supervisor whether the cohort’s gross tumor volume (GTV) contours include postoperative cavities. Confirm contrast protocol, anatomy, pathology and
 acquisition criteria before combining cases. Follow the [CT dataset shortlist](ct-datasets.md)
 and [evaluation plan](evaluation-plan.md).
 
@@ -60,13 +57,12 @@ drafts notes with supporting transcript references. The CT model consumes only t
 
 The largest uncertainty is whether the team can assemble sufficiently consistent,
 properly aligned CT–tumor reference pairs. CFB-GBM and RFUds answer different research
-questions. Choose one primary cohort after the initial pairing and visualization gate.
+questions. Choose one primary cohort after checking a scan and its reference contour together in the viewer.
 Measure GPU memory and runtime on the intended hardware before committing to a training
 schedule. The existing local MRI demo illustrates the workflow only.
 
 The four owners cover imaging/architecture, AI and evaluation, backend and data, and
-frontend and workflow. The [work plan](first-month-plan.md) defines the first integration
-gates. The [previous MRI proposal](proposal-mri-archive.md) remains available for history.
+frontend and workflow. The [work plan](first-month-plan.md) lists the first four weekly deliverables. The [previous MRI proposal](proposal-mri-archive.md) remains available for history.
 
 ## Proposal review figures
 
