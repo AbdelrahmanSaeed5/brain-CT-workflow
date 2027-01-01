@@ -113,3 +113,21 @@
 [Open standalone diagram](diagrams/19-consultation-note-activity.html)
 
 ![Consultation note approval activity](diagrams/19-consultation-note-activity.svg)
+
+## Image synthesis activity
+
+[Open standalone diagram](diagrams/20-image-synthesis-activity.html)
+
+![Image synthesis activity](diagrams/20-image-synthesis-activity.svg)
+
+## Image classification activity
+
+[Open standalone diagram](diagrams/21-image-classification-activity.html)
+
+![Image classification activity](diagrams/21-image-classification-activity.svg)
+
+## Image segmentation activity
+
+[Open standalone diagram](diagrams/22-image-segmentation-activity.html)
+
+![Image segmentation activity](diagrams/22-image-segmentation-activity.svg)

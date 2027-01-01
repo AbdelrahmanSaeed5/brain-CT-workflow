@@ -1,6 +1,6 @@
 # System design — Unified Editorial Diagram Suite
 
-All nineteen system design views share one editorial visual system (`Instrument Serif`, `Geist`, `Geist Mono` on warm `#f5f5f5` paper, solid cards for built/concrete components, dashed cards for planned architecture, and coral focal boundaries for clinical safety invariants).
+All twenty-two system design views share one editorial visual system (`Instrument Serif`, `Geist`, `Geist Mono` on warm `#f5f5f5` paper, solid cards for built/concrete components, dashed cards for planned architecture, and coral focal boundaries for clinical safety invariants).
 
 The original fifteen views are available as self-contained interactive **HTML** (inline accessible SVG), crisp `@2x` **PNG** for GitHub preview and slides, standalone **SVG**, and inside the compiled **[Unified System Design Book (PDF)](System_Design_2026-12-16.pdf)**.
 
@@ -37,6 +37,10 @@ The original fifteen views are available as self-contained interactive **HTML** 
 ---
 
 ## Additional activity diagrams
+
+- [Image synthesis activity](diagrams/20-image-synthesis-activity.svg)
+- [Image classification activity](diagrams/21-image-classification-activity.svg)
+- [Image segmentation activity](diagrams/22-image-segmentation-activity.svg)
 
 - [Study admission activity](diagrams/16-study-admission-activity.svg)
 - [Worker publication activity](diagrams/17-worker-publication-activity.svg)

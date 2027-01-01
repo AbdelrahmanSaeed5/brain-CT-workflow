@@ -14,6 +14,14 @@ The proposed research prototype brings two kinds of evidence into a patient enco
 | Image classification | Define the prediction unit, classes and source of reference labels before training. Report patient-level split membership, class counts, a confusion matrix and per-class recall on the reserved set. |
 | Tumor segmentation | Compare the predicted mask with the verified reference on the source grid. Report Dice, HD95 and volume error for the selected cohort. The initial CT experiment is described below. |
 
+Detailed activity diagrams follow each model output through review.
+
+- [Image synthesis activity](design/diagrams/20-image-synthesis-activity.svg)
+- [Image classification activity](design/diagrams/21-image-classification-activity.svg)
+- [Image segmentation activity](design/diagrams/22-image-segmentation-activity.svg)
+
+See the [updated use case diagram](design/diagrams/07-ct-use-cases.svg) for actor responsibilities.
+
 The synthesis direction, classification labels and any dependency between the three models are open design decisions.
 
 ## Consultation report and diagnostic support
