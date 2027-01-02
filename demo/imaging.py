@@ -4,13 +4,14 @@ import numpy as np
 import nibabel as nib
 
 REGIONS = {'WT': [1, 2, 3], 'TC': [2, 3], 'ET': [3]}
+MM_PER_UNIT = {'mm': 1, 'meter': 1000, 'micron': .001}
 
 def region_volumes(labels, affine, spatial_unit='mm'):
-    if spatial_unit not in {'mm', 'meter', 'micron'}:
+    if spatial_unit not in MM_PER_UNIT:
         raise ValueError('Physical spatial units must be known')
     if labels.ndim != 3 or not set(np.unique(labels)).issubset({0, 1, 2, 3}):
         raise ValueError('Expected a 3D MSD mask with integer labels 0,1,2,3')
-    factor = {'mm': 1, 'meter': 1000, 'micron': .001}[spatial_unit]
+    factor = MM_PER_UNIT[spatial_unit]
     voxel_mm3 = abs(float(np.linalg.det(np.asarray(affine)[:3, :3]))) * factor**3
     if not np.isfinite(voxel_mm3) or voxel_mm3 <= 0:
         raise ValueError('Invalid physical image geometry')
@@ -23,17 +24,26 @@ def validate_case(folder):
     if missing:
         raise ValueError('Missing starter files: ' + ', '.join(missing))
     base = nib.load(files['T1ce'])
-    for path in files.values():
+    spatial_unit = base.header.get_xyzt_units()[0]
+    if spatial_unit not in MM_PER_UNIT:
+        raise ValueError('Physical spatial units must be known')
+    if len(base.shape) != 3:
+        raise ValueError('Each MRI sequence must be a 3D volume')
+    hashes = {}
+    for key, path in files.items():
         image = nib.load(path)
         if image.shape != base.shape or not np.allclose(image.affine, base.affine):
             raise ValueError('Input geometry mismatch: ' + path.name)
-        if image.header.get_xyzt_units()[0] != base.header.get_xyzt_units()[0]:
+        if image.header.get_xyzt_units()[0] != spatial_unit:
             raise ValueError('Input spatial-unit mismatch')
+        if key != 'reference-mask' and not np.isfinite(np.asanyarray(image.dataobj)).all():
+            raise ValueError('Non-finite MRI intensity: ' + path.name)
+        with path.open('rb') as stream:
+            hashes[key] = hashlib.file_digest(stream, 'sha256').hexdigest()
     mask = nib.load(files['reference-mask'])
-    with files['reference-mask'].open('rb') as stream:
-        digest = hashlib.file_digest(stream, 'sha256').hexdigest()
     return files, {'case_id': 'BRATS_087', 'dataset': 'MSD Task01 BrainTumour',
-        'shape': list(base.shape), 'spacing_mm': list(map(float, base.header.get_zooms()[:3])),
-        'orientation': ''.join(nib.aff2axcodes(base.affine)), 'reference_sha256': digest,
+        'shape': list(base.shape), 'spacing_mm': (nib.affines.voxel_sizes(base.affine) * MM_PER_UNIT[spatial_unit]).tolist(),
+        'orientation': ''.join(nib.aff2axcodes(base.affine)), 'reference_sha256': hashes['reference-mask'],
+        'file_sha256': hashes,
         'volumes_ml': region_volumes(np.asanyarray(mask.dataobj), mask.affine, mask.header.get_xyzt_units()[0]),
         'source_kind': 'dataset_reference', 'ai_executed': False}

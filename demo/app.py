@@ -57,6 +57,16 @@ def read_session(db, identifier):
 def event(state, label):
     state['events'].append({'label': label, 'time': datetime.now(timezone.utc).isoformat()})
 
+def study_available(study):
+    current = app.state.imaging
+    if not study or not current or study['reference_sha256'] != current['reference_sha256']:
+        return False
+    # Encounters saved by the original demo recorded only the mask digest.
+    return 'file_sha256' not in study or study['file_sha256'] == current.get('file_sha256')
+
+def session_view(state):
+    return {**state, 'study_available': study_available(state['study'])}
+
 @app.get('/api/health')
 def health():
     return {'status': 'ready' if app.state.imaging else 'data_missing', 'data_error': app.state.data_error,
@@ -79,11 +89,11 @@ def create_session():
         'stage': 'encounter', 'decision': None, 'report': None, 'study': None, 'events': []}
     event(state, 'Fictional encounter created')
     with connect() as db: db.execute('INSERT INTO sessions VALUES (?,?)', (state['id'], json.dumps(state)))
-    return state
+    return session_view(state)
 
 @app.get('/api/sessions/{identifier}')
 def get_session(identifier: str):
-    with connect() as db: return read_session(db, identifier)
+    with connect() as db: return session_view(read_session(db, identifier))
 
 class Action(BaseModel):
     action: Literal['request', 'import', 'accept', 'reject', 'approve_report', 'doctor_review']
@@ -107,6 +117,8 @@ def act(identifier: str, body: Action):
             state['study'] = {**app.state.imaging, 'reference_version': 1}
             state['stage'] = 'imported'; label = 'Validated MSD research study linked to this request'
         elif action in {'accept', 'reject'}:
+            if action == 'accept' and not study_available(state['study']):
+                raise HTTPException(409, 'Restore the imported study files before accepting the reference.')
             state['decision'] = 'accepted' if action == 'accept' else 'rejected'
             state['stage'] = 'reviewed'; label = 'Reference annotation ' + state['decision'] + ' for demonstration'
         elif action == 'approve_report':
@@ -120,7 +132,7 @@ def act(identifier: str, body: Action):
             state['stage'] = 'closed'; label = 'Doctor reviewed the report in the same encounter'
         state['version'] += 1; event(state, label)
         db.execute('UPDATE sessions SET payload=? WHERE id=?', (json.dumps(state), identifier))
-    return state
+    return session_view(state)
 
 app.mount('/static', StaticFiles(directory=HERE/'static'), name='static')
 @app.get('/')
