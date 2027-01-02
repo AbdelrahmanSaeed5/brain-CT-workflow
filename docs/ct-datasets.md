@@ -21,6 +21,26 @@ The [CFB-GBM augmentation paper](https://www.melba-journal.org/pdf/2026%3A038.pd
 4. Inspect the overlay in axial, coronal and sagittal views in Slicer or another independent viewer. Record the reference volume in mL, input and mask hashes, exact annotation meaning and data split. Quarantine ambiguous or incompatible pairs.
 5. Freeze patient-level train, validation and test partitions. Keep pilot cases and repeat sessions together outside the final test set. Record the eligible-pair count after filtering. Keep source images, masks and model weights outside Git.
 
+### Check one local NIfTI pair
+
+Install the [demo dependencies](../demo/requirements.txt). From the repository root, run
+the [pair checker](../scripts/check_ct_pair.py) on a planning CT and its binary target mask.
+
+```sh
+python scripts/check_ct_pair.py planning-ct.nii.gz gtv-mask.nii.gz
+```
+
+On success the command prints JSON with the file hashes, grid dimensions, spacing in
+millimeters, scaled CT intensity range, foreground count and reference volume in mL.
+It requires finite CT values, a nonempty 0/1 target, and matching volume boundaries
+within 0.01 mm after converting spatial units. A failed check exits with a nonzero status.
+
+Save the JSON with the research case outside Git. Confirm the subject, time point, source
+series, HU calibration and annotation origin from the source records, then inspect the overlay
+in three planes. For RTSTRUCT, first follow the referenced-series and rasterization step above.
+See the [dataset pairing diagram](design/diagrams/11-dataset-pairing-and-evaluation.html)
+for how a verified pair enters evaluation.
+
 ## Exclusions
 
 [MSD Task01 and BraTS](https://registry.opendata.aws/msd/) supply MRI research labels for the previous prototype. They cannot train or evaluate a CT-only image model without an independently justified cross-modal design. [SynthRAD2023](https://aapm.onlinelibrary.wiley.com/doi/10.1002/mp.16529) provides masks for its synthesis benchmark. Those masks are unsuitable as brain tumor labels.

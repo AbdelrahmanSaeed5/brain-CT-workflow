@@ -5,7 +5,8 @@ No remote issues or invitations have been created by this document.
 
 Current priority is A02 for the [CT dataset](ct-datasets.md), then A04 and A03.
 The historical MRI reference demo supplies workflow evidence. CT acquisition, verified
-pairing and genuine CT inference remain open.
+pairing and genuine CT inference remain open. The [local NIfTI pair check](ct-datasets.md#check-one-local-nifti-pair)
+provides the grid, hash and reference-volume evidence for A02 and A04.
 
 | ID | Item | Owner role | Done when |
 |---|---|---|---|
